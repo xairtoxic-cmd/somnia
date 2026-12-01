@@ -24,6 +24,10 @@ const FABRICS = {
 const P = [
   { id: 'feather-satin-set', name: 'Feather Satin Set', fabric: 'silk', fabricName: 'Satin with feather trim', cat: 'feather', price: 245, colour: 'Cream', hex: '#f1e6cf', img: 'p-feather-front', tag: 'New', best: 1,
     video: 'feather-set-walk', gallery: ['p-feather-side', 'p-feather-arms', 'p-feather-shirt', 'p-feather-pants'],
+    colours: [
+      { name: 'Cream', hex: '#f1e6cf', img: 'p-feather-front', video: 'feather-set-walk', gallery: ['p-feather-side', 'p-feather-arms', 'p-feather-shirt', 'p-feather-pants'] },
+      { name: 'Black', hex: '#17161a', img: 'p-feather-black-front', fit: 1, gallery: ['p-feather-black-side', 'p-feather-black-arms', 'p-feather-black-pockets'] },
+    ],
     fab: { name: 'Satin', line: 'A fluid satin with a soft, even sheen, finished with a full feather trim at each cuff and trouser hem.', care: 'Hand wash cold, keep the feathers dry' },
     careLong: 'Hand wash cold or dry clean. Keep the feather trim out of water where you can, shake it out and let it air dry, and never tumble dry or iron over the feathers.',
     lede: 'The one for getting ready, staying in and being photographed. An oversized satin shirt and wide-leg trouser in cream, with feather cuffs and feather hems that move when you do.',
@@ -109,9 +113,20 @@ function card(p) {
     <button class="wish ${wish.includes(p.id) ? 'on' : ''}" data-wish="${p.id}" aria-label="Save ${p.name}" aria-pressed="${wish.includes(p.id)}">${HEART}</button>
     <div class="card-row"><h3><a href="#/p/${p.id}">${p.name}</a></h3>
       <button class="add-pill" data-quick="${p.id}" aria-label="${p.oneSize ? 'Add' : 'Choose a size for'} ${p.name}">Add +</button></div>
-    <p class="fab"><i style="background:${p.hex}"></i>${p.fabricName} · ${p.colour}</p>
+    <p class="fab">${(p.colours || [{ hex: p.hex }]).map(c => `<i style="background:${c.hex}"></i>`).join('')}${p.fabricName} · ${p.colours ? p.colours.length + ' colours' : p.colour}</p>
     <p class="price">${money(p.price)}</p>
   </article>`;
+}
+let colourAt = 0;
+const shade = (p, i = colourAt) => p.colours ? p.colours[i] || p.colours[0] : { name: p.colour, hex: p.hex, img: p.img, video: p.video, gallery: p.gallery || (p.extra ? [p.extra] : []) };
+function galleryHTML(p) {
+  const c = shade(p), more = c.gallery || [];
+  const wears = (p.details.find(d => /^Model wears/.test(d)) || '').replace('size ', '');
+  const fit = c.fit ? ' fit' : '';
+  return `${c.video ? `<figure class="film"><video src="assets/video/${c.video}.mp4" poster="assets/video/${c.video}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="${p.name} worn by a model who walks in, poses and walks out"></video>
+          <button class="film-btn" data-film aria-label="Pause the film" aria-pressed="false">Pause</button></figure>` : ''}
+        <figure class="${more.length || c.video ? '' : 'solo'}${fit}">${img(c.img, `${p.name} in ${c.name}`, 1)}${wears ? `<figcaption class="wears">${wears}</figcaption>` : ''}</figure>
+        ${more.map(g => `<figure class="${fit.trim()}">${img(g, `${p.name} in ${c.name}, another view`)}</figure>`).join('')}`;
 }
 const word = p => p.id.includes('feather') ? 'feather' : p.id.includes('mask') ? 'mask' : p.id.includes('pillow') ? 'pillow' : p.id.includes('robe') ? 'robe' : { silk: 'silk', cotton: 'poplin', jersey: 'jersey' }[p.fabric];
 const BOW = '<svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M13 9C10 3 3 2 2 6s5 6 11 3Zm0 0c3-6 10-7 11-3s-5 6-11 3Zm0 0-5 11m5-11 5 11"/></svg>';
@@ -226,20 +241,15 @@ const views = {
     ];
     return `
     <section class="pdp">
-      <div class="gallery">
-        ${p.video ? `<figure class="film"><video src="assets/video/${p.video}.mp4" poster="assets/video/${p.video}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="${p.name} worn by a model who walks in, poses and walks out"></video>
-          <button class="film-btn" data-film aria-label="Pause the film" aria-pressed="false">Pause</button></figure>` : ''}
-        <figure class="${more.length || p.video ? '' : 'solo'}">${img(p.img, `${p.name} in ${p.colour}`, 1)}${wears ? `<figcaption class="wears">${wears}</figcaption>` : ''}</figure>
-        ${more.map(g => `<figure>${img(g, `${p.name}, another view`)}</figure>`).join('')}
-      </div>
+      <div class="gallery" id="gallery">${galleryHTML(p)}</div>
       <div class="info">
         <p class="crumb"><a href="#/shop">Shop</a> / <a href="#/shop/${p.cat}">${CATS[p.cat].title}</a></p>
         <p class="eyebrow">${p.fabricName}</p>
         <div class="title-row"><h1>${p.name}</h1>${p.tag ? `<span class="badge static"><span>${p.tag === 'Bestseller' ? 'Best<br>seller' : p.tag}</span></span>` : ''}</div>
         <p class="price big">${money(p.price)}</p>
 
-        <div class="label">Colour <span>${p.colour}</span></div>
-        <div class="sw-row"><i class="on" style="background:${p.hex}" title="${p.colour}"></i></div>
+        <div class="label">Colour <span id="colour-said">${shade(p).name}</span></div>
+        <div class="sw-row">${(p.colours || [shade(p)]).map((c, i) => `<button class="${i === colourAt ? 'on' : ''}" data-colour="${i}" style="background:${c.hex}" aria-label="${c.name}" aria-pressed="${i === colourAt}" title="${c.name}"></button>`).join('')}</div>
 
         ${p.oneSize ? '' : `<div class="label">Size <span id="size-said">Select a size</span></div>
         <div class="sizes" id="sizes">${SIZES.map(s => `<button data-size="${s}" aria-pressed="false">${s}</button>`).join('')}</div>
@@ -351,9 +361,9 @@ function finderCard(i) {
 
 /* ---------- bag ---------- */
 function saveBag() { store.set('somnia-bag', bag); drawBag(); }
-function addToBag(id, size, gift = false) {
-  const line = bag.find(l => l.id === id && l.size === size && !!l.gift === gift);
-  line ? line.qty++ : bag.push({ id, size, qty: 1, gift });
+function addToBag(id, size, gift = false, colour = 0) {
+  const line = bag.find(l => l.id === id && l.size === size && !!l.gift === gift && (l.colour || 0) === colour);
+  line ? line.qty++ : bag.push({ id, size, qty: 1, gift, colour });
   saveBag(); openDrawer('bag');
 }
 function drawBag() {
@@ -364,9 +374,9 @@ function drawBag() {
   const left = FREE_SHIP - total;
   $('#bag-ship').innerHTML = `${!n ? `Complimentary shipping over ${money(FREE_SHIP)}` : left > 0 ? `${money(left)} away from complimentary shipping` : 'You have complimentary shipping'}
     <div class="bar"><i style="width:${Math.min(100, total / FREE_SHIP * 100)}%"></i></div>`;
-  $('#bag-lines').innerHTML = n ? bag.map((l, i) => { const p = byId(l.id); return `<div class="line">
-      <a class="thumb" href="#/p/${p.id}">${img(p.img, '')}</a>
-      <div><h3>${p.name}</h3><small>${p.colour}${l.size ? ' · ' + l.size : ''}${l.gift ? ' · Gift wrapped' : ''}</small>
+  $('#bag-lines').innerHTML = n ? bag.map((l, i) => { const p = byId(l.id), c = shade(p, l.colour || 0); return `<div class="line">
+      <a class="thumb${c.fit ? ' fit' : ''}" href="#/p/${p.id}">${img(c.img, '')}</a>
+      <div><h3>${p.name}</h3><small>${c.name}${l.size ? ' · ' + l.size : ''}${l.gift ? ' · Gift wrapped' : ''}</small>
         <span class="qty"><button data-qty="${i}:-1" aria-label="One fewer">−</button>${l.qty}<button data-qty="${i}:1" aria-label="One more">+</button></span>
         <button class="rm" data-qty="${i}:0">Remove</button></div>
       <span>${money(p.price * l.qty)}</span></div>`; }).join('')
@@ -482,9 +492,16 @@ function route() {
 /* ---------- events ---------- */
 let size = null;
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-usual],[data-fit],[data-buybar],[data-film],[data-ftab],[data-lights],[data-wish],[data-quick],[data-tab],[data-rail],[data-find],[data-size],[data-qty],[data-close],#add,#checkout,#menu-open,#bag-open,#scrim');
+  const t = e.target.closest('[data-colour],[data-usual],[data-fit],[data-buybar],[data-film],[data-ftab],[data-lights],[data-wish],[data-quick],[data-tab],[data-rail],[data-find],[data-size],[data-qty],[data-close],#add,#checkout,#menu-open,#bag-open,#scrim');
   if (!t) return;
-  if (t.dataset.usual || t.dataset.fit) {
+  if (t.dataset.colour) {
+    colourAt = +t.dataset.colour;
+    const p = byId($('#add').dataset.id);
+    $$('.sw-row button').forEach(b => { b.classList.toggle('on', b === t); b.setAttribute('aria-pressed', b === t); });
+    $('#colour-said').textContent = shade(p).name;
+    const g = $('#gallery'); g.innerHTML = galleryHTML(p); g.scrollLeft = 0;
+    g.classList.remove('swapped'); void g.offsetWidth; g.classList.add('swapped');
+  } else if (t.dataset.usual || t.dataset.fit) {
     const row = t.parentElement;
     $$('button', row).forEach(b => { b.classList.toggle('on', b === t); b.setAttribute('aria-pressed', b === t); });
     const u = $('#sz-usual .on'), fit = $('#sz-fit .on');
@@ -536,7 +553,7 @@ document.addEventListener('click', e => {
   } else if (t.id === 'add') {
     const p = byId(t.dataset.id);
     if (!p.oneSize && !size) { $('#hint').textContent = 'Choose a size first.'; return; }
-    zzz(t); addToBag(p.id, p.oneSize ? '' : size, !!$('#gift')?.checked);
+    zzz(t); addToBag(p.id, p.oneSize ? '' : size, !!$('#gift')?.checked, colourAt);
   } else if (t.dataset.qty) {
     const [i, d] = t.dataset.qty.split(':').map(Number);
     if (d === 0 || bag[i].qty + d < 1) bag.splice(i, 1); else bag[i].qty += d;
@@ -553,7 +570,7 @@ $('#news').addEventListener('submit', e => {
   const ok = /^\S+@\S+\.\S+$/.test(e.target.email.value.trim());
   $('#news-note').textContent = ok ? 'Thank you. Sign-up is not connected in this preview, so nothing was sent.' : 'Enter an email address, like name@example.com.';
 });
-window.addEventListener('hashchange', () => { size = null; route(); });
+window.addEventListener('hashchange', () => { size = null; colourAt = 0; route(); });
 
 /* stars, notice rotation, footer wordmark */
 $('#sky').innerHTML = Array.from({ length: 70 }, (_, i) => `<i class="${i % 9 ? '' : 'big'}" style="left:${(i * 37.7) % 100}%;top:${(i * 61.3) % 100}%;animation-delay:${(i % 10) * .3}s"></i>`).join('');
