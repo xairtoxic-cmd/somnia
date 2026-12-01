@@ -39,7 +39,7 @@ const P = [
     pitch: 'a little bit wild. a lot of sleep.',
     lede: 'An oversized long-sleeve shirt with a matching short in small-spot leopard. Buttoned up for bed, thrown over a tee for breakfast.',
     details: ['Oversized long-sleeve shirt with notch collar', 'Matching short with a curved hem', 'Elastic waist', 'Model wears size S'] },
-  { id: 'leopard-cami-set', name: 'Leopard Cami Set', fabric: 'jersey', fabricName: 'Soft stretch jersey', cat: 'leopard', price: 95, colour: 'Leopard', hex: '#c9a57f', img: 'p-leopard-cami-front', tag: 'New', word: 'cami',
+  { id: 'leopard-cami-set', name: 'Leopard Cami Set', fabric: 'jersey', fabricName: 'Soft stretch jersey', cat: 'leopard', price: 95, colour: 'Leopard', hex: '#c9a57f', img: 'p-leopard-cami-front', tag: 'New', word: 'cami', video: 'leopard-cami-set-walk', filmBg: '#b4ab9f',
     gallery: ['p-leopard-cami-side', 'p-leopard-cami-arms', 'p-leopard-cami-hip', 'p-leopard-cami-back-hands', 'p-leopard-cami-flat', 'p-leopard-cami-shorts'],
     fab: { name: 'Stretch jersey', line: 'A fine, soft jersey with stretch in every direction, printed in a large leopard spot and trimmed in blush pink.', care: 'Machine wash cold', warmth: 2, feel: 'Soft, stretchy, light' },
     pitch: 'the least you can wear to bed. the most fun.',
