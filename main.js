@@ -60,6 +60,11 @@ const P = [
     fab: { name: 'Printed satin', line: 'A fluid ivory satin with a soft sheen, printed with large hand-drawn leopards and finished with dark piping.', care: 'Machine wash cold, in a bag' },
     lede: 'A long-sleeve shirt and wide-leg trouser in ivory satin, with big prowling leopards drawn across it and dark piping at every edge. The grown-up leopard.',
     details: ['Shirt with notch collar, chest pocket and dark piping', 'Wide-leg trouser with elastic waist', 'Large prowling leopard print', 'Model wears size S'] },
+  { id: 'big-cat-cami-set', name: 'Big Cat Cami Set', fabric: 'silk', fabricName: 'Printed satin', cat: 'leopard', price: 155, colour: 'Ivory', hex: '#f1e8dc', img: 'p-bigcat-front',
+    gallery: ['p-bigcat-side', 'p-bigcat-arms', 'p-bigcat-hands-back'],
+    fab: { name: 'Printed satin', line: 'A fluid ivory satin with a soft sheen, printed with oversized hand-painted leopards in black with flecks of cobalt blue.', care: 'Machine wash cold, in a bag' },
+    lede: 'A loose cami with thin straps and a wide-leg trouser with a deep turned-up cuff, in ivory satin with oversized painted leopards and a few cobalt-blue spots.',
+    details: ['V-neck cami with thin straps', 'Wide-leg trouser with elastic waist and turned-up cuff', 'Oversized leopard print with cobalt-blue spots', 'Model wears size S'] },
   { id: 'cake-satin-set', name: 'Cake Satin Set', fabric: 'silk', fabricName: 'Printed satin', cat: 'cake', price: 165, colour: 'Butter', hex: '#f5ecc0', img: 'p-cake-front', video: 'cake-set-walk',
     gallery: ['p-cake-side', 'p-cake-arms'],
     fab: { name: 'Printed satin', line: 'A fluid satin with a soft sheen in pale butter yellow, printed all over with little vintage cakes.', care: 'Machine wash cold, in a bag' },
@@ -75,7 +80,7 @@ const P = [
 const CATS = {
   all: { title: 'Shop All', text: 'Everything from Somnia in one place.', img: 'p-feather-burgundy-arms' },
   feather: { title: 'Feather Sets', text: 'Satin pajamas with feather cuffs and hems, for the nights you dress up to stay in.', img: 'p-feather-arms' },
-  leopard: { title: 'Leopard', text: 'Leopard three ways: a satin shirt with shorts, a cami with shorts, and big prowling leopards on ivory satin.', img: 'p-leopard-shirt-arms' },
+  leopard: { title: 'Leopard', text: 'Leopard four ways: a satin shirt with shorts, a jersey cami with shorts, prowling leopards on an ivory shirt set, and big painted cats on a cami and trouser.', img: 'p-leopard-shirt-arms' },
   check: { title: 'Check', text: 'Brushed cotton check in forest green and cloud grey, for cold nights.', img: 'p-check-arms' },
   cake: { title: 'Cake', text: 'Butter-yellow satin printed with little vintage cakes.' },
   accessories: { title: 'Accessories', text: 'Small things for better sleep, starting with a silk eye mask.' },
@@ -162,15 +167,16 @@ const views = {
   home() {
     const feather = byId('feather-satin-set');
     return `
-    <section class="stage">
-      <div class="stage-mark" aria-hidden="true"><span class="logo"></span></div>
-      <a class="stage-film" href="#/p/leopard-shirt-set" aria-label="Leopard Shirt Set"><video src="assets/video/home-bed${matchMedia('(min-width: 1001px)').matches ? '-1080' : ''}.mp4" poster="assets/video/home-bed.jpg" ${matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : 'autoplay'} muted loop playsinline preload="metadata"></video></a>
-      <div class="stage-copy"><h1>Pajamas for sleeping in.</h1><a class="btn" href="#/shop">Shop all pajamas</a></div>
+    <section class="banner">
+      <div class="banner-films">${FILMS.slice(0, matchMedia('(max-width: 1000px)').matches ? 1 : 4).map(([id, v], i) => `<a href="#/p/${id}" aria-label="${byId(id).name}"><video data-start="${i * 1.5}" src="assets/video/${v}.mp4" poster="assets/video/${v}.jpg" ${matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : 'autoplay'} muted loop playsinline preload="metadata"></video></a>`).join('')}</div>
+      <div class="banner-copy"><p class="banner-kicker">The first collection</p><h1>Pajamas for<br>sleeping in.</h1>
+        <p>Satin with feather trim, leopard four ways, a brushed check and a cake print.</p>
+        <a class="btn light" href="#/shop">Shop all pajamas</a></div>
     </section>
 
     <section class="sec">
       <div class="sec-head"><h2>The collection</h2><a class="link" href="#/shop">Shop all</a></div>
-      <div class="grid three">${P.filter(p => !p.oneSize).map(card).join('')}</div>
+      <div class="grid">${P.map(card).join('')}</div>
     </section>
 
     <section class="feature">
@@ -255,7 +261,7 @@ const views = {
       <section class="feature">
         <div class="feature-pic">${img('p-feather-arms', 'The Feather Satin Set in cream')}</div>
         <div class="feature-copy"><h2>A small range, on purpose</h2>
-          <p>Right now Somnia is six sets: satin with feather trim in three colours, leopard three ways, a brushed check in two colours, and a butter-yellow cake print.</p>
+          <p>Right now Somnia is seven sets: satin with feather trim in three colours, leopard four ways, a brushed check in two colours, and a butter-yellow cake print.</p>
           <p>Each one is cut loose enough to sleep in and put together enough to answer the door in.</p>
           <a class="btn" href="#/shop">Shop all pajamas</a></div>
       </section>
