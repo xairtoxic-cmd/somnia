@@ -845,3 +845,7 @@ h1 em, h2 em { font-family: var(--serif); font-style: normal; font-weight: 650; 
 .gallery.swapped figure:nth-child(2) { animation-delay: .060s; }
 .gallery.swapped figure:nth-child(3) { animation-delay: .120s; }
 .gallery.swapped figure:nth-child(4) { animation-delay: .180s; }
+
+/* six links in the header: tighten them, and fall back to the menu button before they reach the logo */
+.head-links { gap: 20px; }
+@media (max-width: 1240px) { .head-links { display: none; } #menu-open { display: grid; } }

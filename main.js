@@ -33,6 +33,18 @@ const P = [
     careLong: 'Hand wash cold or dry clean. Keep the feather trim out of water where you can, shake it out and let it air dry, and never tumble dry or iron over the feathers.',
     lede: 'The one for getting ready, staying in and being photographed. An oversized satin shirt and wide-leg trouser in cream, with feather cuffs and feather hems that move when you do.',
     details: ['Oversized shirt with notch lapel collar and covered buttons', 'Dropped shoulder and wide sleeve with feather cuffs', 'Wide-leg trouser with elastic waist and feather hems', 'Model wears size S'] },
+  { id: 'leopard-shirt-set', name: 'Leopard Shirt Set', fabric: 'silk', fabricName: 'Printed satin', cat: 'leopard', price: 165, colour: 'Leopard', hex: '#a9773f', img: 'p-leopard-shirt-front', tag: 'New', best: 1, word: 'leopard',
+    gallery: ['p-leopard-shirt-side', 'p-leopard-shirt-arms', 'p-leopard-shirt-hip'],
+    fab: { name: 'Printed satin', line: 'A fluid satin with a soft sheen, printed all over in a small golden leopard spot.', care: 'Machine wash cold, in a bag' },
+    pitch: 'a little bit wild. a lot of sleep.',
+    lede: 'An oversized long-sleeve shirt with a matching short in small-spot leopard. Buttoned up for bed, thrown over a tee for breakfast.',
+    details: ['Oversized long-sleeve shirt with notch collar', 'Matching short with a curved hem', 'Elastic waist', 'Model wears size S'] },
+  { id: 'leopard-cami-set', name: 'Leopard Cami Set', fabric: 'jersey', fabricName: 'Soft stretch jersey', cat: 'leopard', price: 95, colour: 'Leopard', hex: '#c9a57f', img: 'p-leopard-cami-front', tag: 'New', word: 'cami',
+    gallery: ['p-leopard-cami-side', 'p-leopard-cami-arms', 'p-leopard-cami-hip', 'p-leopard-cami-back-hands'],
+    fab: { name: 'Stretch jersey', line: 'A fine, soft jersey with stretch in every direction, printed in a large leopard spot and trimmed in blush pink.', care: 'Machine wash cold', warmth: 2, feel: 'Soft, stretchy, light' },
+    pitch: 'the least you can wear to bed. the most fun.',
+    lede: 'A scoop-neck cami and a low-rise short in big-spot leopard, with thin straps and a blush pink trim. Made for warm nights and warm sleepers.',
+    details: ['Scoop-neck cami with thin straps', 'Low-rise short', 'Blush pink trim at the neckline and waist', 'Model wears size S'] },
   { id: 'long-silk-set', name: 'Long Silk Set', fabric: 'silk', fabricName: 'Washable Silk', cat: 'silk', price: 295, colour: 'Midnight', hex: '#1c2548', img: 'p-silk-long', extra: 'detail-silk', tag: 'Bestseller', best: 1,
     lede: 'The set Somnia started with. A notch-collar shirt and straight trouser in washable mulberry silk, finished with ivory piping and shell-style buttons.',
     details: ['Relaxed shirt with chest pocket', 'Straight trouser, covered elastic waist with drawcord', 'Ivory contrast piping', 'Model wears size S'] },
@@ -64,6 +76,7 @@ const CATS = {
   silk: { title: 'Washable Silk', text: 'Mulberry silk you can put in the machine. Cool, fluid and made to be worn every night.', img: 'hero-silk' },
   cotton: { title: 'Cotton', text: 'Crisp poplin and soft modal jersey for every season.', img: 'life-poplin' },
   essentials: { title: 'Sleep Essentials', text: 'A mask for the light, a pillowcase for your skin.', img: 'detail-silk' },
+  leopard: { title: 'Leopard', text: 'Two leopard sets: a long-sleeve shirt with shorts, and a cami with shorts.', img: 'p-leopard-shirt-arms' },
   feather: { title: 'Feather Sets', text: 'Satin pajamas with feather cuffs and hems, for the nights you dress up to stay in.', img: 'p-feather-arms' },
 };
 
@@ -129,7 +142,7 @@ function galleryHTML(p) {
         <figure class="${more.length || c.video ? '' : 'solo'}${fit}">${img(c.img, `${p.name} in ${c.name}`, 1)}${wears ? `<figcaption class="wears">${wears}</figcaption>` : ''}</figure>
         ${more.map(g => `<figure class="${fit.trim()}">${img(g, `${p.name} in ${c.name}, another view`)}</figure>`).join('')}`;
 }
-const word = p => p.id.includes('feather') ? 'feather' : p.id.includes('mask') ? 'mask' : p.id.includes('pillow') ? 'pillow' : p.id.includes('robe') ? 'robe' : { silk: 'silk', cotton: 'poplin', jersey: 'jersey' }[p.fabric];
+const word = p => p.word ? p.word : p.id.includes('feather') ? 'feather' : p.id.includes('mask') ? 'mask' : p.id.includes('pillow') ? 'pillow' : p.id.includes('robe') ? 'robe' : { silk: 'silk', cotton: 'poplin', jersey: 'jersey' }[p.fabric];
 const BOW = '<svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M13 9C10 3 3 2 2 6s5 6 11 3Zm0 0c3-6 10-7 11-3s-5 6-11 3Zm0 0-5 11m5-11 5 11"/></svg>';
 const ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 const SHOPBY = [
