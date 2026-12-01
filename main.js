@@ -89,6 +89,7 @@ const CATS = {
   check: { title: 'Check', text: 'Brushed cotton check in forest green and cloud grey, for cold nights.', img: 'p-check-arms' },
   cake: { title: 'Cake', text: 'Butter-yellow satin printed with little vintage cakes.' },
   holiday: { title: 'Holiday', text: 'Brushed cotton with gingerbread figures and little green trees, for December.' },
+  sale: { title: 'Sale', text: '15 to 30% off selected sets, while they last.' },
   accessories: { title: 'Accessories', text: 'Small things for better sleep, starting with a silk eye mask.' },
 };
 
@@ -143,7 +144,7 @@ function card(p) {
     <div class="card-media">
       <a class="card-img" href="#/p/${p.id}">${img(c0.img, `${p.name} in ${c0.name}`)}${second ? `<span class="card-alt">${img(second, '')}</span>` : ''}</a>
       <button class="wish ${wish.includes(p.id) ? 'on' : ''}" data-wish="${p.id}" aria-label="Save ${p.name}" aria-pressed="${wish.includes(p.id)}">${HEART}</button>
-      ${p.was ? `<span class="tag sale">−${offOf(p)}%</span>` : ''}
+      ${p.was ? `<span class="tag sale">Save ${offOf(p)}%</span>` : ''}
       <button class="quick-open" data-quickopen aria-label="Quick add ${p.name}" aria-expanded="false">+</button>
       <div class="quick"><span>${p.oneSize ? 'Quick add' : 'Quick add · choose a size'}</span>
         <div>${(p.oneSize ? ['One size'] : SIZES).map(z => `<button data-quick="${z}">${p.oneSize ? 'Add to bag' : z}</button>`).join('')}</div></div>
@@ -389,10 +390,21 @@ const views = {
 
 /* ---------- add-on, size guide, larger photos ---------- */
 const MASK = 'silk-eye-mask';
+const GIFT_AT = 450, GIFT_SET_OFF = 20;   // spend this much and the eye mask is free; with any set it is this much less
+const isSet = l => { const p = byId(l.id); return !p.bed && !p.oneSize; };
+function bagMath() {
+  const bedOff = bedSaving(bag), mask = bag.find(l => l.id === MASK), maskPrice = byId(MASK).price;
+  const gross = bag.reduce((s, l) => s + l.qty * priceOf(byId(l.id), l.size), 0);
+  const rest = gross - bedOff - (mask ? mask.qty * maskPrice : 0);          // everything except eye masks
+  const sets = bag.filter(isSet).reduce((n, l) => n + l.qty, 0);
+  const free = rest >= GIFT_AT, giftOff = mask && free ? maskPrice : 0;
+  const pairs = mask ? Math.min(sets, mask.qty - (giftOff ? 1 : 0)) : 0, setOff = Math.max(0, pairs) * GIFT_SET_OFF;
+  return { bedOff, giftOff, setOff, rest, free, hasMask: !!mask, sets, total: gross - bedOff - giftOff - setOff };
+}
 function addonHTML() {
   const m = byId(MASK);
   return `<div class="addon"><a href="#/p/${m.id}">${img(m.img, '')}</a>
-    <div><small>Complete the night</small><b>${m.name}</b><span>${money(m.price)}</span></div>
+    <div><small>Make it a gift set</small><b>${m.name}</b><span><s>${money(m.price)}</s> ${money(m.price - GIFT_SET_OFF)} with any set</span></div>
     <button data-addon>Add</button></div>`;
 }
 const GUIDE = [['XS', '81–84', '61–64', '86–89', '32–33', '24–25', '34–35'], ['S', '86–89', '66–69', '91–94', '34–35', '26–27', '36–37'], ['M', '91–94', '71–74', '96–99', '36–37', '28–29', '38–39'], ['L', '97–102', '77–82', '102–107', '38–40', '30–32', '40–42'], ['XL', '104–109', '84–89', '109–114', '41–43', '33–35', '43–45']];
@@ -427,12 +439,19 @@ function addToBag(id, size, colour = 0) {
 }
 function drawBag() {
   const n = bag.reduce((s, l) => s + l.qty, 0);
-  const saving = bedSaving(bag), total = bag.reduce((s, l) => s + l.qty * priceOf(byId(l.id), l.size), 0) - saving;
+  const m = bagMath(), saving = m.bedOff, total = m.total;
   $('#bag-n').textContent = n;
   const wc = $('#wish-count'); wc.textContent = wish.length; wc.hidden = !wish.length;
-  const left = FREE_SHIP - total;
-  $('#bag-ship').innerHTML = `${!n ? `Complimentary shipping over ${money(FREE_SHIP)}` : left > 0 ? `${money(left)} away from complimentary shipping` : 'You have complimentary shipping'}
-    <div class="bar"><i style="width:${Math.min(100, total / FREE_SHIP * 100)}%"></i></div>`;
+  // one bar, two rewards: complimentary shipping first, then the free eye mask
+  const toShip = FREE_SHIP - total, toGift = GIFT_AT - m.rest;
+  const say = !n ? `Complimentary shipping over ${money(FREE_SHIP)}. A free eye mask over ${money(GIFT_AT)}.`
+    : toShip > 0 ? `You are ${money(toShip)} away from complimentary shipping`
+    : toGift > 0 ? `Shipping is on us. You are ${money(toGift)} away from a free eye mask`
+    : m.hasMask ? 'Shipping is on us, and your eye mask is free' : 'Shipping is on us, and you have a free eye mask waiting';
+  $('#bag-ship').innerHTML = `${say}
+    <div class="bar tiers"><i style="width:${Math.min(100, Math.max(0, m.rest) / GIFT_AT * 100)}%"></i><b style="left:${FREE_SHIP / GIFT_AT * 100}%" class="${toShip <= 0 && n ? 'hit' : ''}"></b><b style="left:100%" class="${m.free && n ? 'hit' : ''}"></b></div>
+    <div class="bar-key"><span style="left:${FREE_SHIP / GIFT_AT * 100}%">Free shipping</span><span style="left:100%">Free eye mask</span></div>
+    ${n && m.free && !m.hasMask ? `<button class="gift-claim" data-addon>Add my free eye mask</button>` : ''}`;
   $('#bag-lines').innerHTML = n ? bag.map((l, i) => { const p = byId(l.id), c = shade(p, l.colour || 0); return `<div class="line">
       <a class="thumb" href="${p.bed ? '#/bedding' : '#/p/' + p.id}">${img(c.img, '')}</a>
       <div><h3>${p.name}</h3><small>${c.name}${l.size ? ' · ' + l.size : ''}</small>
@@ -440,8 +459,8 @@ function drawBag() {
         <button class="rm" data-qty="${i}:0">Remove</button></div>
       <span>${money(priceOf(p, l.size) * l.qty)}</span></div>`; }).join('')
     : `<p class="empty">Your bag is empty.</p>`;
-  if (n && !bag.some(l => l.id === MASK)) $('#bag-lines').insertAdjacentHTML('beforeend', `<div class="bag-add">${addonHTML()}</div>`);
-  $('#bag-foot').innerHTML = n ? `${saving ? `<div class="bag-save"><span>Whole bed, 15% off</span><span>−${money(saving)}</span></div>` : ''}<div class="sum"><span>Subtotal</span><span>${money(total)}</span></div>
+  if (n && !m.hasMask && !m.free && m.sets) $('#bag-lines').insertAdjacentHTML('beforeend', `<div class="bag-add">${addonHTML()}</div>`);
+  $('#bag-foot').innerHTML = n ? `${saving ? `<div class="bag-save"><span>Whole bed, 15% off</span><span>−${money(saving)}</span></div>` : ''}${m.giftOff ? `<div class="bag-save"><span>Free gift: eye mask</span><span>−${money(m.giftOff)}</span></div>` : ''}${m.setOff ? `<div class="bag-save"><span>Gift set saving</span><span>−${money(m.setOff)}</span></div>` : ''}<div class="sum"><span>Subtotal</span><span>${money(total)}</span></div>
     <p>Taxes and shipping are worked out at checkout.</p><button class="btn wide" id="checkout">Checkout</button>`
     : `<a class="btn wide" href="#/shop">Shop all pajamas</a>`;
 }
@@ -473,7 +492,7 @@ function setup() {
   const grid = $('#shop-grid');
   if (grid) {
     const draw = () => {
-      let list = grid.dataset.cat === 'all' ? [...P] : P.filter(p => p.cat === grid.dataset.cat);
+      let list = grid.dataset.cat === 'all' ? [...P] : grid.dataset.cat === 'sale' ? P.filter(p => p.was) : P.filter(p => p.cat === grid.dataset.cat);
       const s = $('#sort').value;
       if (s) list.sort((a, b) => s === 'lo' ? a.price - b.price : b.price - a.price);
       grid.innerHTML = list.map(card).join('');

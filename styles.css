@@ -498,3 +498,19 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.02em; line-height: 1.08; }
 .reel-name i { font-style: normal; }
 .bed-designs button { cursor: pointer; touch-action: auto; }
 .bed-designs button.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+
+
+/* sale banner and link, the two-reward bar in the bag, gift set pricing */
+a.notice { display: block; }
+a.notice:hover u { text-decoration-thickness: 2px; }
+.hot { color: var(--wine); font-weight: 500; }
+.head-links { gap: 18px; }
+.bar.tiers { position: relative; margin: 14px 8px 0 0; }
+.bar.tiers b { position: absolute; top: 50%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--line); }
+.bar.tiers b.hit { background: var(--ink); border-color: var(--ink); }
+.bar-key { position: relative; height: 18px; margin: 8px 8px 0 0; font-size: 11px; color: var(--soft); }
+.bar-key span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.bar-key span:last-child { transform: translateX(-100%); }
+.gift-claim { margin-top: 10px; width: 100%; height: 40px; border: 1px solid var(--ink); border-radius: 2px; font-size: 13px; font-weight: 500; color: var(--ink); transition: background .15s, color .15s; }
+.gift-claim:hover { background: var(--btn); color: var(--btn-ink); }
+.addon span s { margin-right: 4px; }
