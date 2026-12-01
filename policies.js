@@ -23,10 +23,10 @@ const POLICIES = {
   },
   shipping: {
     title: 'Shipping',
-    intro: 'We ship from California to addresses in the United States. Orders over $150 ship free.',
+    intro: 'We ship to addresses in the United States. Your order ships within 10 business days, then takes another 7 to 14 business days to arrive. Orders over $150 ship free.',
     sections: [
-      ['Processing', ['Orders are packed within 1 business day. Weekends and holidays are not business days.', 'You get an email with tracking as soon as your order ships.']],
-      ['Delivery times', ['Standard: 4 to 7 days.', 'Express: 3 to 6 days.', 'These are estimates from the carrier, not guarantees.']],
+      ['When your order ships', ['We ship your order within 10 business days of the day you place it. Weekends and holidays are not business days.', 'You get an email with tracking as soon as it ships.']],
+      ['Delivery times', ['Once shipped, delivery takes another 7 to 14 business days.', 'In total, allow 17 to 24 business days from order to delivery.', 'These are estimates, not guarantees.']],
       ['Cost', ['Complimentary standard shipping on orders over $150.', 'Under $150, the rate for your address is shown at checkout before you pay.']],
       ['Missing, late or damaged parcels', [`If your order has not arrived, or arrived damaged or incomplete, write to ${reach()} within 14 days of the delivery date with your order number and photos.`, 'Damage to the outer packaging alone is not a claim if the item inside is fine.', 'If tracking shows "delivered" and you cannot find the parcel, check with the carrier first, then with us.']],
       ['Addresses', ['Please check your address before you order. We can change it only before the order ships.']],
@@ -64,8 +64,8 @@ const FAQS = [
     ['How do I pick a size?', 'Our sets are cut relaxed, so take your usual size, or one down for a closer fit. There is a size guide and a size finder next to the size buttons on every product page.'],
   ]],
   ['Orders and shipping', [
-    ['Where is my order?', 'You get a confirmation email when you order and a tracking email when it ships, usually within 1 business day.'],
-    ['How long does delivery take?', 'Standard delivery takes 4 to 7 days within the United States, express 3 to 6. Orders over $150 ship free.'],
+    ['Where is my order?', 'You get a confirmation email when you order and a tracking email when it ships, which is within 10 business days.'],
+    ['How long does delivery take?', 'Your order ships within 10 business days, then takes another 7 to 14 business days to arrive, so allow 17 to 24 business days in total. Orders over $150 ship free.'],
     ['My delivery is missing or late', `Write to ${reach()} with your order number. Claims for missing or damaged parcels need to reach us within 14 days of the delivery date.`],
     ['Can I change my address or cancel?', 'Within 12 hours of ordering, and only before the order ships. After that it cannot be changed or cancelled, but you can return it.'],
   ]],
