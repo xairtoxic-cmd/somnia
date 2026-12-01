@@ -108,7 +108,8 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const money = n => '$' + n.toFixed(2).replace(/\.00$/, '');
 const img = (n, alt = '', eager) => `<img src="assets/${n}.webp" alt="${alt}" ${eager ? '' : 'loading="lazy"'}>`;
-const byId = id => P.find(p => p.id === id);
+const byId = id => P.find(p => p.id === id) || BED.find(p => p.id === id);
+const priceOf = (p, size) => p.prices?.[size] ?? p.price;
 const store = {
   get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
   set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
@@ -274,6 +275,7 @@ const views = {
   p(id) {
     const p = byId(id);
     if (!p) return views.missing();
+    if (p.bed) return views.bedding();
     const f = fabricOf(p), others = P.filter(o => o.id !== p.id).slice(0, 3);
     const wears = p.details.find(d => /^Model wears/.test(d));
     return `
@@ -315,6 +317,8 @@ const views = {
 
     <div class="buybar" id="buybar"><span><b>${p.name}</b>${money(p.price)}</span><button class="btn" data-buybar>Add to bag</button></div>`;
   },
+
+  bedding() { return beddingView(); },
 
   wishlist() {
     const items = P.filter(p => wish.includes(p.id));
@@ -390,18 +394,18 @@ function addToBag(id, size, colour = 0) {
 }
 function drawBag() {
   const n = bag.reduce((s, l) => s + l.qty, 0);
-  const total = bag.reduce((s, l) => s + l.qty * byId(l.id).price, 0);
+  const total = bag.reduce((s, l) => s + l.qty * priceOf(byId(l.id), l.size), 0);
   $('#bag-n').textContent = n;
   const wc = $('#wish-count'); wc.textContent = wish.length; wc.hidden = !wish.length;
   const left = FREE_SHIP - total;
   $('#bag-ship').innerHTML = `${!n ? `Complimentary shipping over ${money(FREE_SHIP)}` : left > 0 ? `${money(left)} away from complimentary shipping` : 'You have complimentary shipping'}
     <div class="bar"><i style="width:${Math.min(100, total / FREE_SHIP * 100)}%"></i></div>`;
   $('#bag-lines').innerHTML = n ? bag.map((l, i) => { const p = byId(l.id), c = shade(p, l.colour || 0); return `<div class="line">
-      <a class="thumb" href="#/p/${p.id}">${img(c.img, '')}</a>
+      <a class="thumb" href="${p.bed ? '#/bedding' : '#/p/' + p.id}">${img(c.img, '')}</a>
       <div><h3>${p.name}</h3><small>${c.name}${l.size ? ' · ' + l.size : ''}</small>
         <span class="qty"><button data-qty="${i}:-1" aria-label="One fewer">−</button>${l.qty}<button data-qty="${i}:1" aria-label="One more">+</button></span>
         <button class="rm" data-qty="${i}:0">Remove</button></div>
-      <span>${money(p.price * l.qty)}</span></div>`; }).join('')
+      <span>${money(priceOf(p, l.size) * l.qty)}</span></div>`; }).join('')
     : `<p class="empty">Your bag is empty.</p>`;
   if (n && !bag.some(l => l.id === MASK)) $('#bag-lines').insertAdjacentHTML('beforeend', `<div class="bag-add">${addonHTML()}</div>`);
   $('#bag-foot').innerHTML = n ? `<div class="sum"><span>Subtotal</span><span>${money(total)}</span></div>
@@ -448,6 +452,7 @@ function setup() {
   // home banner: each film starts a little later than the last, so the studio is never empty across the row
   $$('.banner video').forEach(v => v.addEventListener('loadedmetadata', () => { v.currentTime = +v.dataset.start; }, { once: true }));
   setupReel();
+  setupBedding();
   const banner = $('.banner');
   if (banner && 'IntersectionObserver' in window && !calm) new IntersectionObserver(([e]) => $$('video', banner).forEach(v => e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.05 }).observe(banner);
 }
@@ -456,7 +461,7 @@ function route() {
   const [name = '', arg] = location.hash.replace(/^#\/?/, '').split('/');
   const view = name === '' || name === 'quiz' ? views.home : views[name] && name !== 'home' && name !== 'missing' ? views[name] : views.missing;
   $('#app').innerHTML = view(arg);
-  const titles = { '': 'Pajamas for sleeping in', quiz: 'Sleeper quiz', shop: (CATS[arg] || CATS.all).title, p: byId(arg)?.name, about: 'Our story', care: 'Care', wishlist: 'Wishlist' };
+  const titles = { '': 'Pajamas for sleeping in', quiz: 'Sleeper quiz', shop: (CATS[arg] || CATS.all).title, p: byId(arg)?.name, about: 'Our story', care: 'Care', wishlist: 'Wishlist', bedding: 'Make your bed' };
   document.title = `${titles[name] || 'Not found'} | Somnia`;
   closeDrawers(true);
   window.scrollTo({ top: 0, behavior: 'instant' });
