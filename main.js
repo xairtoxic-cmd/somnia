@@ -356,12 +356,12 @@ const views = {
           <button class="wish ${wish.includes(p.id) ? 'on' : ''}" data-wish="${p.id}" aria-label="Save ${p.name}" aria-pressed="${wish.includes(p.id)}">${HEART}</button></div>
         <p class="hint" id="hint" role="alert"></p>
         ${p.oneSize ? '' : addonHTML()}
-        <p class="trust">Complimentary US shipping over ${money(FREE_SHIP)} · ${p.id === MASK ? '100' : '30'}-day returns${wears ? ` · ${wears}` : ''}</p>
+        <p class="trust">Complimentary shipping over ${money(FREE_SHIP)} · ${p.id === MASK ? '100' : '30'}-day returns${wears ? ` · ${wears}` : ''}</p>
 
         <details class="acc" open><summary>Details</summary><div><ul>${p.details.map(d => `<li>${d}</li>`).join('')}</ul></div></details>
         <details class="acc"><summary>Fabric</summary><div><p>${f.name}. ${f.line}</p></div></details>
         <details class="acc"><summary>Care</summary><div><p>${careOf(p)}</p></div></details>
-        <details class="acc"><summary>Shipping</summary><div><p>Complimentary US shipping on orders over ${money(FREE_SHIP)}. Ships within 10 business days, then 7 to 14 business days to arrive. <a class="link" href="#/shipping">Shipping</a></p></div></details>
+        <details class="acc"><summary>Shipping</summary><div><p>Complimentary shipping on orders over ${money(FREE_SHIP)}. Ships within 10 business days, then 7 to 14 business days to arrive. <a class="link" href="#/shipping">Shipping</a></p></div></details>
         <details class="acc"><summary>Returns</summary><div><p>${p.id === MASK ? '100 days' : '30 days'} from delivery to return it unused, in its original packaging. <a class="link" href="#/returns">Returns & refunds</a></p></div></details>
       </div>
     </section>

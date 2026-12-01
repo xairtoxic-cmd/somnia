@@ -1,6 +1,6 @@
 /* Somnia storefront — static prototype. Bag and wishlist live in localStorage; nothing is sent anywhere. */
 
-const FREE_SHIP = 150; // placeholder threshold, USD. Somnia is based in California
+let FREE_SHIP = 150; // placeholder threshold, USD. Somnia is based in California
 const SIZES = ['XS', 'S', 'M', 'L', 'XL'];
 
 const FABRICS = {
@@ -111,7 +111,10 @@ const FIND = [
 /* ---------- helpers ---------- */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const money = n => '$' + n.toFixed(2).replace(/\.00$/, '');
+const SOMNIA_FMT = window.SOMNIA_LOCAL && SOMNIA_LOCAL.currency !== 'USD' ? new Intl.NumberFormat('en', { style: 'currency', currency: SOMNIA_LOCAL.currency, currencyDisplay: 'narrowSymbol' }) : null;
+const money = n => SOMNIA_FMT ? SOMNIA_FMT.format(n).replace(/[.,]00$/, '') : '$' + n.toFixed(2).replace(/\.00$/, '');
+if (window.somniaLocalize) somniaLocalize(v => { FREE_SHIP = v.ship; GIFT_AT = v.gift; GIFT_SET_OFF = v.setOff; });
+document.querySelectorAll('[data-gift-at]').forEach(e => e.textContent = money(GIFT_AT));
 const img = (n, alt = '', eager) => `<img src="${AB}${n}.webp" alt="${alt}" ${eager ? '' : 'loading="lazy"'}>`;
 const byId = id => P.find(p => p.id === id) || BED.find(p => p.id === id);
 const priceOf = (p, size) => p.prices?.[size] ?? p.price;
@@ -356,12 +359,12 @@ const views = {
           <button class="wish ${wish.includes(p.id) ? 'on' : ''}" data-wish="${p.id}" aria-label="Save ${p.name}" aria-pressed="${wish.includes(p.id)}">${HEART}</button></div>
         <p class="hint" id="hint" role="alert"></p>
         ${p.oneSize ? '' : addonHTML()}
-        <p class="trust">Complimentary US shipping over ${money(FREE_SHIP)} · ${p.id === MASK ? '100' : '30'}-day returns${wears ? ` · ${wears}` : ''}</p>
+        <p class="trust">Complimentary shipping over ${money(FREE_SHIP)} · ${p.id === MASK ? '100' : '30'}-day returns${wears ? ` · ${wears}` : ''}</p>
 
         <details class="acc" open><summary>Details</summary><div><ul>${p.details.map(d => `<li>${d}</li>`).join('')}</ul></div></details>
         <details class="acc"><summary>Fabric</summary><div><p>${f.name}. ${f.line}</p></div></details>
         <details class="acc"><summary>Care</summary><div><p>${careOf(p)}</p></div></details>
-        <details class="acc"><summary>Shipping</summary><div><p>Complimentary US shipping on orders over ${money(FREE_SHIP)}. Ships within 10 business days, then 7 to 14 business days to arrive. <a class="link" href="#/shipping">Shipping</a></p></div></details>
+        <details class="acc"><summary>Shipping</summary><div><p>Complimentary shipping on orders over ${money(FREE_SHIP)}. Ships within 10 business days, then 7 to 14 business days to arrive. <a class="link" href="#/shipping">Shipping</a></p></div></details>
         <details class="acc"><summary>Returns</summary><div><p>${p.id === MASK ? '100 days' : '30 days'} from delivery to return it unused, in its original packaging. <a class="link" href="#/returns">Returns & refunds</a></p></div></details>
       </div>
     </section>
@@ -414,7 +417,7 @@ const views = {
 
 /* ---------- add-on, size guide, larger photos ---------- */
 const MASK = 'silk-eye-mask';
-const GIFT_AT = 450, GIFT_SET_OFF = 20;   // spend this much and the eye mask is free; with any set it is this much less
+let GIFT_AT = 450, GIFT_SET_OFF = 20;   // spend this much and the eye mask is free; with any set it is this much less
 const isSet = l => { const p = byId(l.id); return !p.bed && !p.oneSize; };
 function bagMath() {
   const bedOff = bedSaving(bag), mask = bag.find(l => l.id === MASK), maskPrice = byId(MASK).price;
