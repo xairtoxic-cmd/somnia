@@ -338,12 +338,13 @@ const views = {
           <button class="wish ${wish.includes(p.id) ? 'on' : ''}" data-wish="${p.id}" aria-label="Save ${p.name}" aria-pressed="${wish.includes(p.id)}">${HEART}</button></div>
         <p class="hint" id="hint" role="alert"></p>
         ${p.oneSize ? '' : addonHTML()}
-        <p class="trust">Complimentary US shipping over ${money(FREE_SHIP)}${wears ? ` · ${wears}` : ''}</p>
+        <p class="trust">Complimentary US shipping over ${money(FREE_SHIP)} · ${p.id === MASK ? '100' : '30'}-day returns${wears ? ` · ${wears}` : ''}</p>
 
         <details class="acc" open><summary>Details</summary><div><ul>${p.details.map(d => `<li>${d}</li>`).join('')}</ul></div></details>
         <details class="acc"><summary>Fabric</summary><div><p>${f.name}. ${f.line}</p></div></details>
         <details class="acc"><summary>Care</summary><div><p>${careOf(p)}</p></div></details>
-        <details class="acc"><summary>Shipping</summary><div><p>Complimentary US shipping on orders over ${money(FREE_SHIP)}. Sent from California.</p></div></details>
+        <details class="acc"><summary>Shipping</summary><div><p>Complimentary US shipping on orders over ${money(FREE_SHIP)}, packed within 1 business day and sent from California. <a class="link" href="#/shipping">Shipping</a></p></div></details>
+        <details class="acc"><summary>Returns</summary><div><p>${p.id === MASK ? '100 days' : '30 days'} from delivery to return it unused, in its original packaging. <a class="link" href="#/returns">Returns & refunds</a></p></div></details>
       </div>
     </section>
 
@@ -353,6 +354,11 @@ const views = {
   },
 
   bedding() { return beddingView(); },
+  returns() { return policyView('returns'); },
+  shipping() { return policyView('shipping'); },
+  terms() { return policyView('terms'); },
+  privacy() { return policyView('privacy'); },
+  faq() { return faqView(); },
 
   wishlist() {
     const items = P.filter(p => wish.includes(p.id));
@@ -461,7 +467,7 @@ function drawBag() {
     : `<p class="empty">Your bag is empty.</p>`;
   if (n && !m.hasMask && !m.free && m.sets) $('#bag-lines').insertAdjacentHTML('beforeend', `<div class="bag-add">${addonHTML()}</div>`);
   $('#bag-foot').innerHTML = n ? `${saving ? `<div class="bag-save"><span>Whole bed, 15% off</span><span>−${money(saving)}</span></div>` : ''}${m.giftOff ? `<div class="bag-save"><span>Free gift: eye mask</span><span>−${money(m.giftOff)}</span></div>` : ''}${m.setOff ? `<div class="bag-save"><span>Gift set saving</span><span>−${money(m.setOff)}</span></div>` : ''}<div class="sum"><span>Subtotal</span><span>${money(total)}</span></div>
-    <p>Taxes and shipping are worked out at checkout.</p><button class="btn wide" id="checkout">Checkout</button>`
+    <p>Taxes and shipping are worked out at checkout. 30-day returns.</p><button class="btn wide" id="checkout">Checkout</button>`
     : `<a class="btn wide" href="#/shop">Shop all pajamas</a>`;
 }
 
@@ -514,7 +520,7 @@ function route() {
   const [name = '', arg] = location.hash.replace(/^#\/?/, '').split('/');
   const view = name === '' || name === 'quiz' ? views.home : views[name] && name !== 'home' && name !== 'missing' ? views[name] : views.missing;
   $('#app').innerHTML = view(arg);
-  const titles = { '': 'Pajamas for sleeping in', quiz: 'Sleeper quiz', shop: (CATS[arg] || CATS.all).title, p: byId(arg)?.name, about: 'Our story', care: 'Care', wishlist: 'Wishlist', bedding: 'Make your bed' };
+  const titles = { '': 'Pajamas for sleeping in', quiz: 'Sleeper quiz', shop: (CATS[arg] || CATS.all).title, p: byId(arg)?.name, about: 'Our story', care: 'Care', wishlist: 'Wishlist', bedding: 'Make your bed', returns: 'Returns & refunds', shipping: 'Shipping', terms: 'Terms of service', privacy: 'Privacy', faq: 'FAQ' };
   document.title = `${titles[name] || 'Not found'} | Somnia`;
   closeDrawers(true);
   window.scrollTo({ top: 0, behavior: 'instant' });
