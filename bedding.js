@@ -63,7 +63,7 @@ function bedBuilderHTML() {
       <div class="bed-panel">
         <div class="label">Bed size</div>
         <div class="chips" id="bed-sizes">${BED_SIZES.map(z => `<button class="${z === s.size ? 'on' : ''}" data-bedsize="${z}" aria-pressed="${z === s.size}">${z}</button>`).join('')}</div>
-        <div class="label">Linen <span id="bed-linen-for">for the ${BED_PIECES.find(p => p.key === s.sel).label.toLowerCase()}</span></div>
+        <div class="label" id="bed-linen-label">Linen <span id="bed-linen-for">for the ${BED_PIECES.find(p => p.key === s.sel).label.toLowerCase()}</span></div>
         <div class="bed-designs">${BED_FABRICS.map((d, i) => `<button class="${s.f[s.sel] === i && s.on[s.sel] ? 'on' : ''}" data-design="${i}" title="${d.name}" aria-label="${d.name}">${bedChip(d)}<small>${d.name}</small></button>`).join('')}</div>
         <div class="label">Your pieces</div>
         <div id="bed-panel">${bedPanelHTML()}</div>
@@ -130,6 +130,13 @@ function bedDraw() {
 function setupBedding() {
   const root = document.getElementById('bedding'); if (!root) return;
   const cv = document.getElementById('bed-canvas');
+  // phones: the linens sit right under the bed and the two stay on screen together, so nobody scrolls between them
+  if (matchMedia('(max-width: 1000px)').matches) {
+    const stage = root.querySelector('.bed-stage'), panel = root.querySelector('.bed-panel'), tools = root.querySelector('.bed-tools');
+    stage.append(document.getElementById('bed-linen-label'), root.querySelector('.bed-designs'));
+    panel.append(tools);
+    root.classList.add('compact');
+  }
   let art = null;
   bedLoad().then(a => { art = a; bedDraw(); });
   const pieceAt = e => {

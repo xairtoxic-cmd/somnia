@@ -529,3 +529,19 @@ a.notice:hover u { text-decoration-thickness: 2px; }
 @media (max-width: 1000px) { .foot-cols { grid-template-columns: 1fr 1fr; } }
 
 .head-links { gap: 24px; }
+
+
+/* phones: bed and linens pinned together under the header */
+@media (max-width: 1000px) {
+  .bedding.compact .bed-stage { position: sticky; top: 56px; z-index: 6; margin: 0 calc(var(--pad) * -1); padding: 4px var(--pad) 10px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .bedding.compact #bed-canvas { max-height: 36vh; }
+  .bedding.compact .bed-said { margin: 0 0 6px; }
+  .bedding.compact #bed-linen-label { margin: 0 0 6px; font-size: 12px; }
+  .bedding.compact .bed-designs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad) 2px; }
+  .bedding.compact .bed-designs::-webkit-scrollbar { display: none; }
+  .bedding.compact .bed-designs button { flex: 0 0 58px; padding: 4px 4px 5px; gap: 3px; }
+  .bedding.compact .bed-designs small { font-size: 10px; }
+  .bedding.compact .bed-tools { justify-content: flex-start; margin: 18px 0 0; }
+  .bedding.compact .bed-panel .label:first-child { margin-top: 18px; }
+}
+@media (max-width: 1000px) { .bedding.compact { grid-template-columns: minmax(0, 1fr); } .bedding.compact .bed-stage { min-width: 0; max-width: 100vw; overflow: hidden; } .bedding.compact .bed-panel { min-width: 0; } }
