@@ -725,3 +725,12 @@ h1 em, h2 em { font-family: var(--serif); font-style: normal; font-weight: 650; 
 .ft-pic img { position: absolute; inset: 0; }
 .sticker svg.moon-ico { position: relative; }
 @media (max-width: 1000px) { .big-word { font-size: 28px; } .ft-pic { min-height: 300px; } }
+
+/* product film */
+.gallery figure.film { position: relative; }
+.gallery figure.film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.film-btn { position: absolute; left: 14px; bottom: 14px; padding: 8px 16px; border-radius: 999px; background: #fff; color: var(--wine); border: 1.500px solid var(--wine); font-size: 12px; font-weight: 700; letter-spacing: .050em; text-transform: uppercase; }
+.film-btn:hover { background: var(--pink); }
+@media (prefers-reduced-motion: reduce) { .gallery figure.film video { animation: none; } }
+.gallery figure.film { background: #bbb6ac; }
+.gallery figure.film video { object-fit: contain; }

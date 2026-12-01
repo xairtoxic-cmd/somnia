@@ -22,6 +22,12 @@ const FABRICS = {
 };
 
 const P = [
+  { id: 'feather-satin-set', name: 'Feather Satin Set', fabric: 'silk', fabricName: 'Satin with feather trim', cat: 'feather', price: 245, colour: 'Cream', hex: '#f1e6cf', img: 'p-feather-front', tag: 'New', best: 1,
+    video: 'feather-set-walk', gallery: ['p-feather-side', 'p-feather-arms', 'p-feather-shirt', 'p-feather-pants'],
+    fab: { name: 'Satin', line: 'A fluid satin with a soft, even sheen, finished with a full feather trim at each cuff and trouser hem.', care: 'Hand wash cold, keep the feathers dry' },
+    careLong: 'Hand wash cold or dry clean. Keep the feather trim out of water where you can, shake it out and let it air dry, and never tumble dry or iron over the feathers.',
+    lede: 'The one for getting ready, staying in and being photographed. An oversized satin shirt and wide-leg trouser in cream, with feather cuffs and feather hems that move when you do.',
+    details: ['Oversized shirt with notch lapel collar and covered buttons', 'Dropped shoulder and wide sleeve with feather cuffs', 'Wide-leg trouser with elastic waist and feather hems', 'Model wears size S'] },
   { id: 'long-silk-set', name: 'Long Silk Set', fabric: 'silk', fabricName: 'Washable Silk', cat: 'silk', price: 295, colour: 'Midnight', hex: '#1c2548', img: 'p-silk-long', extra: 'detail-silk', tag: 'Bestseller', best: 1,
     lede: 'The set Somnia started with. A notch-collar shirt and straight trouser in washable mulberry silk, finished with ivory piping and shell-style buttons.',
     details: ['Relaxed shirt with chest pocket', 'Straight trouser, covered elastic waist with drawcord', 'Ivory contrast piping', 'Model wears size S'] },
@@ -53,6 +59,7 @@ const CATS = {
   silk: { title: 'Washable Silk', text: 'Mulberry silk you can put in the machine. Cool, fluid and made to be worn every night.', img: 'hero-silk' },
   cotton: { title: 'Cotton', text: 'Crisp poplin and soft modal jersey for every season.', img: 'life-poplin' },
   essentials: { title: 'Sleep Essentials', text: 'A mask for the light, a pillowcase for your skin.', img: 'detail-silk' },
+  feather: { title: 'Feather Sets', text: 'Satin pajamas with feather cuffs and hems, for the nights you dress up to stay in.', img: 'p-feather-arms' },
 };
 
 const ICON = d => `<svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -106,7 +113,7 @@ function card(p) {
     <p class="price">${money(p.price)}</p>
   </article>`;
 }
-const word = p => p.id.includes('mask') ? 'mask' : p.id.includes('pillow') ? 'pillow' : p.id.includes('robe') ? 'robe' : { silk: 'silk', cotton: 'poplin', jersey: 'jersey' }[p.fabric];
+const word = p => p.id.includes('feather') ? 'feather' : p.id.includes('mask') ? 'mask' : p.id.includes('pillow') ? 'pillow' : p.id.includes('robe') ? 'robe' : { silk: 'silk', cotton: 'poplin', jersey: 'jersey' }[p.fabric];
 const ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 const SHOPBY = [
   ['silk', 'Washable silk', 'detail-silk', '#/shop/silk'], ['cotton', 'Crisp poplin', 'life-poplin', '#/shop/cotton'],
@@ -202,13 +209,16 @@ const views = {
   p(id) {
     const p = byId(id);
     if (!p) return views.missing();
-    const f = FABRICS[p.fabric];
+    const f = { ...FABRICS[p.fabric], ...p.fab };
     const others = P.filter(o => o.id !== p.id && (o.cat === p.cat || o.fabric === p.fabric)).slice(0, 4);
+    const more = p.gallery || (p.extra ? [p.extra] : []);
     return `
     <section class="pdp">
       <div class="gallery">
-        <figure class="${p.extra ? '' : 'solo'}">${img(p.img, `${p.name} in ${p.colour}`, 1)}</figure>
-        ${p.extra ? `<figure>${img(p.extra, `${p.fabricName} in detail`)}</figure>` : ''}
+        ${p.video ? `<figure class="film"><video src="assets/video/${p.video}.mp4" poster="assets/video/${p.video}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="${p.name} worn by a model who walks in, poses and walks out"></video>
+          <button class="film-btn" data-film aria-label="Pause the film" aria-pressed="false">Pause</button></figure>` : ''}
+        <figure class="${more.length || p.video ? '' : 'solo'}">${img(p.img, `${p.name} in ${p.colour}`, 1)}</figure>
+        ${more.map(g => `<figure>${img(g, `${p.name}, another view`)}</figure>`).join('')}
       </div>
       <div class="info">
         <p class="crumb"><a href="#/shop">Shop</a> / <a href="#/shop/${p.cat}">${CATS[p.cat].title}</a></p>
@@ -224,7 +234,7 @@ const views = {
         <ul class="perks"><li>Complimentary shipping over ${money(FREE_SHIP)}</li><li>${f.care}</li></ul>
         <details class="acc" open><summary>Details</summary><div><ul>${p.details.map(d => `<li>${d}</li>`).join('')}</ul></div></details>
         <details class="acc"><summary>Fabric</summary><div><p>${f.name}. ${f.line}</p></div></details>
-        <details class="acc"><summary>Care</summary><div><p>${f.care}. Wash with like colours, skip the bleach and fabric softener, and dry flat or on a line out of direct sun.</p></div></details>
+        <details class="acc"><summary>Care</summary><div><p>${p.careLong || `${f.care}. Wash with like colours, skip the bleach and fabric softener, and dry flat or on a line out of direct sun.`}</p></div></details>
       </div>
     </section>
     <section class="sec"><div class="sec-head"><h2>Goes well with</h2></div><div class="grid">${others.map(card).join('')}</div></section>`;
@@ -426,9 +436,13 @@ function route() {
 /* ---------- events ---------- */
 let size = null;
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-ftab],[data-lights],[data-wish],[data-quick],[data-tab],[data-rail],[data-find],[data-size],[data-qty],[data-close],#add,#checkout,#menu-open,#bag-open,#scrim');
+  const t = e.target.closest('[data-film],[data-ftab],[data-lights],[data-wish],[data-quick],[data-tab],[data-rail],[data-find],[data-size],[data-qty],[data-close],#add,#checkout,#menu-open,#bag-open,#scrim');
   if (!t) return;
-  if ('lights' in t.dataset) {
+  if ('film' in t.dataset) {
+    const v = t.parentElement.querySelector('video'), stop = !v.paused;
+    stop ? v.pause() : v.play();
+    t.textContent = stop ? 'Play' : 'Pause'; t.setAttribute('aria-pressed', stop); t.setAttribute('aria-label', stop ? 'Play the film' : 'Pause the film');
+  } else if ('lights' in t.dataset) {
     const on = !document.documentElement.classList.contains('night');
     setLights(on); toast(on ? 'Lights out. Sweet dreams.' : 'Good morning.');
   } else if (t.dataset.wish) {
