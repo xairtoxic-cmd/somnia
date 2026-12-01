@@ -917,3 +917,11 @@ h1 em, h2 em { font-family: var(--serif); font-style: normal; font-weight: 650; 
 @media (prefers-reduced-motion: reduce) { .desk::before { animation: none; } }
 
 @media (max-width: 1000px) { .win-pic b { white-space: normal; border-radius: 12px; line-height: 1.250; } }
+
+/* ================= logo, second version: SOMNIA in extra bold capitals ================= */
+.logo { aspect-ratio: 5.308; -webkit-mask-image: url(assets/logo.png?v=2); mask-image: url(assets/logo.png?v=2); }
+.wordmark .logo { width: 150px; }
+.foot-mark .logo { opacity: .200; }
+.big-word { font-family: var(--font); font-weight: 800; text-transform: uppercase; letter-spacing: -0.030em; font-size: clamp(24px, 2.600vw, 38px); }
+@media (max-width: 1000px) { .big-word { font-size: 22px; } }
+@media (max-width: 560px) { .wordmark .logo { width: 112px; } }
