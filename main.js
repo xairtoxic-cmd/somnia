@@ -55,6 +55,11 @@ const P = [
     pitch: 'the least you can wear to bed. the most fun.',
     lede: 'A scoop-neck cami and a low-rise short in big-spot leopard, with thin straps and a blush pink trim. Made for warm nights and warm sleepers.',
     details: ['Scoop-neck cami with thin straps', 'Low-rise short', 'Blush pink trim at the neckline and waist', 'Model wears size S'] },
+  { id: 'leopard-prowl-set', name: 'Leopard Prowl Set', fabric: 'silk', fabricName: 'Printed satin', cat: 'leopard', price: 175, colour: 'Ivory', hex: '#efe6d8', img: 'p-prowl-front', video: 'leopard-prowl-set-walk',
+    gallery: ['p-prowl-side', 'p-prowl-arms', 'p-prowl-hip'],
+    fab: { name: 'Printed satin', line: 'A fluid ivory satin with a soft sheen, printed with large hand-drawn leopards and finished with dark piping.', care: 'Machine wash cold, in a bag' },
+    lede: 'A long-sleeve shirt and wide-leg trouser in ivory satin, with big prowling leopards drawn across it and dark piping at every edge. The grown-up leopard.',
+    details: ['Shirt with notch collar, chest pocket and dark piping', 'Wide-leg trouser with elastic waist', 'Large prowling leopard print', 'Model wears size S'] },
   { id: 'cake-satin-set', name: 'Cake Satin Set', fabric: 'silk', fabricName: 'Printed satin', cat: 'cake', price: 165, colour: 'Butter', hex: '#f5ecc0', img: 'p-cake-front', video: 'cake-set-walk',
     gallery: ['p-cake-side', 'p-cake-arms'],
     fab: { name: 'Printed satin', line: 'A fluid satin with a soft sheen in pale butter yellow, printed all over with little vintage cakes.', care: 'Machine wash cold, in a bag' },
@@ -70,7 +75,7 @@ const P = [
 const CATS = {
   all: { title: 'Shop All', text: 'Everything from Somnia in one place.', img: 'p-feather-burgundy-arms' },
   feather: { title: 'Feather Sets', text: 'Satin pajamas with feather cuffs and hems, for the nights you dress up to stay in.', img: 'p-feather-arms' },
-  leopard: { title: 'Leopard', text: 'Two leopard sets: a long-sleeve shirt with shorts, and a cami with shorts.', img: 'p-leopard-shirt-arms' },
+  leopard: { title: 'Leopard', text: 'Leopard three ways: a satin shirt with shorts, a cami with shorts, and big prowling leopards on ivory satin.', img: 'p-leopard-shirt-arms' },
   check: { title: 'Check', text: 'Brushed cotton check in forest green and cloud grey, for cold nights.', img: 'p-check-arms' },
   cake: { title: 'Cake', text: 'Butter-yellow satin printed with little vintage cakes.' },
   accessories: { title: 'Accessories', text: 'Small things for better sleep, starting with a silk eye mask.' },
@@ -165,7 +170,7 @@ const views = {
 
     <section class="sec">
       <div class="sec-head"><h2>The collection</h2><a class="link" href="#/shop">Shop all</a></div>
-      <div class="grid five">${P.filter(p => !p.oneSize).map(card).join('')}</div>
+      <div class="grid three">${P.filter(p => !p.oneSize).map(card).join('')}</div>
     </section>
 
     <section class="feature">
@@ -250,7 +255,7 @@ const views = {
       <section class="feature">
         <div class="feature-pic">${img('p-feather-arms', 'The Feather Satin Set in cream')}</div>
         <div class="feature-copy"><h2>A small range, on purpose</h2>
-          <p>Right now Somnia is five sets: satin with feather trim in three colours, leopard two ways, a brushed check in two colours, and a butter-yellow cake print.</p>
+          <p>Right now Somnia is six sets: satin with feather trim in three colours, leopard three ways, a brushed check in two colours, and a butter-yellow cake print.</p>
           <p>Each one is cut loose enough to sleep in and put together enough to answer the door in.</p>
           <a class="btn" href="#/shop">Shop all pajamas</a></div>
       </section>
