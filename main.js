@@ -26,7 +26,7 @@ const P = [
     video: 'feather-set-walk', gallery: ['p-feather-side', 'p-feather-arms', 'p-feather-shirt', 'p-feather-pants'],
     colours: [
       { name: 'Cream', hex: '#f1e6cf', img: 'p-feather-front', video: 'feather-set-walk', gallery: ['p-feather-side', 'p-feather-arms', 'p-feather-shirt', 'p-feather-pants'] },
-      { name: 'Black', hex: '#17161a', img: 'p-feather-black-front', fit: 1, gallery: ['p-feather-black-side', 'p-feather-black-arms', 'p-feather-black-pockets'] },
+      { name: 'Black', hex: '#17161a', img: 'p-feather-black-front', fit: 1, video: 'feather-set-walk-black', filmBg: '#c7bdb5', gallery: ['p-feather-black-side', 'p-feather-black-arms', 'p-feather-black-pockets', 'p-feather-black-shirt', 'p-feather-black-pants'] },
     ],
     fab: { name: 'Satin', line: 'A fluid satin with a soft, even sheen, finished with a full feather trim at each cuff and trouser hem.', care: 'Hand wash cold, keep the feathers dry' },
     careLong: 'Hand wash cold or dry clean. Keep the feather trim out of water where you can, shake it out and let it air dry, and never tumble dry or iron over the feathers.',
@@ -123,7 +123,7 @@ function galleryHTML(p) {
   const c = shade(p), more = c.gallery || [];
   const wears = (p.details.find(d => /^Model wears/.test(d)) || '').replace('size ', '');
   const fit = c.fit ? ' fit' : '';
-  return `${c.video ? `<figure class="film"><video src="assets/video/${c.video}.mp4" poster="assets/video/${c.video}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="${p.name} worn by a model who walks in, poses and walks out"></video>
+  return `${c.video ? `<figure class="film"${c.filmBg ? ` style="background:${c.filmBg}"` : ''}><video src="assets/video/${c.video}.mp4" poster="assets/video/${c.video}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="${p.name} worn by a model who walks in, poses and walks out"></video>
           <button class="film-btn" data-film aria-label="Pause the film" aria-pressed="false">Pause</button></figure>` : ''}
         <figure class="${more.length || c.video ? '' : 'solo'}${fit}">${img(c.img, `${p.name} in ${c.name}`, 1)}${wears ? `<figcaption class="wears">${wears}</figcaption>` : ''}</figure>
         ${more.map(g => `<figure class="${fit.trim()}">${img(g, `${p.name} in ${c.name}, another view`)}</figure>`).join('')}`;
