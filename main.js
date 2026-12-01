@@ -55,6 +55,11 @@ const P = [
     pitch: 'the least you can wear to bed. the most fun.',
     lede: 'A scoop-neck cami and a low-rise short in big-spot leopard, with thin straps and a blush pink trim. Made for warm nights and warm sleepers.',
     details: ['Scoop-neck cami with thin straps', 'Low-rise short', 'Blush pink trim at the neckline and waist', 'Model wears size S'] },
+  { id: 'cake-satin-set', name: 'Cake Satin Set', fabric: 'silk', fabricName: 'Printed satin', cat: 'cake', price: 165, colour: 'Butter', hex: '#f5ecc0', img: 'p-cake-front', video: 'cake-set-walk',
+    gallery: ['p-cake-side', 'p-cake-arms'],
+    fab: { name: 'Printed satin', line: 'A fluid satin with a soft sheen in pale butter yellow, printed all over with little vintage cakes.', care: 'Machine wash cold, in a bag' },
+    lede: 'A long-sleeve shirt and wide-leg trouser in butter-yellow satin, covered in heart cakes, cherry cakes and tiered cakes. Pajamas for birthdays, and for every night that should feel like one.',
+    details: ['Relaxed shirt with notch collar, piping and cuffed sleeves', 'Wide-leg trouser with elastic waist', 'All-over cake print', 'Model wears size S'] },
   { id: 'silk-eye-mask', name: 'Five More Minutes Eye Mask', fabric: 'silk', fabricName: 'Silk', cat: 'accessories', price: 45, colour: 'Cream', hex: '#efe3cc', img: 'p-eye-mask', oneSize: 1,
     fab: { name: 'Silk', line: 'Smooth silk with a soft sheen, cool against the skin and gentle on lashes and hair.', care: 'Hand wash cold' },
     careLong: 'Hand wash cold with a mild detergent, press the water out in a towel and dry flat out of direct sun. Do not wring, bleach or tumble dry.',
@@ -67,6 +72,7 @@ const CATS = {
   feather: { title: 'Feather Sets', text: 'Satin pajamas with feather cuffs and hems, for the nights you dress up to stay in.', img: 'p-feather-arms' },
   leopard: { title: 'Leopard', text: 'Two leopard sets: a long-sleeve shirt with shorts, and a cami with shorts.', img: 'p-leopard-shirt-arms' },
   check: { title: 'Check', text: 'Brushed cotton check in forest green and cloud grey, for cold nights.', img: 'p-check-arms' },
+  cake: { title: 'Cake', text: 'Butter-yellow satin printed with little vintage cakes.' },
   accessories: { title: 'Accessories', text: 'Small things for better sleep, starting with a silk eye mask.' },
 };
 
@@ -159,7 +165,7 @@ const views = {
 
     <section class="sec">
       <div class="sec-head"><h2>The collection</h2><a class="link" href="#/shop">Shop all</a></div>
-      <div class="grid">${P.filter(p => !p.oneSize).map(card).join('')}</div>
+      <div class="grid five">${P.filter(p => !p.oneSize).map(card).join('')}</div>
     </section>
 
     <section class="feature">
@@ -244,7 +250,7 @@ const views = {
       <section class="feature">
         <div class="feature-pic">${img('p-feather-arms', 'The Feather Satin Set in cream')}</div>
         <div class="feature-copy"><h2>A small range, on purpose</h2>
-          <p>Right now Somnia is four sets: satin with feather trim in three colours, leopard two ways, and a brushed check.</p>
+          <p>Right now Somnia is five sets: satin with feather trim in three colours, leopard two ways, a brushed check in two colours, and a butter-yellow cake print.</p>
           <p>Each one is cut loose enough to sleep in and put together enough to answer the door in.</p>
           <a class="btn" href="#/shop">Shop all pajamas</a></div>
       </section>
