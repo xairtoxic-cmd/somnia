@@ -545,3 +545,13 @@ a.notice:hover u { text-decoration-thickness: 2px; }
   .bedding.compact .bed-panel .label:first-child { margin-top: 18px; }
 }
 @media (max-width: 1000px) { .bedding.compact { grid-template-columns: minmax(0, 1fr); } .bedding.compact .bed-stage { min-width: 0; max-width: 100vw; overflow: hidden; } .bedding.compact .bed-panel { min-width: 0; } }
+
+
+/* black logo, and tabs over the bestsellers */
+:root { --logo: #151515; }
+.night { --logo: #f2f0ed; }
+.tabs { display: flex; gap: 6px; margin: -6px 0 22px; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button { flex: none; height: 38px; padding: 0 16px; border: 1px solid var(--line); border-radius: 2px; font-size: 14px; color: var(--soft); white-space: nowrap; transition: border-color .2s, color .2s, background .2s; }
+.tabs button:hover { color: var(--ink); border-color: var(--ink); }
+.tabs button.on { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }

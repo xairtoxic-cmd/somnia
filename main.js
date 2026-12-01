@@ -245,6 +245,18 @@ function setupReel() {
   pick();
 }
 
+/* ---------- bestsellers: one set from each fabric, and a tab per fabric ---------- */
+const BEST = ['feather-satin-set', 'forest-check-set', 'leopard-cami-set', 'leopard-prowl-set'];   // silk, cotton, modal, lyocell
+const linenCard = () => `<article class="card">
+    <div class="card-media"><a class="card-img" href="#/bedding">${img('l-linen', 'A bed dressed in Somnia linen')}</a></div>
+    <div class="card-info"><h3><a href="#/bedding">Linen Bedding</a></h3><span class="card-price">from ${money(BED[2].prices.Twin)}</span></div>
+    <p class="card-sub"><span class="card-said">Nine linens. Make your bed</span></p></article>`;
+function bestGrid(tab) {
+  if (tab === 'best') return BEST.map(id => card(byId(id))).join('') + linenCard();
+  if (tab === 'linen') return linenCard();
+  return P.filter(p => p.cat === tab).map(card).join('');
+}
+
 /* ---------- views ---------- */
 const FILMS = [['feather-satin-set', 'feather-set-walk'], ['leopard-shirt-set', 'leopard-shirt-set-walk'], ['forest-check-set', 'check-set-walk-cloud'], ['feather-satin-set', 'feather-set-walk-burgundy']];
 const tileNote = k => { if (k === 'linen') return '9 linens'; const n = P.filter(o => o.cat === k && !o.oneSize).length; return n === 1 ? '1 set' : n + ' sets'; };
@@ -267,12 +279,13 @@ const views = {
       <div class="tiles">${TILES.map(([k, pic]) => `<a href="#/shop/${k}">${img(pic, CATS[k].title)}<span><b>${CATS[k].title}</b><i>${tileNote(k)}</i></span></a>`).join('')}</div>
     </section>
 
-    ${tryonHTML()}
-
     <section class="sec">
-      <div class="sec-head"><h2>The collection</h2><a class="link" href="#/shop">Shop all</a></div>
-      <div class="grid">${P.filter(p => !p.oneSize).map(card).join('')}</div>
+      <div class="sec-head"><h2>Bestsellers</h2><a class="link" href="#/shop">Shop all</a></div>
+      <div class="tabs" role="tablist" aria-label="Bestsellers by fabric">${[['best', 'One of each'], ['silk', 'Silk'], ['cotton', 'Cotton'], ['modal', 'Modal'], ['lyocell', 'Lyocell'], ['linen', 'Linen']].map(([k, t], i) => `<button class="${i ? '' : 'on'}" role="tab" aria-selected="${!i}" data-besttab="${k}">${t}</button>`).join('')}</div>
+      <div class="grid five" id="best-grid">${bestGrid('best')}</div>
     </section>
+
+    ${tryonHTML()}
 
     <section class="sec bedhome">
       <div class="sec-head"><div><h2>Make your bed</h2><p>Nine washed linens, four pieces, 6,561 beds. Tap a piece of the bed, then pick its linen. Pillowcases from $48, and the whole bed is 15% off.</p></div><a class="link" href="#/bedding">Bedding</a></div>
@@ -531,10 +544,13 @@ function route() {
 /* ---------- events ---------- */
 let size = null;
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-tryon],[data-reel],[data-reelgo],[data-cardcolour],[data-quick],[data-quickopen],[data-guide],[data-unit],[data-addon],[data-zoom],[data-sheetclose],[data-colour],[data-usual],[data-fit],[data-buybar],[data-film],[data-lights],[data-wish],[data-find],[data-size],[data-qty],[data-close],#add,#checkout,#menu-open,#bag-open,#scrim');
+  const t = e.target.closest('[data-besttab],[data-tryon],[data-reel],[data-reelgo],[data-cardcolour],[data-quick],[data-quickopen],[data-guide],[data-unit],[data-addon],[data-zoom],[data-sheetclose],[data-colour],[data-usual],[data-fit],[data-buybar],[data-film],[data-lights],[data-wish],[data-find],[data-size],[data-qty],[data-close],#add,#checkout,#menu-open,#bag-open,#scrim');
   if (!t) return;
   if ('sheetclose' in t.dataset) {
     if (e.target === t || t.classList.contains('zoom')) closeSheet();
+  } else if (t.dataset.besttab) {
+    $$('[data-besttab]').forEach(b => { b.classList.toggle('on', b === t); b.setAttribute('aria-selected', b === t); });
+    $('#best-grid').innerHTML = bestGrid(t.dataset.besttab);
   } else if ('tryon' in t.dataset) {
     const v = $('video', t); if (v.paused) { delete v.dataset.held; v.play().catch(() => {}); } else { v.dataset.held = 1; v.pause(); }
   } else if ('reel' in t.dataset) {
