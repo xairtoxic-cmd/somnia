@@ -555,3 +555,13 @@ a.notice:hover u { text-decoration-thickness: 2px; }
 .tabs button { flex: none; height: 38px; padding: 0 16px; border: 1px solid var(--line); border-radius: 2px; font-size: 14px; color: var(--soft); white-space: nowrap; transition: border-color .2s, color .2s, background .2s; }
 .tabs button:hover { color: var(--ink); border-color: var(--ink); }
 .tabs button.on { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+
+
+/* one tidy header at every size: menu button, logo, icons */
+.head-links, .head-text { display: none; }
+.menu-btn { display: grid; margin-left: -9px; }
+.menu { width: min(440px, 100vw); overflow-y: auto; }
+.menu nav a.hot { color: var(--wine); }
+.menu .menu-small { margin-top: 26px; }
+.menu .menu-small a { padding: 9px 0; font-size: 15px; font-weight: 400; letter-spacing: 0; border-bottom: 0; color: var(--soft); }
+.menu .menu-small a:hover { color: var(--ink); }
