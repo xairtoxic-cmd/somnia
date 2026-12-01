@@ -22,7 +22,7 @@ const FABRICS = {
 };
 
 const P = [
-  { id: 'feather-satin-set', name: 'Feather Satin Set', fabric: 'silk', fabricName: 'Silk satin with feather trim', cat: 'silk', price: 524, colour: 'Cream', hex: '#f1e6cf', img: 'p-feather-front',
+  { id: 'feather-satin-set', name: 'Feather Satin Set', fabric: 'silk', fabricName: 'Silk satin with feather trim', cat: 'silk', price: 314, was: 524, colour: 'Cream', hex: '#f1e6cf', img: 'p-feather-front',
     video: 'feather-set-walk', gallery: ['p-feather-side', 'p-feather-arms'],
     colours: [
       { name: 'Cream', hex: '#f1e6cf', img: 'p-feather-front', video: 'feather-set-walk', gallery: ['l-feather-bath', 'p-feather-side', 'p-feather-arms'] },
@@ -49,13 +49,13 @@ const P = [
     pitch: 'a little bit wild. a lot of sleep.',
     lede: 'An oversized long-sleeve shirt with a matching short in small-spot leopard. Buttoned up for bed, thrown over a tee for breakfast.',
     details: ['Oversized long-sleeve shirt with notch collar', 'Matching short with a curved hem', 'Elastic waist', 'Model wears size S'] },
-  { id: 'leopard-cami-set', name: 'Leopard Cami Set', fabric: 'jersey', fabricName: 'Stretch modal', cat: 'modal', price: 230, colour: 'Leopard', hex: '#c9a57f', img: 'p-leopard-cami-front', word: 'cami', video: 'leopard-cami-set-walk', filmBg: '#b4ab9f',
+  { id: 'leopard-cami-set', name: 'Leopard Cami Set', fabric: 'jersey', fabricName: 'Stretch modal', cat: 'modal', price: 196, was: 230, colour: 'Leopard', hex: '#c9a57f', img: 'p-leopard-cami-front', word: 'cami', video: 'leopard-cami-set-walk', filmBg: '#b4ab9f',
     gallery: ['l-cami-sofa', 'p-leopard-cami-side', 'l-cami-door-2', 'p-leopard-cami-arms', 'l-cami-pillows', 'p-leopard-cami-hip', 'l-cami-door-1', 'p-leopard-cami-back-hands'],
     fab: { name: 'Modal jersey', line: 'A fine, soft modal jersey with stretch in every direction, printed in a large leopard spot and trimmed in blush pink.', care: 'Machine wash cold', warmth: 2, feel: 'Soft, stretchy, light' },
     pitch: 'the least you can wear to bed. the most fun.',
     lede: 'A scoop-neck cami and a low-rise short in big-spot leopard, with thin straps and a blush pink trim. Made for warm nights and warm sleepers.',
     details: ['Scoop-neck cami with thin straps', 'Low-rise short', 'Blush pink trim at the neckline and waist', 'Model wears size S'] },
-  { id: 'leopard-prowl-set', name: 'Leopard Prowl Set', fabric: 'silk', fabricName: 'Printed lyocell', cat: 'lyocell', price: 398, colour: 'Ivory', hex: '#efe6d8', img: 'p-prowl-front', video: 'leopard-prowl-set-walk',
+  { id: 'leopard-prowl-set', name: 'Leopard Prowl Set', fabric: 'silk', fabricName: 'Printed lyocell', cat: 'lyocell', price: 299, was: 398, colour: 'Ivory', hex: '#efe6d8', img: 'p-prowl-front', video: 'leopard-prowl-set-walk',
     gallery: ['p-prowl-side', 'p-prowl-arms', 'p-prowl-hip'],
     fab: { name: 'Lyocell', line: 'A fluid ivory lyocell with a soft matte sheen, printed with large hand-drawn leopards and finished with dark piping.', care: 'Machine wash cold, in a bag' },
     lede: 'A long-sleeve shirt and wide-leg trouser in ivory lyocell, with big prowling leopards drawn across it and dark piping at every edge. The grown-up leopard.',
@@ -65,7 +65,7 @@ const P = [
     fab: { name: 'Lyocell', line: 'A fluid ivory lyocell with a soft matte sheen, printed with oversized hand-painted leopards in black with flecks of cobalt blue.', care: 'Machine wash cold, in a bag' },
     lede: 'A loose cami with thin straps and a wide-leg trouser with a deep turned-up cuff, in ivory lyocell with oversized painted leopards and a few cobalt-blue spots.',
     details: ['V-neck cami with thin straps', 'Wide-leg trouser with elastic waist and turned-up cuff', 'Oversized leopard print with cobalt-blue spots', 'Model wears size S'] },
-  { id: 'cake-satin-set', name: 'Cake Satin Set', fabric: 'silk', fabricName: 'Printed silk satin', cat: 'silk', price: 312, colour: 'Butter', hex: '#f5ecc0', img: 'p-cake-front', video: 'cake-set-walk',
+  { id: 'cake-satin-set', name: 'Cake Satin Set', fabric: 'silk', fabricName: 'Printed silk satin', cat: 'silk', price: 250, was: 312, colour: 'Butter', hex: '#f5ecc0', img: 'p-cake-front', video: 'cake-set-walk',
     gallery: ['p-cake-side', 'p-cake-arms'],
     fab: { name: 'Printed silk satin', line: 'A fluid silk satin with a soft sheen in pale butter yellow, printed all over with little vintage cakes.', care: 'Machine wash cold, in a bag' },
     lede: 'A long-sleeve shirt and wide-leg trouser in butter-yellow satin, covered in heart cakes, cherry cakes and tiered cakes. Pajamas for birthdays, and for every night that should feel like one.',
@@ -75,12 +75,12 @@ const P = [
     fab: { name: 'Brushed cotton', line: 'A soft cotton brushed on the surface so it feels warm the moment you put it on, in cream with a knit-style holiday pattern.', care: 'Machine wash cold', feel: 'Soft, brushed, warm', warmth: 4 },
     lede: 'A long-sleeve shirt and wide-leg trouser in brushed cream cotton, banded with gingerbread figures, little green trees and red stitching. For December mornings and matching photos.',
     details: ['Shirt with notch collar and chest pocket', 'Wide-leg trouser with elastic waist and pockets', 'Banded gingerbread and tree pattern', 'Model wears size S'] },
-  { id: 'watercolour-set', name: 'Watercolour Set', fabric: 'cotton', fabricName: 'Printed cotton poplin', cat: 'cotton', price: 365, colour: 'Watercolour', hex: '#b9c4e6', img: 'p-water-front', video: 'watercolour-set-walk',
+  { id: 'watercolour-set', name: 'Watercolour Set', fabric: 'cotton', fabricName: 'Printed cotton poplin', cat: 'cotton', price: 292, was: 365, colour: 'Watercolour', hex: '#b9c4e6', img: 'p-water-front', video: 'watercolour-set-walk',
     gallery: ['p-water-side', 'p-water-arms'],
     fab: { name: 'Cotton poplin', line: 'A crisp, smooth cotton poplin printed with soft washes of blue, green, orange and pink that run into each other like wet paint.', care: 'Machine wash cold' },
     lede: 'A long-sleeve shirt and wide-leg trouser in crisp cotton, printed like a watercolour: periwinkle, leaf green, orange and pink bleeding into each other. No two panels look the same.',
     details: ['Shirt with notch collar, contrast trim and a chest pocket', 'Wide-leg trouser with elastic waist and a piped cuff', 'All-over watercolour print', 'Model wears size S'] },
-  { id: 'silk-eye-mask', name: 'Five More Minutes Eye Mask', fabric: 'silk', fabricName: 'Silk', cat: 'silk', price: 68, colour: 'Cream', hex: '#efe3cc', img: 'p-eye-mask', oneSize: 1,
+  { id: 'silk-eye-mask', name: 'Five More Minutes Eye Mask', fabric: 'silk', fabricName: 'Silk', cat: 'silk', price: 58, was: 68, colour: 'Cream', hex: '#efe3cc', img: 'p-eye-mask', oneSize: 1,
     fab: { name: 'Silk', line: 'Smooth silk with a soft sheen, cool against the skin and gentle on lashes and hair.', care: 'Hand wash cold' },
     careLong: 'Hand wash cold with a mild detergent, press the water out in a towel and dry flat out of direct sun. Do not wring, bleach or tumble dry.',
     lede: 'A cream silk eye mask with a ruffled edge and "Five more minutes" embroidered across the front in soft grey. For lie-ins, naps and long flights.',
@@ -94,7 +94,7 @@ const CATS = {
   linen: { title: 'Linen', text: 'Washed linen bedding in nine colours and prints.' },
   modal: { title: 'Modal', text: 'Soft stretch modal for warm nights.' },
   lyocell: { title: 'Lyocell', text: 'Fluid lyocell with a matte finish.' },
-  sale: { title: 'Sale', text: '15 to 30% off selected sets, while they last.' },
+  sale: { title: 'Sale', text: 'Every set is on sale, up to 40% off, while it lasts.' },
 };
 
 const FIND = [
