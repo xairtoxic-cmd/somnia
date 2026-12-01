@@ -171,6 +171,50 @@ function finderCard(i) {
     <a class="btn" href="#/p/${p.id}">View the set · ${money(p.price)}</a></div>`;
 }
 
+/* ---------- the walk-in: every set on film, one playing at a time, with its sizes right under it ---------- */
+function reelHTML() {
+  const list = P.filter(p => shade(p, 0).video);
+  return `<section class="sec walkin">
+    <div class="sec-head"><div><h2>The walk-in</h2><p>Every set, filmed walking. Slide through, and add your size straight from the film.</p></div>
+      <div class="reel-nav"><button data-reelgo="-1" aria-label="Previous film">←</button><span id="reel-count">1 / ${list.length}</span><button data-reelgo="1" aria-label="Next film">→</button></div></div>
+    <div class="reel-rail" id="reel">${list.map((p, i) => { const c = shade(p, 0); return `<article class="reel card" data-card="${p.id}" data-at="0" data-i="${i}">
+      <button class="reel-film" data-reel aria-label="Play the ${p.name} film">
+        <video src="assets/video/${c.video}.mp4" poster="assets/video/${c.video}.jpg" muted loop playsinline preload="none"></video>
+        <span class="reel-no">${String(i + 1).padStart(2, '0')}</span><span class="reel-bar"><i></i></span></button>
+      <div class="reel-info">
+        <a class="reel-name" href="#/p/${p.id}">${img(c.img, '')}<span><b>${p.name}</b>${money(p.price)}</span></a>
+        <div class="reel-sizes">${SIZES.map(z => `<button data-quick="${z}" aria-label="Add size ${z} to bag">${z}</button>`).join('')}</div>
+        <a class="link" href="#/p/${p.id}">View the set</a>
+      </div></article>`; }).join('')}</div>
+  </section>`;
+}
+function setupReel() {
+  const rail = $('#reel'); if (!rail) return;
+  const items = $$('.reel', rail);
+  let live = null, tick = 0;
+  const inView = () => { const r = rail.getBoundingClientRect(); return r.top < innerHeight * 0.75 && r.bottom > innerHeight * 0.25; };
+  const centre = it => it.offsetLeft + it.offsetWidth / 2;
+  const pick = () => {
+    const mid = rail.scrollLeft + rail.clientWidth / 2;
+    const seen = inView();
+    const best = items.reduce((a, b) => Math.abs(centre(b) - mid) < Math.abs(centre(a) - mid) ? b : a);
+    items.forEach(it => {
+      const v = $('video', it), on = it === best;
+      it.classList.toggle('live', on);
+      if (on && seen && !calm) v.play().catch(() => {}); else v.pause();
+    });
+    if (best !== live) { live = best; $('#reel-count').textContent = `${+best.dataset.i + 1} / ${items.length}`; }
+  };
+  rail.goTo = (it, smooth = true) => rail.scrollTo({ left: centre(it) - rail.clientWidth / 2, behavior: smooth ? 'smooth' : 'instant' });
+  rail.step = d => rail.goTo(items[Math.max(0, Math.min(items.length - 1, items.indexOf(live) + d))]);
+  rail.addEventListener('scroll', () => { cancelAnimationFrame(tick); tick = requestAnimationFrame(pick); }, { passive: true });
+  items.forEach(it => $('video', it).addEventListener('timeupdate', e => { const v = e.target; if (v.duration) $('.reel-bar i', it).style.width = (v.currentTime / v.duration * 100) + '%'; }));
+  const onScroll = () => { if (!rail.isConnected) return removeEventListener('scroll', onScroll); cancelAnimationFrame(tick); tick = requestAnimationFrame(pick); };
+  addEventListener('scroll', onScroll, { passive: true });
+  rail.goTo(items[Math.min(1, items.length - 1)], false);
+  pick();
+}
+
 /* ---------- views ---------- */
 const FILMS = [['feather-satin-set', 'feather-set-walk'], ['leopard-shirt-set', 'leopard-shirt-set-walk'], ['forest-check-set', 'check-set-walk-cloud'], ['feather-satin-set', 'feather-set-walk-burgundy']];
 const tileNote = k => { const l = P.filter(o => o.cat === k); return l.length > 1 ? l.length + ' sets' : l[0].colours ? l[0].colours.length + ' colours' : ''; };
@@ -192,6 +236,8 @@ const views = {
       <div class="sec-head"><h2>Shop by print</h2></div>
       <div class="tiles">${TILES.map(([k, pic]) => `<a href="#/shop/${k}">${img(pic, CATS[k].title)}<span><b>${CATS[k].title}</b><i>${tileNote(k)}</i></span></a>`).join('')}</div>
     </section>
+
+    ${reelHTML()}
 
     <section class="sec">
       <div class="sec-head"><h2>The collection</h2><a class="link" href="#/shop">Shop all</a></div>
@@ -401,6 +447,7 @@ function setup() {
   if (add && byId(add.dataset.id).oneSize) size = 'One size';
   // home banner: each film starts a little later than the last, so the studio is never empty across the row
   $$('.banner video').forEach(v => v.addEventListener('loadedmetadata', () => { v.currentTime = +v.dataset.start; }, { once: true }));
+  setupReel();
   const banner = $('.banner');
   if (banner && 'IntersectionObserver' in window && !calm) new IntersectionObserver(([e]) => $$('video', banner).forEach(v => e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.05 }).observe(banner);
 }
@@ -420,10 +467,16 @@ function route() {
 /* ---------- events ---------- */
 let size = null;
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-cardcolour],[data-quick],[data-quickopen],[data-guide],[data-unit],[data-addon],[data-zoom],[data-sheetclose],[data-colour],[data-usual],[data-fit],[data-buybar],[data-film],[data-lights],[data-wish],[data-find],[data-size],[data-qty],[data-close],#add,#checkout,#menu-open,#bag-open,#scrim');
+  const t = e.target.closest('[data-reel],[data-reelgo],[data-cardcolour],[data-quick],[data-quickopen],[data-guide],[data-unit],[data-addon],[data-zoom],[data-sheetclose],[data-colour],[data-usual],[data-fit],[data-buybar],[data-film],[data-lights],[data-wish],[data-find],[data-size],[data-qty],[data-close],#add,#checkout,#menu-open,#bag-open,#scrim');
   if (!t) return;
   if ('sheetclose' in t.dataset) {
     if (e.target === t || t.classList.contains('zoom')) closeSheet();
+  } else if ('reel' in t.dataset) {
+    const it = t.closest('.reel'), v = $('video', it);
+    if (!it.classList.contains('live')) $('#reel').goTo(it);
+    else v.paused ? v.play().catch(() => {}) : v.pause();
+  } else if (t.dataset.reelgo) {
+    $('#reel').step(+t.dataset.reelgo);
   } else if (t.dataset.cardcolour) {
     const cardEl = t.closest('.card'), p = byId(cardEl.dataset.card), i = +t.dataset.cardcolour, c = shade(p, i);
     cardEl.dataset.at = i;
