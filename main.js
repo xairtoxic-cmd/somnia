@@ -126,14 +126,20 @@ let colourAt = 0;
 const shade = (p, i = colourAt) => p.colours ? p.colours[i] || p.colours[0] : { name: p.colour, hex: p.hex, img: p.img, video: p.video, gallery: p.gallery || [] };
 
 function card(p) {
-  const second = (shade(p, 0).gallery || [])[0];
-  const dots = (p.colours || [{ hex: p.hex, name: p.colour }]).map(c => `<i style="background:${c.hex}" title="${c.name}"></i>`).join('');
-  return `<article class="card">
-    <a class="card-img" href="#/p/${p.id}">${img(p.img, `${p.name} in ${shade(p, 0).name}`)}${second ? `<span class="card-alt">${img(second, '')}</span>` : ''}
-      ${p.tag ? `<span class="tag">${p.tag}</span>` : ''}</a>
-    <button class="wish ${wish.includes(p.id) ? 'on' : ''}" data-wish="${p.id}" aria-label="Save ${p.name}" aria-pressed="${wish.includes(p.id)}">${HEART}</button>
+  const c0 = shade(p, 0), second = (c0.gallery || [])[0];
+  const dots = p.colours
+    ? p.colours.map((c, i) => `<button class="${i ? '' : 'on'}" data-cardcolour="${i}" style="background:${c.hex}" aria-label="${c.name}" title="${c.name}"></button>`).join('')
+    : `<i style="background:${p.hex}" title="${p.colour}"></i>`;
+  return `<article class="card" data-card="${p.id}" data-at="0">
+    <div class="card-media">
+      <a class="card-img" href="#/p/${p.id}">${img(c0.img, `${p.name} in ${c0.name}`)}${second ? `<span class="card-alt">${img(second, '')}</span>` : ''}</a>
+      <button class="wish ${wish.includes(p.id) ? 'on' : ''}" data-wish="${p.id}" aria-label="Save ${p.name}" aria-pressed="${wish.includes(p.id)}">${HEART}</button>
+      <button class="quick-open" data-quickopen aria-label="Quick add ${p.name}" aria-expanded="false">+</button>
+      <div class="quick"><span>${p.oneSize ? 'Quick add' : 'Quick add · choose a size'}</span>
+        <div>${(p.oneSize ? ['One size'] : SIZES).map(z => `<button data-quick="${z}">${p.oneSize ? 'Add to bag' : z}</button>`).join('')}</div></div>
+    </div>
     <div class="card-info"><h3><a href="#/p/${p.id}">${p.name}</a></h3><span>${money(p.price)}</span></div>
-    <p class="card-sub"><span class="dots">${dots}</span>${p.colours ? p.colours.length + ' colours' : p.fabricName}</p>
+    <p class="card-sub"><span class="dots">${dots}</span><span class="card-said">${p.colours ? c0.name : p.fabricName}</span></p>
   </article>`;
 }
 
@@ -142,8 +148,8 @@ function galleryHTML(p) {
   const c = shade(p), more = c.gallery || [];
   return `${c.video ? `<figure class="film"><video src="assets/video/${c.video}.mp4" poster="assets/video/${c.video}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="${p.name} worn by a model who walks in, poses and walks out"></video>
       <button class="film-btn" data-film aria-label="Pause the film" aria-pressed="false">Pause</button></figure>` : ''}
-    <figure>${img(c.img, `${p.name} in ${c.name}`, 1)}</figure>
-    ${more.map(g => `<figure>${img(g, `${p.name} in ${c.name}, another view`)}</figure>`).join('')}`;
+    <figure data-zoom="${c.img}">${img(c.img, `${p.name} in ${c.name}`, 1)}</figure>
+    ${more.map(g => `<figure data-zoom="${g}">${img(g, `${p.name} in ${c.name}, another view`)}</figure>`).join('')}`;
 }
 
 function finderHTML() {
@@ -161,6 +167,8 @@ function finderCard(i) {
 
 /* ---------- views ---------- */
 const FILMS = [['feather-satin-set', 'feather-set-walk'], ['leopard-shirt-set', 'leopard-shirt-set-walk'], ['forest-check-set', 'check-set-walk-cloud'], ['feather-satin-set', 'feather-set-walk-burgundy']];
+const tileNote = k => { const l = P.filter(o => o.cat === k); return l.length > 1 ? l.length + ' sets' : l[0].colours ? l[0].colours.length + ' colours' : ''; };
+const TILES = [['feather', 'p-feather-burgundy-front'], ['leopard', 'p-prowl-front'], ['check', 'p-check-cloud-front'], ['cake', 'p-cake-front']];
 const HERO = [['feather-satin-set', 'p-feather-front'], ['leopard-shirt-set', 'p-leopard-shirt-front'], ['forest-check-set', 'p-check-front'], ['leopard-cami-set', 'p-leopard-cami-front']];
 
 const views = {
@@ -172,6 +180,11 @@ const views = {
       <div class="banner-copy"><p class="banner-kicker">The first collection</p><h1>Pajamas for<br>sleeping in.</h1>
         <p>Satin with feather trim, leopard four ways, a brushed check and a cake print.</p>
         <a class="btn light" href="#/shop">Shop all pajamas</a></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head"><h2>Shop by print</h2></div>
+      <div class="tiles">${TILES.map(([k, pic]) => `<a href="#/shop/${k}">${img(pic, CATS[k].title)}<span><b>${CATS[k].title}</b><i>${tileNote(k)}</i></span></a>`).join('')}</div>
     </section>
 
     <section class="sec">
@@ -225,6 +238,7 @@ const views = {
 
         ${p.oneSize ? `<div class="label">Size <span>One size</span></div>` : `<div class="label">Size <span id="size-said">Select a size</span></div>
         <div class="sizes" id="sizes">${SIZES.map(s => `<button data-size="${s}" aria-pressed="false">${s}</button>`).join('')}</div>
+        <button class="textlink" data-guide>Size guide</button>
         <details class="sizer"><summary>Find my size</summary>
           <div class="sizer-body">
             <p>Your usual top size</p><div class="chips" id="sz-usual">${SIZES.map(s => `<button data-usual="${s}" aria-pressed="false">${s}</button>`).join('')}</div>
@@ -235,6 +249,7 @@ const views = {
         <div class="buy"><button class="btn wide" id="add" data-id="${p.id}">Add to bag · ${money(p.price)}</button>
           <button class="wish ${wish.includes(p.id) ? 'on' : ''}" data-wish="${p.id}" aria-label="Save ${p.name}" aria-pressed="${wish.includes(p.id)}">${HEART}</button></div>
         <p class="hint" id="hint" role="alert"></p>
+        ${p.oneSize ? '' : addonHTML()}
         <p class="trust">Complimentary shipping in Canada over ${money(FREE_SHIP)}${wears ? ` · ${wears}` : ''}</p>
 
         <details class="acc" open><summary>Details</summary><div><ul>${p.details.map(d => `<li>${d}</li>`).join('')}</ul></div></details>
@@ -283,6 +298,37 @@ const views = {
   },
 };
 
+/* ---------- add-on, size guide, larger photos ---------- */
+const MASK = 'silk-eye-mask';
+function addonHTML() {
+  const m = byId(MASK);
+  return `<div class="addon"><a href="#/p/${m.id}">${img(m.img, '')}</a>
+    <div><small>Complete the night</small><b>${m.name}</b><span>${money(m.price)}</span></div>
+    <button data-addon>Add</button></div>`;
+}
+const GUIDE = [['XS', '81–84', '61–64', '86–89', '32–33', '24–25', '34–35'], ['S', '86–89', '66–69', '91–94', '34–35', '26–27', '36–37'], ['M', '91–94', '71–74', '96–99', '36–37', '28–29', '38–39'], ['L', '97–102', '77–82', '102–107', '38–40', '30–32', '40–42'], ['XL', '104–109', '84–89', '109–114', '41–43', '33–35', '43–45']];
+function guideHTML(unit = 0) {
+  return `<h2>Size guide</h2><p>Body measurements. Our sets are cut relaxed, so take your usual size, or one down for a closer fit.</p>
+    <div class="chips units">${['cm', 'in'].map((u, i) => `<button class="${i === unit ? 'on' : ''}" data-unit="${i}" aria-pressed="${i === unit}">${u}</button>`).join('')}</div>
+    <table><thead><tr><th>Size</th><th>Bust</th><th>Waist</th><th>Hip</th></tr></thead>
+      <tbody>${GUIDE.map(r => `<tr><th>${r[0]}</th><td>${r[1 + unit * 3]}</td><td>${r[2 + unit * 3]}</td><td>${r[3 + unit * 3]}</td></tr>`).join('')}</tbody></table>
+    <p class="fine">Measure the fullest part of the bust, the narrowest part of the waist and the fullest part of the hip.</p>`;
+}
+function openSheet(html, kind = '') {
+  closeSheet();
+  lastFocus = document.activeElement;
+  const w = document.createElement('div');
+  w.className = 'sheet-wrap ' + kind; w.dataset.sheetclose = '';
+  w.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><button class="icon-btn close" data-sheetclose aria-label="Close">✕</button><div class="sheet-body">${html}</div></div>`;
+  document.body.append(w); document.body.style.overflow = 'hidden';
+  $('.close', w).focus();
+}
+function closeSheet() {
+  const w = $('.sheet-wrap'); if (!w) return false;
+  w.remove(); document.body.style.overflow = ''; lastFocus?.focus?.();
+  return true;
+}
+
 /* ---------- bag ---------- */
 function saveBag() { store.set('somnia-bag', bag); drawBag(); }
 function addToBag(id, size, colour = 0) {
@@ -305,6 +351,7 @@ function drawBag() {
         <button class="rm" data-qty="${i}:0">Remove</button></div>
       <span>${money(p.price * l.qty)}</span></div>`; }).join('')
     : `<p class="empty">Your bag is empty.</p>`;
+  if (n && !bag.some(l => l.id === MASK)) $('#bag-lines').insertAdjacentHTML('beforeend', `<div class="bag-add">${addonHTML()}</div>`);
   $('#bag-foot').innerHTML = n ? `<div class="sum"><span>Subtotal</span><span>${money(total)}</span></div>
     <p>Taxes and shipping are worked out at checkout.</p><button class="btn wide" id="checkout">Checkout</button>`
     : `<a class="btn wide" href="#/shop">Shop all pajamas</a>`;
@@ -332,6 +379,7 @@ function setLights(on) {
 }
 
 /* ---------- per-view setup ---------- */
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function setup() {
   const grid = $('#shop-grid');
   if (grid) {
@@ -347,25 +395,53 @@ function setup() {
   if (add && byId(add.dataset.id).oneSize) size = 'One size';
   // home banner: each film starts a little later than the last, so the studio is never empty across the row
   $$('.banner video').forEach(v => v.addEventListener('loadedmetadata', () => { v.currentTime = +v.dataset.start; }, { once: true }));
+  const banner = $('.banner');
+  if (banner && 'IntersectionObserver' in window && !calm) new IntersectionObserver(([e]) => $$('video', banner).forEach(v => e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.05 }).observe(banner);
 }
 
 function route() {
   const [name = '', arg] = location.hash.replace(/^#\/?/, '').split('/');
-  const view = name === '' ? views.home : views[name] && name !== 'home' && name !== 'missing' ? views[name] : views.missing;
+  const view = name === '' || name === 'quiz' ? views.home : views[name] && name !== 'home' && name !== 'missing' ? views[name] : views.missing;
   $('#app').innerHTML = view(arg);
-  const titles = { '': 'Pajamas for sleeping in', shop: (CATS[arg] || CATS.all).title, p: byId(arg)?.name, about: 'Our story', care: 'Care', wishlist: 'Wishlist' };
+  const titles = { '': 'Pajamas for sleeping in', quiz: 'Sleeper quiz', shop: (CATS[arg] || CATS.all).title, p: byId(arg)?.name, about: 'Our story', care: 'Care', wishlist: 'Wishlist' };
   document.title = `${titles[name] || 'Not found'} | Somnia`;
   closeDrawers(true);
   window.scrollTo({ top: 0, behavior: 'instant' });
   setup();
+  if (name === 'quiz') $('#quiz')?.scrollIntoView({ block: 'start' });
 }
 
 /* ---------- events ---------- */
 let size = null;
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-colour],[data-usual],[data-fit],[data-buybar],[data-film],[data-lights],[data-wish],[data-find],[data-size],[data-qty],[data-close],#add,#checkout,#menu-open,#bag-open,#scrim');
+  const t = e.target.closest('[data-cardcolour],[data-quick],[data-quickopen],[data-guide],[data-unit],[data-addon],[data-zoom],[data-sheetclose],[data-colour],[data-usual],[data-fit],[data-buybar],[data-film],[data-lights],[data-wish],[data-find],[data-size],[data-qty],[data-close],#add,#checkout,#menu-open,#bag-open,#scrim');
   if (!t) return;
-  if (t.dataset.colour) {
+  if ('sheetclose' in t.dataset) {
+    if (e.target === t || t.classList.contains('zoom')) closeSheet();
+  } else if (t.dataset.cardcolour) {
+    const cardEl = t.closest('.card'), p = byId(cardEl.dataset.card), i = +t.dataset.cardcolour, c = shade(p, i);
+    cardEl.dataset.at = i;
+    $$('[data-cardcolour]', cardEl).forEach(b => b.classList.toggle('on', b === t));
+    $('.card-img > img', cardEl).src = `assets/${c.img}.webp`;
+    const alt = $('.card-alt img', cardEl); if (alt && c.gallery[0]) alt.src = `assets/${c.gallery[0]}.webp`;
+    $('.card-said', cardEl).textContent = c.name;
+  } else if ('quickopen' in t.dataset) {
+    const cardEl = t.closest('.card'), open = !cardEl.classList.contains('open');
+    $$('.card.open').forEach(c => c.classList.remove('open'));
+    cardEl.classList.toggle('open', open); t.setAttribute('aria-expanded', open);
+  } else if (t.dataset.quick) {
+    const cardEl = t.closest('.card');
+    cardEl.classList.remove('open');
+    addToBag(cardEl.dataset.card, t.dataset.quick, +cardEl.dataset.at);
+  } else if ('guide' in t.dataset) {
+    openSheet(guideHTML());
+  } else if (t.dataset.unit) {
+    $('.sheet-body').innerHTML = guideHTML(+t.dataset.unit);
+  } else if ('addon' in t.dataset) {
+    addToBag(MASK, 'One size', 0);
+  } else if (t.dataset.zoom) {
+    openSheet(`<img src="assets/${t.dataset.zoom}.webp" alt="">`, 'zoom');
+  } else if (t.dataset.colour) {
     colourAt = +t.dataset.colour;
     const p = byId($('#add').dataset.id);
     $$('.sw-row button').forEach(b => { b.classList.toggle('on', b === t); b.setAttribute('aria-pressed', b === t); });
@@ -415,7 +491,7 @@ document.addEventListener('click', e => {
   else if (t.id === 'bag-open') openDrawer('bag');
   else closeDrawers();
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawers(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !closeSheet()) closeDrawers(); });
 $('#news').addEventListener('submit', e => {
   e.preventDefault();
   const ok = /^\S+@\S+\.\S+$/.test(e.target.email.value.trim());
