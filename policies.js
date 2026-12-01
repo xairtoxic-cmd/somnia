@@ -3,7 +3,7 @@
    eye masks, 14-day exchange and claim windows, 12-hour change window), written in Somnia's own words for a California company.
    SUPPORT is the address customers write to. Leave it empty until there is a real one. */
 
-const SUPPORT = '';
+const SUPPORT = 'hello@somniawear.com';
 const reach = () => SUPPORT ? `<a class="link" href="mailto:${SUPPORT}">${SUPPORT}</a>` : 'our support team (address coming soon)';
 
 const POLICIES = {
