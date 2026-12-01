@@ -55,13 +55,19 @@ const P = [
     pitch: 'the least you can wear to bed. the most fun.',
     lede: 'A scoop-neck cami and a low-rise short in big-spot leopard, with thin straps and a blush pink trim. Made for warm nights and warm sleepers.',
     details: ['Scoop-neck cami with thin straps', 'Low-rise short', 'Blush pink trim at the neckline and waist', 'Model wears size S'] },
+  { id: 'silk-eye-mask', name: 'Five More Minutes Eye Mask', fabric: 'silk', fabricName: 'Silk', cat: 'accessories', price: 45, colour: 'Cream', hex: '#efe3cc', img: 'p-eye-mask', oneSize: 1,
+    fab: { name: 'Silk', line: 'Smooth silk with a soft sheen, cool against the skin and gentle on lashes and hair.', care: 'Hand wash cold' },
+    careLong: 'Hand wash cold with a mild detergent, press the water out in a towel and dry flat out of direct sun. Do not wring, bleach or tumble dry.',
+    lede: 'A cream silk eye mask with a ruffled edge and "Five more minutes" embroidered across the front in soft grey. For lie-ins, naps and long flights.',
+    details: ['Ruffled silk edge', '"Five more minutes" embroidered in grey', 'Silk-covered elastic strap', 'One size'] },
 ];
 
 const CATS = {
-  all: { title: 'All Pajamas', text: 'Every Somnia set in one place.', img: 'p-feather-burgundy-arms' },
+  all: { title: 'Shop All', text: 'Everything from Somnia in one place.', img: 'p-feather-burgundy-arms' },
   feather: { title: 'Feather Sets', text: 'Satin pajamas with feather cuffs and hems, for the nights you dress up to stay in.', img: 'p-feather-arms' },
   leopard: { title: 'Leopard', text: 'Two leopard sets: a long-sleeve shirt with shorts, and a cami with shorts.', img: 'p-leopard-shirt-arms' },
   check: { title: 'Check', text: 'Brushed cotton check in forest green and cloud grey, for cold nights.', img: 'p-check-arms' },
+  accessories: { title: 'Accessories', text: 'Small things for better sleep, starting with a silk eye mask.' },
 };
 
 const FIND = [
@@ -154,7 +160,7 @@ const views = {
 
     <section class="sec">
       <div class="sec-head"><h2>The collection</h2><a class="link" href="#/shop">Shop all</a></div>
-      <div class="grid">${P.map(card).join('')}</div>
+      <div class="grid">${P.filter(p => !p.oneSize).map(card).join('')}</div>
     </section>
 
     <section class="feature">
@@ -201,14 +207,14 @@ const views = {
         <div class="label">Colour <span id="colour-said">${shade(p).name}</span></div>
         <div class="sw-row">${(p.colours || [shade(p)]).map((c, i) => `<button class="${i === colourAt ? 'on' : ''}" data-colour="${i}" style="background:${c.hex}" aria-label="${c.name}" aria-pressed="${i === colourAt}" title="${c.name}"></button>`).join('')}</div>
 
-        <div class="label">Size <span id="size-said">Select a size</span></div>
+        ${p.oneSize ? `<div class="label">Size <span>One size</span></div>` : `<div class="label">Size <span id="size-said">Select a size</span></div>
         <div class="sizes" id="sizes">${SIZES.map(s => `<button data-size="${s}" aria-pressed="false">${s}</button>`).join('')}</div>
         <details class="sizer"><summary>Find my size</summary>
           <div class="sizer-body">
             <p>Your usual top size</p><div class="chips" id="sz-usual">${SIZES.map(s => `<button data-usual="${s}" aria-pressed="false">${s}</button>`).join('')}</div>
             <p>How do you like your pajamas?</p><div class="chips" id="sz-fit">${[['-1', 'Closer'], ['0', 'Easy'], ['1', 'Roomy']].map(([v, t]) => `<button data-fit="${v}" aria-pressed="false">${t}</button>`).join('')}</div>
             <p class="sizer-say" id="sizer-say" role="status">Pick one of each and we will choose for you.</p>
-          </div></details>
+          </div></details>`}
 
         <div class="buy"><button class="btn wide" id="add" data-id="${p.id}">Add to bag · ${money(p.price)}</button>
           <button class="wish ${wish.includes(p.id) ? 'on' : ''}" data-wish="${p.id}" aria-label="Save ${p.name}" aria-pressed="${wish.includes(p.id)}">${HEART}</button></div>
@@ -321,6 +327,8 @@ function setup() {
     };
     $('#sort').onchange = draw; draw();
   }
+  const add = $('#add');
+  if (add && byId(add.dataset.id).oneSize) size = 'One size';
   // home banner: each film starts a little later than the last, so the studio is never empty across the row
   $$('.banner video').forEach(v => v.addEventListener('loadedmetadata', () => { v.currentTime = +v.dataset.start; }, { once: true }));
 }

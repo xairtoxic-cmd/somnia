@@ -272,3 +272,6 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.02em; line-height: 1.08; }
 @media (max-width: 1000px) {
   .banner-films { grid-template-columns: 1fr; height: calc(100svh - 150px); min-height: 460px; }
 }
+
+/* a product with a single photo uses the full gallery width */
+@media (min-width: 1001px) { .gallery:has(figure:only-child) { columns: 1; } }
