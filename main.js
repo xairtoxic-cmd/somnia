@@ -245,6 +245,11 @@ const views = {
       <div class="grid">${P.filter(p => !p.oneSize).map(card).join('')}</div>
     </section>
 
+    <section class="sec bedhome">
+      <div class="sec-head"><div><h2>Make your bed</h2><p>Eight washed linens, four pieces, 4,096 beds. Drag a linen onto the duvet, a pillow or the sheet.</p></div><a class="link" href="#/bedding">Bedding</a></div>
+      ${bedBuilderHTML()}
+    </section>
+
     <section class="feature">
       <a class="feature-pic" href="#/p/${feather.id}">${img('p-feather-burgundy-arms', 'The Feather Satin Set in burgundy')}</a>
       <div class="feature-copy"><p class="eyebrow">New</p><h2>The Feather Satin Set</h2>

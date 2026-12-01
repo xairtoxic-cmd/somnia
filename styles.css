@@ -436,3 +436,24 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.02em; line-height: 1.08; }
 #bed-svg { touch-action: pan-y; }
 .bed-piece:not([data-fixed]) { touch-action: none; }
 @media (max-width: 1000px) { #bed-svg { max-height: 62vh; } }
+
+/* ================= bedding v2: a photographed bed, recoloured ================= */
+.bedwrap { padding: 0; }
+.bedhome .bedding { padding: 0; }
+.bedhome .sec-head { align-items: end; }
+.bedhome .sec-head p { margin-top: 8px; max-width: 52ch; color: var(--soft); }
+.bed-stage { background: #f7f6f4; padding: 0 0 14px; }
+#bed-canvas { display: block; width: auto; max-width: 100%; height: auto; max-height: calc(100vh - 170px); margin: 0 auto; touch-action: pan-y; user-select: none; }
+.bed-said { text-align: center; font-size: 13px; color: #6f6f6f; margin-top: 2px; }
+.bed-said b { font-weight: 500; color: #151515; }
+.bed-chip { display: block; width: 100%; aspect-ratio: 1; background: var(--c); border: 1px solid rgba(128,128,128,.28); }
+.bed-chip.dotted { background: radial-gradient(circle at 30% 30%, #1c1a1b 0 17%, transparent 18%), radial-gradient(circle at 74% 68%, #1c1a1b 0 15%, transparent 16%), radial-gradient(circle at 78% 20%, #1c1a1b 0 8%, transparent 9%), radial-gradient(circle at 26% 76%, #1c1a1b 0 9%, transparent 10%), var(--c); }
+.bed-designs .bed-chip { pointer-events: none; }
+.bed-pick .bed-chip { width: 40px; height: 40px; }
+.bed-row.off .bed-pick .bed-chip { opacity: .3; }
+.bed-ghost.bed-chip { position: fixed; z-index: 90; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; box-shadow: 0 8px 24px rgba(0,0,0,.3); pointer-events: none; }
+@media (max-width: 1000px) {
+  #bed-canvas { max-height: 64vh; }
+  .bedhome .bed-stage { margin: 0 calc(var(--pad) * -1); }
+}
+.bed-stage { background: #fff; }
