@@ -153,7 +153,7 @@ const views = {
     return `
     <section class="stage">
       <div class="stage-mark" aria-hidden="true"><span class="logo"></span></div>
-      <a class="stage-film" href="#/p/leopard-shirt-set" aria-label="Leopard Shirt Set"><video src="assets/video/home-bed.mp4" poster="assets/video/home-bed.jpg" ${matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : 'autoplay'} muted loop playsinline preload="metadata"></video></a>
+      <a class="stage-film" href="#/p/leopard-shirt-set" aria-label="Leopard Shirt Set"><video src="assets/video/home-bed${matchMedia('(min-width: 1001px)').matches ? '-1080' : ''}.mp4" poster="assets/video/home-bed.jpg" ${matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : 'autoplay'} muted loop playsinline preload="metadata"></video></a>
       <div class="stage-copy"><h1>Pajamas for sleeping in.</h1><a class="btn" href="#/shop">Shop all pajamas</a></div>
     </section>
 
