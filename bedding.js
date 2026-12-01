@@ -15,9 +15,9 @@ const BED_FABRICS = [
 const BED_SIZES = ['Twin', 'Queen', 'King'];
 const bedColours = BED_FABRICS.map(d => ({ name: d.name, hex: d.hex, img: 'b-' + d.id, gallery: [] }));
 const BED = [
-  { id: 'fitted-sheet', bed: 1, name: 'Linen Fitted Sheet', price: 85, prices: { Twin: 70, Queen: 85, King: 100 }, colours: bedColours },
-  { id: 'duvet-cover', bed: 1, name: 'Linen Duvet Cover', price: 160, prices: { Twin: 130, Queen: 160, King: 190 }, colours: bedColours },
-  { id: 'pillowcase', bed: 1, name: 'Linen Pillowcase', price: 35, prices: { Twin: 35, Queen: 35, King: 40 }, colours: bedColours },
+  { id: 'fitted-sheet', bed: 1, name: 'Linen Fitted Sheet', price: 160, prices: { Twin: 130, Queen: 160, King: 190 }, colours: bedColours },
+  { id: 'duvet-cover', bed: 1, name: 'Linen Duvet Cover', price: 320, prices: { Twin: 260, Queen: 320, King: 370 }, colours: bedColours },
+  { id: 'pillowcase', bed: 1, name: 'Linen Pillowcase', price: 60, prices: { Twin: 60, Queen: 60, King: 70 }, colours: bedColours },
 ];
 const BED_PIECES = [
   { key: 'duvet', label: 'Duvet cover', product: 'duvet-cover', dot: [112, 30] },
@@ -69,28 +69,12 @@ let bedArt = null;   // promise of { base, masks: {key: img}, hit: {key: alpha a
 function bedLoad() {
   if (bedArt) return bedArt;
   const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
-  return bedArt = Promise.all([load('assets/bed-base.webp'), ...BED_PIECES.map(p => load(`assets/bed-mask-${p.key}.png`))]).then(([base, ...ms]) => {
+  return bedArt = Promise.all([load('assets/bed-base.webp?v=2'), load('assets/bed-dots.png?v=2'), ...BED_PIECES.map(p => load(`assets/bed-mask-${p.key}.png?v=2`))]).then(([base, dots, ...ms]) => {
     const hw = 300, hh = Math.round(300 * BED_H / BED_W), c = Object.assign(document.createElement('canvas'), { width: hw, height: hh }), x = c.getContext('2d', { willReadFrequently: true });
     const masks = {}, hit = {};
     BED_PIECES.forEach((p, i) => { masks[p.key] = ms[i]; x.clearRect(0, 0, hw, hh); x.drawImage(ms[i], 0, 0, hw, hh); const d = x.getImageData(0, 0, hw, hh).data, a = new Uint8Array(hw * hh); for (let n = 0; n < a.length; n++) a[n] = d[n * 4 + 3]; hit[p.key] = a; });
-    return { base, masks, hit, hw, hh };
+    return { base, dots, masks, hit, hw, hh };
   });
-}
-const bedPatterns = {};
-function bedFill(ctx, fabric, piece) {
-  if (!fabric.dot) return fabric.hex;
-  const [step, r] = piece.dot, id = step + ':' + r;
-  if (!bedPatterns[id]) {
-    const n = 4, t = Object.assign(document.createElement('canvas'), { width: step * n, height: step * n }), x = t.getContext('2d');
-    x.fillStyle = fabric.hex; x.fillRect(0, 0, t.width, t.height); x.fillStyle = fabric.dot;
-    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
-      const cx = (i + .5 + (j % 2 ? .5 : 0)) * step + (rnd() - .5) * step * .28, cy = (j + .5) * step + (rnd() - .5) * step * .28, rr = r * (.82 + rnd() * .36), ry = rr * (.9 + rnd() * .2), rot = rnd() * 3;
-      for (const dx of [-t.width, 0, t.width]) for (const dy of [-t.height, 0, t.height]) { x.beginPath(); x.ellipse(cx + dx, cy + dy, rr, ry, rot, 0, 7); x.fill(); }
-    }
-    bedPatterns[id] = t;
-  }
-  return ctx.createPattern(bedPatterns[id], 'repeat');
 }
 let bedTint, bedOff;
 function bedPaint(art, preview) {
@@ -102,7 +86,8 @@ function bedPaint(art, preview) {
   for (const p of BED_PIECES) {
     const f = preview && preview.key === p.key ? preview.f : bedState.on[p.key] ? bedState.f[p.key] : -1;
     if (f < 0) continue;                                   // a piece you removed stays plain, undyed linen
-    o.globalCompositeOperation = 'source-over'; o.fillStyle = bedFill(o, BED_FABRICS[f], p); o.fillRect(0, 0, BED_W, BED_H);
+    o.globalCompositeOperation = 'source-over'; o.fillStyle = BED_FABRICS[f].hex; o.fillRect(0, 0, BED_W, BED_H);
+    if (BED_FABRICS[f].dot) o.drawImage(art.dots, 0, 0, BED_W, BED_H);   // the dots were bent along the folds when the layers were made
     o.globalCompositeOperation = 'destination-in'; o.drawImage(art.masks[p.key], 0, 0, BED_W, BED_H);
     t.drawImage(bedOff, 0, 0);
   }
