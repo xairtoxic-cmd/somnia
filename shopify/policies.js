@@ -23,11 +23,12 @@ const POLICIES = {
   },
   shipping: {
     title: 'Shipping',
-    intro: 'We ship to addresses in the United States. Your order ships within 10 business days, then takes another 7 to 14 business days to arrive. Orders over $150 ship free.',
+    intro: 'We ship worldwide. Your order ships within 10 business days, then takes another 7 to 14 business days to arrive. Orders over $150 ship free. Outside the United States, your country may charge duties and taxes, which are yours to pay.',
     sections: [
       ['When your order ships', ['We ship your order within 10 business days of the day you place it. Weekends and holidays are not business days.', 'You get an email with tracking as soon as it ships.']],
       ['Delivery times', ['Once shipped, delivery takes another 7 to 14 business days.', 'In total, allow 17 to 24 business days from order to delivery.', 'These are estimates, not guarantees.']],
       ['Cost', ['Complimentary standard shipping on orders over $150.', 'Under $150, the rate for your address is shown at checkout before you pay.']],
+      ['Duties and taxes', ['We ship to every country our carriers deliver to.', 'Your country may charge import duties, taxes or customs fees on your order. Where they apply, they are collected by your country\'s customs office or by the carrier, either at checkout or on delivery.', 'These charges are set by your country, not by Somnia. They are not included in our prices or shipping rates unless checkout shows them, they are paid by the customer, and they are not our responsibility.', 'We cannot mark an order as a gift or declare a lower value. If a parcel is refused because of duties, the shipping cost and any return charges are taken off the refund.', 'Customs checks can add time that we do not control.']],
       ['Missing, late or damaged parcels', [`If your order has not arrived, or arrived damaged or incomplete, write to ${reach()} within 14 days of the delivery date with your order number and photos.`, 'Damage to the outer packaging alone is not a claim if the item inside is fine.', 'If tracking shows "delivered" and you cannot find the parcel, check with the carrier first, then with us.']],
       ['Addresses', ['Please check your address before you order. We can change it only before the order ships.']],
     ],
@@ -37,7 +38,7 @@ const POLICIES = {
     intro: 'The short version of what you agree to when you use this site and order from Somnia.',
     sections: [
       ['Who we are', ['Somnia is a sleepwear and bedding company based in California. These terms are governed by the laws of the State of California.']],
-      ['Ordering', ['You must be of legal age in your state to place an order.', 'We may refuse, limit or cancel an order, including where a price or product detail was shown in error. If we cancel after you have paid, you are refunded in full.']],
+      ['Ordering', ['You must be of legal age where you live to place an order.', 'We may refuse, limit or cancel an order, including where a price or product detail was shown in error. If we cancel after you have paid, you are refunded in full.']],
       ['Prices and products', ['Prices can change without notice. The price you pay is the one shown at checkout.', 'We try to show colours and details accurately, but screens differ and small variations are normal.', 'Sale prices and offers apply while they are shown on the site and cannot be applied to past orders.']],
       ['Returns', ['Returns and refunds follow our <a class="link" href="#/returns">Returns & refunds</a> policy.']],
       ['Liability', ['Products and this site are provided as they are. To the extent the law allows, Somnia is not liable for indirect or incidental losses arising from use of the site or products.', 'Links to other sites are provided for convenience. We are not responsible for their content.']],
@@ -51,6 +52,7 @@ const POLICIES = {
       ['What we collect', ['Browsing the site as a guest does not require any personal details.', 'When you order, we collect what is needed to fulfil it: your name, contact details, delivery address and payment details.', 'If you sign up for emails, we keep your email address until you unsubscribe.']],
       ['How we use it', ['To process and deliver your order, answer your questions, and, if you opted in, to send you offers and news.', 'We do not sell your personal information.']],
       ['On this device', ['Your bag, wishlist, night mode and bed design are saved in your own browser so they are there when you come back. They are not sent to us.']],
+      ['International orders, duties and taxes', ['We sell and ship worldwide.', 'To deliver an order to another country, we share your name, delivery address, contact details and what is in the parcel with the carrier and with the customs authorities of that country.', 'Duties, taxes and customs fees are collected in every country where they apply. They are charged by that country or by the carrier, not by Somnia, they are paid by the customer, and they are not our responsibility. See <a class="link" href="#/shipping">Shipping</a> for the details.']],
       ['Your choices', ['You can unsubscribe from marketing at any time using the link in any email.', `You can ask to see, correct or delete the personal information we hold about you, including under the California Consumer Privacy Act, by writing to ${reach()}.`]],
     ],
   },
@@ -65,6 +67,7 @@ const FAQS = [
   ]],
   ['Orders and shipping', [
     ['Where is my order?', 'You get a confirmation email when you order and a tracking email when it ships, which is within 10 business days.'],
+    ['Do you ship outside the United States?', 'Yes, we ship worldwide. Your country may charge import duties and taxes on your order. Where they apply they are collected by your country or the carrier, they are yours to pay, and they are not our responsibility.'],
     ['How long does delivery take?', 'Your order ships within 10 business days, then takes another 7 to 14 business days to arrive, so allow 17 to 24 business days in total. Orders over $150 ship free.'],
     ['My delivery is missing or late', `Write to ${reach()} with your order number. Claims for missing or damaged parcels need to reach us within 14 days of the delivery date.`],
     ['Can I change my address or cancel?', 'Within 12 hours of ordering, and only before the order ships. After that it cannot be changed or cancelled, but you can return it.'],
