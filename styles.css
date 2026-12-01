@@ -580,3 +580,14 @@ a.notice:hover u { text-decoration-thickness: 2px; }
 
 /* three try-ons now: narrower columns so the note still fits beside them */
 .tryon-row { grid-template-columns: repeat(3, clamp(190px, 20vw, 300px)); gap: 14px; }
+
+
+/* lifestyle spread: two tall photos beside a short note */
+.spread { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: clamp(24px, 5vw, 80px); align-items: center; }
+.spread-copy h2 { font-size: clamp(30px, 4vw, 56px); letter-spacing: -.03em; }
+.spread-copy p:not(.eyebrow) { margin: 14px 0 22px; max-width: 36ch; color: var(--soft); font-size: 16px; }
+.spread-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.spread-pics a { display: block; overflow: hidden; background: var(--tint); }
+.spread-pics img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: transform .6s ease; }
+.spread-pics a:hover img { transform: scale(1.03); }
+@media (max-width: 1000px) { .spread { grid-template-columns: 1fr; } .spread-pics { gap: 8px; } }

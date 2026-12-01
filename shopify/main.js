@@ -297,6 +297,16 @@ const views = {
 
     ${tryonHTML()}
 
+    <section class="sec spread">
+      <div class="spread-copy"><p class="eyebrow">Checked in</p><h2>Pajamas that leave the room</h2>
+        <p>Down the corridor, into the lift, across the lobby. Sets made to be slept in and good enough to be seen in.</p>
+        <a class="link" href="#/shop">Shop all pajamas</a></div>
+      <div class="spread-pics">
+        <a href="#/shop/cotton">${img('l-hotel-cart', 'Two friends in Somnia pajamas riding a brass luggage cart down a hotel corridor')}</a>
+        <a href="#/shop/silk">${img('l-hotel-lobby', 'Two friends in Somnia pajamas wheeling a luggage cart across a checkered lobby floor')}</a>
+      </div>
+    </section>
+
     <section class="sec bedhome">
       <div class="sec-head"><div><h2>Make your bed</h2><p>Nine washed linens, four pieces, 6,561 beds. Tap a piece of the bed, then pick its linen. Pillowcases from $48, and the whole bed is 15% off.</p></div><a class="link" href="#/bedding">Bedding</a></div>
       ${bedBuilderHTML()}
@@ -394,7 +404,7 @@ const views = {
     return `<section class="page-head"><h1>Our story</h1>
         <p>Somnia is the Latin word for dreams. We make pajamas around one idea: what you wear to bed should feel as considered as what you wear out. We are based in California.</p></section>
       <section class="feature">
-        <div class="feature-pic">${img('l-cami-pillows', 'A model in the Leopard Cami Set carrying three pillows')}</div>
+        <div class="feature-pic">${img('l-hotel-lobby', 'Two friends in Somnia pajamas wheeling a luggage cart across a checkered lobby floor')}</div>
         <div class="feature-copy"><h2>A small range, on purpose</h2>
           <p>Right now Somnia is nine sets: satin with feather trim in three colours, leopard four ways, a brushed check in two colours, a butter-yellow cake print, a watercolour print and a gingerbread set for the holidays.</p>
           <p>Each one is cut loose enough to sleep in and put together enough to answer the door in.</p>
