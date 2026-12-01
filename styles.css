@@ -275,3 +275,20 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.02em; line-height: 1.08; }
 
 /* a product with a single photo uses the full gallery width */
 @media (min-width: 1001px) { .gallery:has(figure:only-child) { columns: 1; } }
+
+/* ---------- home stage: the bed film with the name on the studio wall above it ---------- */
+.stage { position: relative; color: #151515; background: linear-gradient(90deg, #c9c8c6, #dbdad8 25%, #eae9e7 50%, #ede9e8 75%, #d8d7d5); }
+.stage-mark { display: grid; place-items: center; padding: clamp(20px, 3.4vw, 56px) var(--pad) clamp(4px, 1vw, 16px); }
+.stage-mark .logo { width: min(46vw, 900px); height: auto; background: #4f0617; }
+.stage-film, .stage-film video { display: block; width: 100%; }
+.stage-film video { aspect-ratio: 16 / 9; max-height: max(420px, calc(100svh - 250px)); object-fit: cover; object-position: center 75%; }
+.stage-copy { position: absolute; right: var(--pad); bottom: clamp(18px, 3vw, 44px); display: flex; align-items: center; gap: 22px; }
+.stage-copy h1 { font-size: clamp(18px, 1.7vw, 26px); letter-spacing: -.02em; font-weight: 500; }
+.stage-copy .btn { background: #151515; color: #fff; }
+@media (max-width: 1000px) {
+  .stage-mark .logo { width: 78vw; }
+  .stage-film video { max-height: none; }
+  .stage-copy { position: static; flex-direction: column; align-items: stretch; gap: 14px; padding: 18px var(--pad) 26px; background: var(--bg); color: var(--ink); }
+  .stage-copy h1 { font-size: 26px; }
+  .stage-copy .btn { background: var(--btn); color: var(--btn-ink); }
+}

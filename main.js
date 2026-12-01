@@ -151,11 +151,10 @@ const views = {
   home() {
     const feather = byId('feather-satin-set');
     return `
-    <section class="banner">
-      <div class="banner-films">${FILMS.slice(0, matchMedia('(max-width: 1000px)').matches ? 1 : 4).map(([id, v], i) => `<a href="#/p/${id}" aria-label="${byId(id).name}"><video data-start="${i * 1.5}" src="assets/video/${v}.mp4" poster="assets/video/${v}.jpg" ${matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : 'autoplay'} muted loop playsinline preload="metadata"></video></a>`).join('')}</div>
-      <div class="banner-copy"><p class="banner-kicker">The first collection</p><h1>Pajamas for<br>sleeping in.</h1>
-        <p>Satin with feather trim, leopard two ways and a brushed check.</p>
-        <a class="btn light" href="#/shop">Shop all pajamas</a></div>
+    <section class="stage">
+      <div class="stage-mark" aria-hidden="true"><span class="logo"></span></div>
+      <a class="stage-film" href="#/p/leopard-shirt-set" aria-label="Leopard Shirt Set"><video src="assets/video/home-bed.mp4" poster="assets/video/home-bed.jpg" ${matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : 'autoplay'} muted loop playsinline preload="metadata"></video></a>
+      <div class="stage-copy"><h1>Pajamas for sleeping in.</h1><a class="btn" href="#/shop">Shop all pajamas</a></div>
     </section>
 
     <section class="sec">
