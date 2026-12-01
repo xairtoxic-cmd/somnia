@@ -31,5 +31,5 @@ function somniaLocalize(setThresholds) {
   if (!rates.length) return;
   rates.sort((a, b) => a - b);
   const r = rates[Math.floor(rates.length / 2)], nice = n => n >= 1000 ? Math.ceil(n / 100) * 100 : n >= 100 ? Math.ceil(n / 5) * 5 : Math.ceil(n);
-  setThresholds({ ship: nice(150 * r), gift: nice(450 * r), setOff: Math.floor(20 * r) });
+  setThresholds({ ship: nice(55 * r), gift: nice(450 * r), setOff: Math.floor(20 * r) });
 }

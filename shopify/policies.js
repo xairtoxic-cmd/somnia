@@ -23,11 +23,11 @@ const POLICIES = {
   },
   shipping: {
     title: 'Shipping',
-    intro: 'We ship worldwide. Your order ships within 10 business days, then takes another 7 to 14 business days to arrive. US orders over $150 ship free; international orders ship at a flat rate. Outside the United States, your country may charge duties and taxes, which are yours to pay.',
+    intro: 'We ship worldwide. Your order ships within 10 business days, then takes another 7 to 14 business days to arrive. Orders over $55 USD (about CA$80) ship free, worldwide. Outside the United States, your country may charge duties and taxes, which are yours to pay.',
     sections: [
       ['When your order ships', ['We ship your order within 10 business days of the day you place it. Weekends and holidays are not business days.', 'You get an email with tracking as soon as it ships.']],
       ['Delivery times', ['Once shipped, delivery takes another 7 to 14 business days.', 'In total, allow 17 to 24 business days from order to delivery.', 'These are estimates, not guarantees.']],
-      ['Cost', ['In the United States, standard shipping is complimentary on orders over $150. Under $150, the rate for your address is shown at checkout before you pay.', 'Outside the United States, orders ship at a flat rate, shown at checkout in your currency before you pay.']],
+      ['Cost', ['Standard shipping is complimentary on orders over $55 USD (about CA$80), in the United States and internationally.', 'Under that, the rate for your address is shown at checkout in your currency before you pay.']],
       ['Duties and taxes', ['We ship to every country our carriers deliver to.', 'Your country may charge import duties, taxes or customs fees on your order. Where they apply, they are collected by your country\'s customs office or by the carrier, either at checkout or on delivery.', 'These charges are set by your country, not by Somnia. They are not included in our prices or shipping rates unless checkout shows them, they are paid by the customer, and they are not our responsibility.', 'We cannot mark an order as a gift or declare a lower value. If a parcel is refused because of duties, the shipping cost and any return charges are taken off the refund.', 'Customs checks can add time that we do not control.']],
       ['Missing, late or damaged parcels', [`If your order has not arrived, or arrived damaged or incomplete, write to ${reach()} within 14 days of the delivery date with your order number and photos.`, 'Damage to the outer packaging alone is not a claim if the item inside is fine.', 'If tracking shows "delivered" and you cannot find the parcel, check with the carrier first, then with us.']],
       ['Addresses', ['Please check your address before you order. We can change it only before the order ships.']],
@@ -68,7 +68,7 @@ const FAQS = [
   ['Orders and shipping', [
     ['Where is my order?', 'You get a confirmation email when you order and a tracking email when it ships, which is within 10 business days.'],
     ['Do you ship outside the United States?', 'Yes, we ship worldwide. Your country may charge import duties and taxes on your order. Where they apply they are collected by your country or the carrier, they are yours to pay, and they are not our responsibility.'],
-    ['How long does delivery take?', 'Your order ships within 10 business days, then takes another 7 to 14 business days to arrive, so allow 17 to 24 business days in total. US orders over $150 ship free; international orders ship at a flat rate shown at checkout.'],
+    ['How long does delivery take?', 'Your order ships within 10 business days, then takes another 7 to 14 business days to arrive, so allow 17 to 24 business days in total. Orders over $55 USD (about CA$80) ship free, worldwide.'],
     ['My delivery is missing or late', `Write to ${reach()} with your order number. Claims for missing or damaged parcels need to reach us within 14 days of the delivery date.`],
     ['Can I change my address or cancel?', 'Within 12 hours of ordering, and only before the order ships. After that it cannot be changed or cancelled, but you can return it.'],
   ]],

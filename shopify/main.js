@@ -1,6 +1,6 @@
 /* Somnia storefront — static prototype. Bag and wishlist live in localStorage; nothing is sent anywhere. */
 
-let FREE_SHIP = 150; // placeholder threshold, USD. Somnia is based in California
+let FREE_SHIP = 55; // placeholder threshold, USD. Somnia is based in California
 const SIZES = ['XS', 'S', 'M', 'L', 'XL'];
 
 const FABRICS = {
@@ -111,10 +111,10 @@ const FIND = [
 /* ---------- helpers ---------- */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const INTL = typeof SOMNIA_LOCAL !== 'undefined' && SOMNIA_LOCAL.country !== 'US';   // set by the Shopify theme
+const INTL = false;   // international orders get the same free-shipping threshold as the US
 const SOMNIA_FMT = window.SOMNIA_LOCAL && SOMNIA_LOCAL.currency !== 'USD' ? new Intl.NumberFormat('en', { style: 'currency', currency: SOMNIA_LOCAL.currency, currencyDisplay: 'symbol' }) : null;
 const money = n => SOMNIA_FMT ? SOMNIA_FMT.format(n).replace(/[.,]00$/, '') : '$' + n.toFixed(2).replace(/\.00$/, '');
-window.SOMNIA_T = { ship: 150, gift: 450, setOff: 20 };
+window.SOMNIA_T = { ship: 55, gift: 450, setOff: 20 };
 if (window.somniaLocalize) somniaLocalize(v => { SOMNIA_T = v; FREE_SHIP = v.ship; });
 document.querySelectorAll('[data-gift-at]').forEach(e => e.textContent = money(SOMNIA_T.gift));
 const img = (n, alt = '', eager) => `<img src="${AB}${n}.webp" alt="${alt}" ${eager ? '' : 'loading="lazy"'}>`;

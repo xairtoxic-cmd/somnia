@@ -1,6 +1,6 @@
 /* Somnia storefront — static prototype. Bag and wishlist live in localStorage; nothing is sent anywhere. */
 
-const FREE_SHIP = 150; // placeholder threshold, USD. Somnia is based in California
+const FREE_SHIP = 55; // placeholder threshold, USD. Somnia is based in California
 const SIZES = ['XS', 'S', 'M', 'L', 'XL'];
 
 const FABRICS = {
@@ -111,7 +111,7 @@ const FIND = [
 /* ---------- helpers ---------- */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const INTL = typeof SOMNIA_LOCAL !== 'undefined' && SOMNIA_LOCAL.country !== 'US';   // set by the Shopify theme
+const INTL = false;   // international orders get the same free-shipping threshold as the US
 const money = n => '$' + n.toFixed(2).replace(/\.00$/, '');
 const img = (n, alt = '', eager) => `<img src="assets/${n}.webp" alt="${alt}" ${eager ? '' : 'loading="lazy"'}>`;
 const byId = id => P.find(p => p.id === id) || BED.find(p => p.id === id);
