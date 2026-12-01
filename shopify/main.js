@@ -111,7 +111,7 @@ const FIND = [
 /* ---------- helpers ---------- */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const SOMNIA_FMT = window.SOMNIA_LOCAL && SOMNIA_LOCAL.currency !== 'USD' ? new Intl.NumberFormat('en', { style: 'currency', currency: SOMNIA_LOCAL.currency, currencyDisplay: 'narrowSymbol' }) : null;
+const SOMNIA_FMT = window.SOMNIA_LOCAL && SOMNIA_LOCAL.currency !== 'USD' ? new Intl.NumberFormat('en', { style: 'currency', currency: SOMNIA_LOCAL.currency, currencyDisplay: 'symbol' }) : null;
 const money = n => SOMNIA_FMT ? SOMNIA_FMT.format(n).replace(/[.,]00$/, '') : '$' + n.toFixed(2).replace(/\.00$/, '');
 window.SOMNIA_T = { ship: 150, gift: 450, setOff: 20 };
 if (window.somniaLocalize) somniaLocalize(v => { SOMNIA_T = v; FREE_SHIP = v.ship; });
