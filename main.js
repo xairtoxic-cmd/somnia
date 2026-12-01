@@ -114,6 +114,7 @@ function card(p) {
   </article>`;
 }
 const word = p => p.id.includes('feather') ? 'feather' : p.id.includes('mask') ? 'mask' : p.id.includes('pillow') ? 'pillow' : p.id.includes('robe') ? 'robe' : { silk: 'silk', cotton: 'poplin', jersey: 'jersey' }[p.fabric];
+const BOW = '<svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M13 9C10 3 3 2 2 6s5 6 11 3Zm0 0c3-6 10-7 11-3s-5 6-11 3Zm0 0-5 11m5-11 5 11"/></svg>';
 const ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 const SHOPBY = [
   ['silk', 'Washable silk', 'detail-silk', '#/shop/silk'], ['cotton', 'Crisp poplin', 'life-poplin', '#/shop/cotton'],
@@ -212,32 +213,77 @@ const views = {
     const f = { ...FABRICS[p.fabric], ...p.fab };
     const others = P.filter(o => o.id !== p.id && (o.cat === p.cat || o.fabric === p.fabric)).slice(0, 4);
     const more = p.gallery || (p.extra ? [p.extra] : []);
+    const wears = (p.details.find(d => /^Model wears/.test(d)) || '').replace('size ', '');
+    const points = p.details.filter(d => !/^Model wears/.test(d)).slice(0, 3);
+    const type = FIND.find(t => t.pick === p.id);
+    const care = p.careLong || `${f.care}. Wash with like colours, skip the bleach and fabric softener, and dry flat or on a line out of direct sun.`;
+    const temp = f.warmth <= 2 ? 'It sleeps on the cool side.' : f.warmth >= 4 ? 'It sleeps on the warm side.' : 'It sits in the middle: not too warm, not too cool.';
+    const faq = [
+      ['How does it fit?', p.oneSize ? 'It comes in one size.' : `A relaxed, easy cut in XS to XL. ${wears ? wears + '. ' : ''}If you are between sizes, the size finder next to the size buttons will pick for you.`],
+      ['Will I be too warm or too cold?', `${f.line} ${temp}`],
+      ['How do I wash it?', care],
+      ['Can I wear it out of bed?', 'Yes, that is the idea. Somnia is cut to look put together, so it holds up to breakfast, the couch and answering the door.'],
+    ];
     return `
     <section class="pdp">
       <div class="gallery">
         ${p.video ? `<figure class="film"><video src="assets/video/${p.video}.mp4" poster="assets/video/${p.video}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="${p.name} worn by a model who walks in, poses and walks out"></video>
           <button class="film-btn" data-film aria-label="Pause the film" aria-pressed="false">Pause</button></figure>` : ''}
-        <figure class="${more.length || p.video ? '' : 'solo'}">${img(p.img, `${p.name} in ${p.colour}`, 1)}</figure>
+        <figure class="${more.length || p.video ? '' : 'solo'}">${img(p.img, `${p.name} in ${p.colour}`, 1)}${wears ? `<figcaption class="wears">${wears}</figcaption>` : ''}</figure>
         ${more.map(g => `<figure>${img(g, `${p.name}, another view`)}</figure>`).join('')}
       </div>
       <div class="info">
         <p class="crumb"><a href="#/shop">Shop</a> / <a href="#/shop/${p.cat}">${CATS[p.cat].title}</a></p>
-        <h1>${p.name}</h1><p class="fab">${p.fabricName}</p><p class="price">${money(p.price)}</p>
-        <p class="lede">${p.lede}</p>
+        <p class="eyebrow">${p.fabricName}</p>
+        <div class="title-row"><h1>${p.name}</h1>${p.tag ? `<span class="badge static"><span>${p.tag === 'Bestseller' ? 'Best<br>seller' : p.tag}</span></span>` : ''}</div>
+        <p class="price big">${money(p.price)}</p>
+
         <div class="label">Colour <span>${p.colour}</span></div>
-        <div class="sw" style="margin:0"><i style="background:${p.hex};width:28px;height:28px"></i></div>
+        <div class="sw-row"><i class="on" style="background:${p.hex}" title="${p.colour}"></i></div>
+
         ${p.oneSize ? '' : `<div class="label">Size <span id="size-said">Select a size</span></div>
-        <div class="sizes" id="sizes">${SIZES.map(s => `<button data-size="${s}" aria-pressed="false">${s}</button>`).join('')}</div>`}
+        <div class="sizes" id="sizes">${SIZES.map(s => `<button data-size="${s}" aria-pressed="false">${s}</button>`).join('')}</div>
+        <details class="sizer"><summary>Not sure? Find my size</summary>
+          <div class="sizer-body">
+            <p>Your usual top size</p><div class="chips" id="sz-usual">${SIZES.map(s => `<button data-usual="${s}" aria-pressed="false">${s}</button>`).join('')}</div>
+            <p>How do you like your pajamas?</p><div class="chips" id="sz-fit">${[['-1', 'Closer'], ['0', 'Easy'], ['1', 'Roomy']].map(([v, t]) => `<button data-fit="${v}" aria-pressed="false">${t}</button>`).join('')}</div>
+            <p class="sizer-say" id="sizer-say" role="status">Pick one of each and we will choose for you.</p>
+          </div></details>`}
+
+        <label class="gift"><span class="gift-bow" aria-hidden="true">${BOW}</span>
+          <span><b>Make it a gift</b><small>Wrapped in a pink Somnia box with a bow, on us.</small></span>
+          <input type="checkbox" id="gift"><i class="switch" aria-hidden="true"></i></label>
+
         <div class="buy"><button class="btn dark" id="add" data-id="${p.id}">Add to bag · ${money(p.price)}</button>
           <button class="wish ${wish.includes(p.id) ? 'on' : ''}" data-wish="${p.id}" aria-label="Save ${p.name}" aria-pressed="${wish.includes(p.id)}">${HEART}</button></div>
         <p class="hint" id="hint" role="alert"></p>
-        <ul class="perks"><li>Complimentary shipping over ${money(FREE_SHIP)}</li><li>${f.care}</li></ul>
+        <p class="trust"><span>Complimentary shipping over ${money(FREE_SHIP)}</span><span>${f.care}</span></p>
+
+        <div class="pd-box"><h2>${p.pitch || 'made to be slept in. good enough to be seen in.'}</h2><p>${p.lede}</p>
+          <ul>${points.map(d => `<li>${d}</li>`).join('')}</ul></div>
+
+        <div class="sleeps"><h3>How it sleeps</h3>
+          <dl><dt>Warmth</dt><dd>${meter(f.warmth)}</dd><dt>Feel</dt><dd>${f.feel}</dd>
+          ${type ? `<dt>Made for</dt><dd><a href="#/fabrics">${type.q}</a>. ${type.sub}</dd>` : ''}</dl></div>
+
         <details class="acc" open><summary>Details</summary><div><ul>${p.details.map(d => `<li>${d}</li>`).join('')}</ul></div></details>
         <details class="acc"><summary>Fabric</summary><div><p>${f.name}. ${f.line}</p></div></details>
-        <details class="acc"><summary>Care</summary><div><p>${p.careLong || `${f.care}. Wash with like colours, skip the bleach and fabric softener, and dry flat or on a line out of direct sun.`}</p></div></details>
+        <details class="acc"><summary>Care guide</summary><div><p>${care}</p></div></details>
+        <details class="acc"><summary>Shipping</summary><div><p>Complimentary shipping in Canada on orders over ${money(FREE_SHIP)}.</p></div></details>
+
+        <div class="also"><h3>You will also love</h3><div class="also-row">${others.slice(0, 3).map(o => `<a href="#/p/${o.id}"><span class="also-pic">${img(o.img, '')}</span><b>${o.name}</b><span>${money(o.price)}</span></a>`).join('')}</div></div>
       </div>
     </section>
-    <section class="sec"><div class="sec-head"><h2>Goes well with</h2></div><div class="grid">${others.map(card).join('')}</div></section>`;
+
+    <section class="sec"><div class="sec-head"><h2>more to sleep in</h2><a class="more" href="#/shop">Shop all</a></div><div class="grid">${others.map(card).join('')}</div></section>
+
+    <section class="sec"><div class="sec-head"><h2>shop by feeling</h2></div>
+      <div class="shopby">${SHOPBY.map(([k, label, pic, link]) => `<a class="by" href="${link}">${img(pic, '')}<span class="by-arrow">${ARROW}</span><b>${label}</b></a>`).join('')}</div></section>
+
+    <section class="sec faq"><h2>before you add to bag</h2>
+      ${faq.map(([q, a]) => `<details class="acc"><summary>${q}</summary><div><p>${a}</p></div></details>`).join('')}</section>
+
+    <div class="buybar" id="buybar"><span><b>${p.name}</b>${money(p.price)}</span><button class="btn dark" data-buybar>Add to bag</button></div>`;
   },
 
   wishlist() {
@@ -305,9 +351,9 @@ function finderCard(i) {
 
 /* ---------- bag ---------- */
 function saveBag() { store.set('somnia-bag', bag); drawBag(); }
-function addToBag(id, size) {
-  const line = bag.find(l => l.id === id && l.size === size);
-  line ? line.qty++ : bag.push({ id, size, qty: 1 });
+function addToBag(id, size, gift = false) {
+  const line = bag.find(l => l.id === id && l.size === size && !!l.gift === gift);
+  line ? line.qty++ : bag.push({ id, size, qty: 1, gift });
   saveBag(); openDrawer('bag');
 }
 function drawBag() {
@@ -320,7 +366,7 @@ function drawBag() {
     <div class="bar"><i style="width:${Math.min(100, total / FREE_SHIP * 100)}%"></i></div>`;
   $('#bag-lines').innerHTML = n ? bag.map((l, i) => { const p = byId(l.id); return `<div class="line">
       <a class="thumb" href="#/p/${p.id}">${img(p.img, '')}</a>
-      <div><h3>${p.name}</h3><small>${p.colour}${l.size ? ' · ' + l.size : ''}</small>
+      <div><h3>${p.name}</h3><small>${p.colour}${l.size ? ' · ' + l.size : ''}${l.gift ? ' · Gift wrapped' : ''}</small>
         <span class="qty"><button data-qty="${i}:-1" aria-label="One fewer">−</button>${l.qty}<button data-qty="${i}:1" aria-label="One more">+</button></span>
         <button class="rm" data-qty="${i}:0">Remove</button></div>
       <span>${money(p.price * l.qty)}</span></div>`; }).join('')
@@ -436,9 +482,21 @@ function route() {
 /* ---------- events ---------- */
 let size = null;
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-film],[data-ftab],[data-lights],[data-wish],[data-quick],[data-tab],[data-rail],[data-find],[data-size],[data-qty],[data-close],#add,#checkout,#menu-open,#bag-open,#scrim');
+  const t = e.target.closest('[data-usual],[data-fit],[data-buybar],[data-film],[data-ftab],[data-lights],[data-wish],[data-quick],[data-tab],[data-rail],[data-find],[data-size],[data-qty],[data-close],#add,#checkout,#menu-open,#bag-open,#scrim');
   if (!t) return;
-  if ('film' in t.dataset) {
+  if (t.dataset.usual || t.dataset.fit) {
+    const row = t.parentElement;
+    $$('button', row).forEach(b => { b.classList.toggle('on', b === t); b.setAttribute('aria-pressed', b === t); });
+    const u = $('#sz-usual .on'), fit = $('#sz-fit .on');
+    if (u && fit) {
+      const pick = SIZES[Math.max(0, Math.min(SIZES.length - 1, SIZES.indexOf(u.dataset.usual) + Number(fit.dataset.fit)))];
+      $('#sizer-say').innerHTML = `We would go with <b>${pick}</b>. It is selected for you.`;
+      $(`#sizes [data-size="${pick}"]`).click();
+    }
+  } else if ('buybar' in t.dataset) {
+    if ($('#sizes') && !size) { $('#sizes').scrollIntoView({ block: 'center', behavior: 'smooth' }); $('#hint').textContent = 'Choose a size first.'; }
+    else $('#add').click();
+  } else if ('film' in t.dataset) {
     const v = t.parentElement.querySelector('video'), stop = !v.paused;
     stop ? v.pause() : v.play();
     t.textContent = stop ? 'Play' : 'Pause'; t.setAttribute('aria-pressed', stop); t.setAttribute('aria-label', stop ? 'Play the film' : 'Pause the film');
@@ -478,7 +536,7 @@ document.addEventListener('click', e => {
   } else if (t.id === 'add') {
     const p = byId(t.dataset.id);
     if (!p.oneSize && !size) { $('#hint').textContent = 'Choose a size first.'; return; }
-    zzz(t); addToBag(p.id, p.oneSize ? '' : size);
+    zzz(t); addToBag(p.id, p.oneSize ? '' : size, !!$('#gift')?.checked);
   } else if (t.dataset.qty) {
     const [i, d] = t.dataset.qty.split(':').map(Number);
     if (d === 0 || bag[i].qty + d < 1) bag.splice(i, 1); else bag[i].qty += d;

@@ -734,3 +734,100 @@ h1 em, h2 em { font-family: var(--serif); font-style: normal; font-weight: 650; 
 @media (prefers-reduced-motion: reduce) { .gallery figure.film video { animation: none; } }
 .gallery figure.film { background: #bbb6ac; }
 .gallery figure.film video { object-fit: contain; }
+
+/* ================= product page, second version =================
+   Structure learned from Dore & Rose's product page: two-column photo wall on the left, a sticky buying column on the
+   right (fabric line, name, price, colour, size, add-on switch, big add button, reassurance line, tinted description
+   box, accordions, a small "also love" row), then more products, collections and questions underneath.
+   Somnia's own: scalloped tag by the name, a two-tap size finder, the gift switch with a bow, "How it sleeps",
+   and a buy bar that stays at the bottom of the screen on phones. */
+.pdp { grid-template-columns: minmax(0, 1.250fr) minmax(0, 1fr); gap: clamp(24px, 3.500vw, 56px); padding-top: 22px; }
+.gallery { gap: 8px; }
+.gallery figure { position: relative; aspect-ratio: 3 / 4.300; border-radius: 18px; }
+.gallery figure.solo { aspect-ratio: 4 / 5; }
+.wears { position: absolute; right: 10px; bottom: 10px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.900); color: var(--wine); font-size: 12px; font-weight: 600; }
+.info { top: 92px; max-width: 520px; }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .050em; text-transform: uppercase; color: var(--soft); margin-bottom: 8px; }
+.title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.info h1 { font-size: clamp(34px, 3.600vw, 52px); }
+.badge.static { position: relative; left: auto; bottom: auto; flex: none; width: 70px; height: 70px; margin-top: -6px; }
+.price.big { font-size: 24px; font-weight: 600; margin: 12px 0 4px; }
+.sw-row { display: flex; gap: 10px; }
+.sw-row i { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(0,0,0,.150); box-shadow: inset 0 0 0 3px var(--paper); }
+.sw-row i.on { outline: 1.500px solid var(--out); outline-offset: 2px; }
+.sizes button { height: 50px; font-weight: 600; }
+
+.sizer { margin-top: 12px; }
+.sizer summary { list-style: none; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.sizer summary::-webkit-details-marker { display: none; }
+.sizer summary::before { content: "✦"; text-decoration: none; display: inline-block; }
+.sizer-body { margin-top: 12px; padding: 16px; border-radius: 18px; border: 1.500px solid var(--out); background: color-mix(in srgb, var(--pink) 28%, var(--paper)); }
+.sizer-body p { font-size: 13px; font-weight: 600; margin: 0 0 8px; }
+.sizer-body .chips + p { margin-top: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { padding: 8px 14px; border-radius: 999px; border: 1.500px solid var(--out); background: var(--paper); font-size: 13px; font-weight: 600; transition: transform .200s cubic-bezier(.5,1.8,.4,1); }
+.chips button:hover { transform: translateY(-2px); }
+.chips button.on { background: var(--wine); color: #fff; border-color: var(--wine); }
+.night .chips button.on, .night .sizes button.on { background: var(--pink); color: var(--wine); border-color: var(--pink); }
+.sizer-say { margin: 14px 0 0 !important; font-weight: 400 !important; font-size: 14px !important; }
+
+.gift { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; margin-top: 22px; padding: 14px 16px; border-radius: 18px; border: 1.500px solid var(--out); cursor: pointer; background: var(--paper); }
+.gift-bow { width: 44px; height: 44px; border-radius: 50%; background: var(--pink); color: var(--wine); display: grid; place-items: center; transition: transform .400s cubic-bezier(.5,1.8,.4,1); }
+.gift b { display: block; font-size: 15px; }
+.gift small { display: block; font-size: 13px; color: var(--soft); }
+.gift input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch { width: 46px; height: 26px; border-radius: 13px; background: var(--line); border: 1.500px solid var(--out); position: relative; transition: background .250s; }
+.switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 19px; height: 19px; border-radius: 50%; background: var(--wine); transition: transform .300s cubic-bezier(.5,1.6,.4,1); }
+.gift input:checked ~ .switch { background: var(--pink); }
+.gift input:checked ~ .switch::after { transform: translateX(20px); }
+.gift input:focus-visible ~ .switch { outline: 2px solid var(--accent); outline-offset: 3px; }
+.gift:has(input:checked) .gift-bow { transform: rotate(-12deg) scale(1.120); }
+.night .gift small { color: var(--soft); }
+
+.buy { margin-top: 16px; }
+.buy .btn { min-height: 60px; font-size: 15px; }
+.buy .wish { width: 60px; height: 60px; }
+.trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin: 4px 0 24px; font-size: 13px; color: var(--soft); }
+.trust span::before { content: "✓"; margin-right: 7px; color: var(--accent); font-weight: 700; }
+
+.pd-box { padding: 24px; border-radius: 22px; background: color-mix(in srgb, var(--pink) 30%, var(--paper)); margin-bottom: 18px; }
+.pd-box h2 { font-size: 24px; line-height: 1.080; margin-bottom: 12px; }
+.pd-box p { font-size: 15.500px; margin-bottom: 14px; }
+.pd-box ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 14.500px; }
+.pd-box li::before { content: "✓"; margin-right: 9px; font-weight: 700; color: var(--accent); }
+
+.sleeps { padding: 4px 0 20px; }
+.sleeps h3, .also h3 { font-size: 13px; font-weight: 700; letter-spacing: .050em; text-transform: uppercase; margin-bottom: 12px; }
+.sleeps dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 9px 22px; font-size: 15px; }
+.sleeps dt { color: var(--soft); }
+.sleeps dd { margin: 0; }
+.sleeps a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.acc summary { font-size: 13px; font-weight: 700; letter-spacing: .050em; text-transform: uppercase; padding: 18px 0; }
+
+.also { margin-top: 28px; }
+.also-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.also-row a { display: grid; gap: 4px; font-size: 14px; }
+.also-pic { display: block; aspect-ratio: 3 / 3.700; border-radius: 14px; overflow: hidden; border: 1.500px solid var(--out); margin-bottom: 6px; }
+.also-pic img { transition: transform .500s cubic-bezier(.2,.7,.2,1); }
+.also-row a:hover img { transform: scale(1.060); }
+.also-row b { font-weight: 600; line-height: 1.200; }
+
+.faq { max-width: 900px; margin-inline: auto; }
+.faq h2 { text-align: center; margin-bottom: 26px; }
+.faq .acc summary { font-size: 17px; font-weight: 600; letter-spacing: -0.010em; text-transform: none; padding: 22px 0; }
+.faq .acc div { font-size: 16px; }
+
+.buybar { display: none; }
+@media (max-width: 1000px) {
+  .pdp { grid-template-columns: 1fr; }
+  .gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scrollbar-width: none; }
+  .gallery::-webkit-scrollbar { display: none; }
+  .gallery figure, .gallery figure.solo { flex: 0 0 82%; scroll-snap-align: center; aspect-ratio: 3 / 4.200; max-height: none; }
+  .info { max-width: none; }
+  .buybar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; align-items: center; justify-content: space-between; gap: 14px; padding: 10px var(--pad) calc(10px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(12px); border-top: 1.500px solid var(--out); }
+  .buybar span { display: grid; font-size: 14px; }
+  .buybar .btn { min-height: 46px; padding: 0 22px; }
+  .foot { padding-bottom: 90px; }
+}
+
+@media (min-width: 1001px) { .gallery { position: sticky; top: 92px; align-self: start; } }
