@@ -592,6 +592,10 @@ a.notice:hover u { text-decoration-thickness: 2px; }
 .spread-pics a:hover img { transform: scale(1.03); }
 @media (max-width: 1000px) { .spread { grid-template-columns: 1fr; } .spread-pics { gap: 8px; } }
 
+/* four fabric tiles now that linen is paused */
+.tiles { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1000px) { .tiles { grid-template-columns: repeat(2, 1fr); } .tiles a:first-child { grid-column: auto; } .tiles a:first-child img { aspect-ratio: 4 / 5; object-position: top; } }
+
 
 /* pages Shopify writes itself (policies), shown in the same dress */
 .plain-head { display: flex; justify-content: center; padding: 22px 20px; border-bottom: 1px solid var(--line); }

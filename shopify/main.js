@@ -96,7 +96,6 @@ const CATS = {
   all: { title: 'Shop All', text: 'Everything from Somnia in one place.' },
   silk: { title: 'Silk', text: 'Silk satin sets with a soft sheen, and the silk eye mask.' },
   cotton: { title: 'Cotton', text: 'Brushed cotton sets that feel warm the moment they are on.' },
-  linen: { title: 'Linen', text: 'Washed linen bedding in nine colours and prints.' },
   modal: { title: 'Modal', text: 'Soft stretch modal for warm nights.' },
   lyocell: { title: 'Lyocell', text: 'Fluid lyocell with a matte finish.' },
   sale: { title: 'Sale', text: 'Pajama sets up to 40% off, while it lasts.' },
@@ -261,13 +260,13 @@ function setupReel() {
 }
 
 /* ---------- bestsellers: one set from each fabric, and a tab per fabric ---------- */
-const BEST = ['feather-satin-set', 'forest-check-set', 'leopard-cami-set', 'leopard-prowl-set'];   // silk, cotton, modal, lyocell
+const BEST = ['feather-satin-set', 'forest-check-set', 'leopard-cami-set', 'leopard-prowl-set', 'stripe-couples-set'];   // silk, cotton, modal, lyocell
 const linenCard = () => `<article class="card">
     <div class="card-media"><a class="card-img" href="#/bedding">${img('l-linen', 'A bed dressed in Somnia linen')}</a></div>
     <div class="card-info"><h3><a href="#/bedding">Linen Bedding</a></h3><span class="card-price">from ${money(BED[2].prices.Twin)}</span></div>
     <p class="card-sub"><span class="card-said">Nine linens. Make your bed</span></p></article>`;
 function bestGrid(tab) {
-  if (tab === 'best') return BEST.map(id => card(byId(id))).join('') + linenCard();
+  if (tab === 'best') return BEST.map(id => card(byId(id))).join('');
   if (tab === 'linen') return linenCard();
   return P.filter(p => p.cat === tab).map(card).join('');
 }
@@ -275,7 +274,7 @@ function bestGrid(tab) {
 /* ---------- views ---------- */
 const FILMS = [['feather-satin-set', 'feather-set-walk'], ['leopard-shirt-set', 'leopard-shirt-set-walk'], ['forest-check-set', 'check-set-walk-cloud'], ['feather-satin-set', 'feather-set-walk-burgundy']];
 const tileNote = k => { if (k === 'linen') return '9 linens'; const n = P.filter(o => o.cat === k && !o.oneSize).length; return n === 1 ? '1 set' : n + ' sets'; };
-const TILES = [['silk', 'l-feather-bath'], ['cotton', 'l-check-bed'], ['linen', 'l-linen'], ['modal', 'l-cami-pillows'], ['lyocell', 'l-bigcat-sofa']];
+const TILES = [['silk', 'l-feather-bath'], ['cotton', 'l-check-bed'], ['modal', 'l-cami-pillows'], ['lyocell', 'l-bigcat-sofa']];
 const HERO = [['feather-satin-set', 'p-feather-front'], ['leopard-shirt-set', 'p-leopard-shirt-front'], ['forest-check-set', 'p-check-front'], ['leopard-cami-set', 'p-leopard-cami-front']];
 
 const views = {
@@ -285,7 +284,7 @@ const views = {
     <section class="banner">
       <div class="banner-films">${FILMS.slice(0, matchMedia('(max-width: 1000px)').matches ? 1 : 4).map(([id, v], i) => `<a href="#/p/${id}" aria-label="${byId(id).name}"><video data-start="${i * 1.5}" src="${VB}${v}.mp4" poster="${VB}${v}.jpg" ${matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : 'autoplay'} muted loop playsinline preload="metadata"></video></a>`).join('')}</div>
       <div class="banner-copy"><p class="banner-kicker">The first collection</p><h1>Pajamas for<br>sleeping in.</h1>
-        <p>Silk, cotton, modal and lyocell pajamas, and linen for the bed.</p>
+        <p>Pajama sets in silk, cotton, modal and lyocell.</p>
         <a class="btn light" href="#/shop">Shop all pajamas</a></div>
     </section>
 
@@ -296,7 +295,7 @@ const views = {
 
     <section class="sec">
       <div class="sec-head"><h2>Bestsellers</h2><a class="link" href="#/shop">Shop all</a></div>
-      <div class="tabs" role="tablist" aria-label="Bestsellers by fabric">${[['best', 'One of each'], ['silk', 'Silk'], ['cotton', 'Cotton'], ['modal', 'Modal'], ['lyocell', 'Lyocell'], ['linen', 'Linen']].map(([k, t], i) => `<button class="${i ? '' : 'on'}" role="tab" aria-selected="${!i}" data-besttab="${k}">${t}</button>`).join('')}</div>
+      <div class="tabs" role="tablist" aria-label="Bestsellers by fabric">${[['best', 'One of each'], ['silk', 'Silk'], ['cotton', 'Cotton'], ['modal', 'Modal'], ['lyocell', 'Lyocell']].map(([k, t], i) => `<button class="${i ? '' : 'on'}" role="tab" aria-selected="${!i}" data-besttab="${k}">${t}</button>`).join('')}</div>
       <div class="grid five" id="best-grid">${bestGrid('best')}</div>
     </section>
 
@@ -310,11 +309,6 @@ const views = {
         <a href="#/shop/cotton">${img('l-hotel-cart', 'Two friends in Somnia pajamas riding a brass luggage cart down a hotel corridor')}</a>
         <a href="#/shop/silk">${img('l-hotel-lobby', 'Two friends in Somnia pajamas wheeling a luggage cart across a checkered lobby floor')}</a>
       </div>
-    </section>
-
-    <section class="sec bedhome">
-      <div class="sec-head"><div><h2>Make your bed</h2><p>Nine washed linens, four pieces, 6,561 beds. Tap a piece of the bed, then pick its linen. Pillowcases from $48, and the whole bed is 15% off.</p></div><a class="link" href="#/bedding">Bedding</a></div>
-      ${bedBuilderHTML()}
     </section>
 
     <section class="feature">
@@ -331,7 +325,6 @@ const views = {
   },
 
   shop(cat = 'all') {
-    if (cat === 'linen') return views.bedding();   // linen is the bedding
     if (!CATS[cat]) cat = 'all';
     const c = CATS[cat];
     return `
@@ -347,7 +340,7 @@ const views = {
   p(id) {
     const p = byId(id);
     if (!p) return views.missing();
-    if (p.bed) return views.bedding();
+    if (p.bed) return views.shop();
     const f = fabricOf(p), others = P.filter(o => o.id !== p.id).slice(0, 3);
     const wears = p.details.find(d => /^Model wears/.test(d));
     return `
@@ -392,7 +385,7 @@ const views = {
     <div class="buybar" id="buybar"><span><b>${p.name}</b>${money(p.price)}</span><button class="btn" data-buybar>Add to bag</button></div>`;
   },
 
-  bedding() { return beddingView(); },
+  bedding() { return views.shop(); },   // bedding is paused: old links land on the shop
   track() { return policyView('track'); },
   returns() { return policyView('returns'); },
   shipping() { return policyView('shipping'); },
@@ -560,7 +553,7 @@ function route() {
   const [name = '', arg] = (location.hash || '#/' + (window.SOMNIA_ROUTE || '')).replace(/^#\/?/, '').split('/');
   const view = name === '' || name === 'quiz' ? views.home : views[name] && name !== 'home' && name !== 'missing' ? views[name] : views.missing;
   $('#app').innerHTML = view(arg);
-  const titles = { '': 'Pajamas for sleeping in', quiz: 'Sleeper quiz', shop: arg === 'linen' ? 'Linen bedding' : (CATS[arg] || CATS.all).title, p: byId(arg)?.name, about: 'Our story', track: 'Track your order', care: 'Care', wishlist: 'Wishlist', bedding: 'Make your bed', returns: 'Returns & refunds', shipping: 'Shipping', terms: 'Terms of service', privacy: 'Privacy', faq: 'FAQ' };
+  const titles = { '': 'Pajamas for sleeping in', quiz: 'Sleeper quiz', shop: (CATS[arg] || CATS.all).title, p: byId(arg)?.name, about: 'Our story', track: 'Track your order', care: 'Care', wishlist: 'Wishlist', bedding: 'Shop all', returns: 'Returns & refunds', shipping: 'Shipping', terms: 'Terms of service', privacy: 'Privacy', faq: 'FAQ' };
   if (window.SOMNIA_FIRST === undefined) window.SOMNIA_FIRST = 1; else document.title = `${titles[name] || 'Not found'} | Somnia`;
   closeDrawers(true);
   window.scrollTo({ top: 0, behavior: 'instant' });

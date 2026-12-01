@@ -21,7 +21,7 @@ const POLICIES = {
     title: 'Returns & refunds',
     intro: 'If something is not right, you have 30 days from delivery to send it back. Silk eye masks get 100 days.',
     sections: [
-      ['How long you have', ['<b>30 days</b> from the day your order is delivered, for pajamas and bedding.', '<b>100 days</b> from delivery for silk eye masks.']],
+      ['How long you have', ['<b>30 days</b> from the day your order is delivered, for pajamas.', '<b>100 days</b> from delivery for silk eye masks.']],
       ['What we can take back', ['Items must be unused, unwashed and complete, in their original condition and packaging.', 'We may decline items that show wear, damage or missing parts.', 'Gift sets and whole-bed bundles are returned as a whole. We cannot take back one piece of a set bought at a set price.', 'A free gift goes back with the order it came with.']],
       ['How to start a return', [`Write to ${reach()} with your order number and the reason, before you send anything.`, 'We reply with a return label and instructions. Parcels sent back without a request cannot be accepted.', 'Once your parcel arrives we inspect it within 5 to 7 days and email you the outcome.']],
       ['Refunds', ['Approved refunds go back to your original payment method.', 'Your bank or card provider may take a few more days to show it.', 'Original shipping fees are not refunded.']],
@@ -47,7 +47,7 @@ const POLICIES = {
     title: 'Terms of service',
     intro: 'The short version of what you agree to when you use this site and order from Somnia.',
     sections: [
-      ['Who we are', ['Somnia is a sleepwear and bedding company based in California. These terms are governed by the laws of the State of California.']],
+      ['Who we are', ['Somnia is a sleepwear company based in California. These terms are governed by the laws of the State of California.']],
       ['Ordering', ['You must be of legal age where you live to place an order.', 'We may refuse, limit or cancel an order, including where a price or product detail was shown in error. If we cancel after you have paid, you are refunded in full.']],
       ['Prices and products', ['Prices can change without notice. The price you pay is the one shown at checkout.', 'We try to show colours and details accurately, but screens differ and small variations are normal.', 'Sale prices and offers apply while they are shown on the site and cannot be applied to past orders.']],
       ['Returns', ['Returns and refunds follow our <a class="link" href="#/returns">Returns & refunds</a> policy.']],
@@ -72,7 +72,6 @@ const FAQS = [
   ['Products', [
     ['What are your pajamas made from?', 'It depends on the set: silk satin for the Feather, Leopard Shirt and Cake sets, lyocell for the Leopard Prowl and Big Cat Cami sets, cotton for the Check, Gingerbread and Watercolour sets, and stretch modal for the Leopard Cami Set. The exact fabric is listed under Fabric on every product page.'],
     ['What is the eye mask made from?', 'Silk, with a ruffled silk edge and a silk-covered elastic strap.'],
-    ['What is the bedding made from?', 'Washed linen, in nine colours and prints. You can mix them on the Make your bed page.'],
     ['How do I pick a size?', 'Our sets are cut relaxed, so take your usual size, or one down for a closer fit. There is a size guide and a size finder next to the size buttons on every product page.'],
   ]],
   ['Orders and shipping', [
@@ -93,7 +92,6 @@ const FAQS = [
     ['How does the sale work?', 'Most sets are on sale, up to 40% off. The old price is shown crossed out and the saving is on the badge. You can see them all on the Sale page.'],
     ['How do I get the free eye mask?', 'When the rest of your bag reaches $450, the Five More Minutes Eye Mask is free. The bar at the top of your bag shows how close you are.'],
     ['What is a gift set?', 'Add the eye mask with any pajama set and the mask is $20 less.'],
-    ['What is the whole-bed saving?', 'Take a duvet cover, a fitted sheet and two pillowcases in the same bed size and the bed is 15% off.'],
   ]],
   ['Care', [
     ['How do I wash my set?', 'Each set has its own care note under Care on its product page, and they are all listed on the Care page. As a rule: cold wash, like colours, no bleach or softener, and dry out of direct sun.'],
