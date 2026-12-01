@@ -80,6 +80,11 @@ const P = [
     fab: { name: 'Cotton poplin', line: 'A crisp, smooth cotton poplin printed with soft washes of blue, green, orange and pink that run into each other like wet paint.', care: 'Machine wash cold' },
     lede: 'A long-sleeve shirt and wide-leg trouser in crisp cotton, printed like a watercolour: periwinkle, leaf green, orange and pink bleeding into each other. No two panels look the same.',
     details: ['Shirt with notch collar, contrast trim and a chest pocket', 'Wide-leg trouser with elastic waist and a piped cuff', 'All-over watercolour print', 'Model wears size S'] },
+  { id: 'stripe-couples-set', name: 'His & Hers Striped Cotton Pajama Set', fabric: 'cotton', fabricName: '100% cotton', cat: 'cotton', price: 215, pair: 1, colour: 'Blush & Sand', hex: '#e6cfc0', img: 'p-stripe-front', video: 'stripe-couples-set-walk',
+    gallery: ['p-stripe-lean', 'p-stripe-arms', 'p-stripe-straight'],
+    fab: { name: '100% cotton', line: 'Pure cotton with a woven stripe: soft, breathable and easy to wash, and it gets softer every time.', care: 'Machine wash cold' },
+    lede: 'Two matching sets in one: hers in cream with a fine blush stripe, his in sand with a brown stripe. Long-sleeve shirts and straight trousers in 100% cotton, sold together as a pair. Pick a size for each of you.',
+    details: ['Two full sets: a shirt and trouser for her, a shirt and trouser for him', 'Notch collar and button front on both shirts', 'Elastic-waist trousers with pockets', '100% cotton', 'Choose her size and his size separately'] },
   { id: 'silk-eye-mask', name: 'Five More Minutes Silk Sleep Mask', fabric: 'silk', fabricName: 'Silk', cat: 'silk', price: 58, was: 68, colour: 'Cream', hex: '#efe3cc', img: 'p-eye-mask', oneSize: 1,
     fab: { name: 'Silk', line: 'Smooth silk with a soft sheen, cool against the skin and gentle on lashes and hair.', care: 'Hand wash cold' },
     careLong: 'Hand wash cold with a mild detergent, press the water out in a towel and dry flat out of direct sun. Do not wring, bleach or tumble dry.',
@@ -94,7 +99,7 @@ const CATS = {
   linen: { title: 'Linen', text: 'Washed linen bedding in nine colours and prints.' },
   modal: { title: 'Modal', text: 'Soft stretch modal for warm nights.' },
   lyocell: { title: 'Lyocell', text: 'Fluid lyocell with a matte finish.' },
-  sale: { title: 'Sale', text: 'Every set is on sale, up to 40% off, while it lasts.' },
+  sale: { title: 'Sale', text: 'Pajama sets up to 40% off, while it lasts.' },
 };
 
 const FIND = [
@@ -150,9 +155,9 @@ function card(p) {
       <a class="card-img" href="#/p/${p.id}">${img(c0.img, `${p.name} in ${c0.name}`)}${second ? `<span class="card-alt">${img(second, '')}</span>` : ''}</a>
       <button class="wish ${wish.includes(p.id) ? 'on' : ''}" data-wish="${p.id}" aria-label="Save ${p.name}" aria-pressed="${wish.includes(p.id)}">${HEART}</button>
       ${p.was ? `<span class="tag sale">Save ${offOf(p)}%</span>` : ''}
-      <button class="quick-open" data-quickopen aria-label="Quick add ${p.name}" aria-expanded="false">+</button>
+      ${p.pair ? '' : `<button class="quick-open" data-quickopen aria-label="Quick add ${p.name}" aria-expanded="false">+</button>
       <div class="quick"><span>${p.oneSize ? 'Quick add' : 'Quick add · choose a size'}</span>
-        <div>${(p.oneSize ? ['One size'] : SIZES).map(z => `<button data-quick="${z}">${p.oneSize ? 'Add to bag' : z}</button>`).join('')}</div></div>
+        <div>${(p.oneSize ? ['One size'] : SIZES).map(z => `<button data-quick="${z}">${p.oneSize ? 'Add to bag' : z}</button>`).join('')}</div></div>`}
     </div>
     <div class="card-info"><h3><a href="#/p/${p.id}">${p.name}</a></h3><span class="card-price">${priceHTML(p)}</span></div>
     <p class="card-sub"><span class="dots">${dots}</span><span class="card-said">${p.colours ? c0.name : p.fabricName}</span></p>
@@ -353,7 +358,8 @@ const views = {
         <div class="label">Colour <span id="colour-said">${shade(p).name}</span></div>
         <div class="sw-row">${(p.colours || [shade(p)]).map((c, i) => `<button class="${i === colourAt ? 'on' : ''}" data-colour="${i}" style="background:${c.hex}" aria-label="${c.name}" aria-pressed="${i === colourAt}" title="${c.name}"></button>`).join('')}</div>
 
-        ${p.oneSize ? `<div class="label">Size <span>One size</span></div>` : `<div class="label">Size <span id="size-said">Select a size</span></div>
+        ${p.oneSize ? `<div class="label">Size <span>One size</span></div>` : p.pair ? ['hers', 'his'].map(w => `<div class="label">${w === 'hers' ? 'Her' : 'His'} size <span id="${w}-said">Select a size</span></div>
+        <div class="sizes" id="sizes-${w}">${SIZES.map(z => `<button data-pair="${w}:${z}" aria-pressed="false">${z}</button>`).join('')}</div>`).join('') : `<div class="label">Size <span id="size-said">Select a size</span></div>
         <div class="sizes" id="sizes">${SIZES.map(s => `<button data-size="${s}" aria-pressed="false">${s}</button>`).join('')}</div>
         <button class="textlink" data-guide>Size guide</button>
         <details class="sizer"><summary>Find my size</summary>
@@ -402,7 +408,7 @@ const views = {
       <section class="feature">
         <div class="feature-pic">${img('l-hotel-lobby', 'Two friends in Somnia pajamas wheeling a luggage cart across a checkered lobby floor')}</div>
         <div class="feature-copy"><h2>A small range, on purpose</h2>
-          <p>Right now Somnia is nine sets: satin with feather trim in three colours, leopard four ways, a brushed check in two colours, a butter-yellow cake print, a watercolour print and a gingerbread set for the holidays.</p>
+          <p>Right now Somnia is ten sets: satin with feather trim in three colours, leopard four ways, a brushed check in two colours, a butter-yellow cake print, a watercolour print, a striped his-and-hers set and a gingerbread set for the holidays.</p>
           <p>Each one is cut loose enough to sleep in and put together enough to answer the door in.</p>
           <a class="btn" href="#/shop">Shop all pajamas</a></div>
       </section>
@@ -561,7 +567,7 @@ function route() {
 /* ---------- events ---------- */
 let size = null;
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-besttab],[data-tryon],[data-reel],[data-reelgo],[data-cardcolour],[data-quick],[data-quickopen],[data-guide],[data-unit],[data-addon],[data-zoom],[data-sheetclose],[data-colour],[data-usual],[data-fit],[data-buybar],[data-film],[data-lights],[data-wish],[data-find],[data-size],[data-qty],[data-close],#add,#checkout,#menu-open,#bag-open,#scrim');
+  const t = e.target.closest('[data-pair],[data-besttab],[data-tryon],[data-reel],[data-reelgo],[data-cardcolour],[data-quick],[data-quickopen],[data-guide],[data-unit],[data-addon],[data-zoom],[data-sheetclose],[data-colour],[data-usual],[data-fit],[data-buybar],[data-film],[data-lights],[data-wish],[data-find],[data-size],[data-qty],[data-close],#add,#checkout,#menu-open,#bag-open,#scrim');
   if (!t) return;
   if ('sheetclose' in t.dataset) {
     if (e.target === t || t.classList.contains('zoom')) closeSheet();
@@ -632,12 +638,18 @@ document.addEventListener('click', e => {
   } else if (t.dataset.find) {
     $$('#find-opts button').forEach(b => { b.classList.toggle('on', b === t); b.setAttribute('aria-checked', b === t); });
     $('#find-a').innerHTML = finderCard(+t.dataset.find);
+  } else if (t.dataset.pair) {
+    const [who, z] = t.dataset.pair.split(':');
+    $$(`#sizes-${who} button`).forEach(b => { b.classList.toggle('on', b === t); b.setAttribute('aria-pressed', b === t); });
+    $(`#${who}-said`).textContent = z; $('#hint').textContent = '';
+    const a = $('#sizes-hers .on'), b = $('#sizes-his .on');
+    size = a && b ? `${a.textContent} / ${b.textContent}` : null;
   } else if (t.dataset.size) {
     size = t.dataset.size;
     $$('#sizes button').forEach(b => { b.classList.toggle('on', b === t); b.setAttribute('aria-pressed', b === t); });
     $('#size-said').textContent = size; $('#hint').textContent = '';
   } else if (t.id === 'add') {
-    if (!size) { $('#hint').textContent = 'Choose a size first.'; return; }
+    if (!size) { $('#hint').textContent = byId(t.dataset.id).pair ? 'Choose her size and his size first.' : 'Choose a size first.'; return; }
     addToBag(t.dataset.id, size, colourAt);
   } else if (t.dataset.qty) {
     const [i, d] = t.dataset.qty.split(':').map(Number);
