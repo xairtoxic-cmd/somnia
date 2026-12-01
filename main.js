@@ -111,6 +111,7 @@ const FIND = [
 /* ---------- helpers ---------- */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const INTL = typeof SOMNIA_LOCAL !== 'undefined' && SOMNIA_LOCAL.country !== 'US';   // set by the Shopify theme
 const money = n => '$' + n.toFixed(2).replace(/\.00$/, '');
 const img = (n, alt = '', eager) => `<img src="assets/${n}.webp" alt="${alt}" ${eager ? '' : 'loading="lazy"'}>`;
 const byId = id => P.find(p => p.id === id) || BED.find(p => p.id === id);
@@ -356,12 +357,12 @@ const views = {
           <button class="wish ${wish.includes(p.id) ? 'on' : ''}" data-wish="${p.id}" aria-label="Save ${p.name}" aria-pressed="${wish.includes(p.id)}">${HEART}</button></div>
         <p class="hint" id="hint" role="alert"></p>
         ${p.oneSize ? '' : addonHTML()}
-        <p class="trust">Complimentary shipping over ${money(FREE_SHIP)} · ${p.id === MASK ? '100' : '30'}-day returns${wears ? ` · ${wears}` : ''}</p>
+        <p class="trust">${INTL ? 'Flat-rate international shipping' : `Complimentary shipping over ${money(FREE_SHIP)}`} · ${p.id === MASK ? '100' : '30'}-day returns${wears ? ` · ${wears}` : ''}</p>
 
         <details class="acc" open><summary>Details</summary><div><ul>${p.details.map(d => `<li>${d}</li>`).join('')}</ul></div></details>
         <details class="acc"><summary>Fabric</summary><div><p>${f.name}. ${f.line}</p></div></details>
         <details class="acc"><summary>Care</summary><div><p>${careOf(p)}</p></div></details>
-        <details class="acc"><summary>Shipping</summary><div><p>Complimentary shipping on orders over ${money(FREE_SHIP)}. Ships within 10 business days, then 7 to 14 business days to arrive. <a class="link" href="#/shipping">Shipping</a></p></div></details>
+        <details class="acc"><summary>Shipping</summary><div><p>${INTL ? 'International orders ship at a flat rate, shown at checkout. Duties and taxes may apply in your country.' : `Complimentary shipping on orders over ${money(FREE_SHIP)}.`} Ships within 10 business days, then 7 to 14 business days to arrive. <a class="link" href="#/shipping">Shipping</a></p></div></details>
         <details class="acc"><summary>Returns</summary><div><p>${p.id === MASK ? '100 days' : '30 days'} from delivery to return it unused, in its original packaging. <a class="link" href="#/returns">Returns & refunds</a></p></div></details>
       </div>
     </section>
@@ -467,14 +468,14 @@ function drawBag() {
   $('#bag-n').textContent = n;
   const wc = $('#wish-count'); wc.textContent = wish.length; wc.hidden = !wish.length;
   // one bar, two rewards: complimentary shipping first, then the free eye mask
-  const toShip = FREE_SHIP - total, toGift = GIFT_AT - m.rest;
-  const say = !n ? `Complimentary shipping over ${money(FREE_SHIP)}. A free eye mask over ${money(GIFT_AT)}.`
+  const toShip = INTL ? 0 : FREE_SHIP - total, toGift = GIFT_AT - m.rest;
+  const say = !n ? `${INTL ? '' : `Complimentary shipping over ${money(FREE_SHIP)}. `}A free eye mask over ${money(GIFT_AT)}.`
     : toShip > 0 ? `You are ${money(toShip)} away from complimentary shipping`
-    : toGift > 0 ? `Shipping is on us. You are ${money(toGift)} away from a free eye mask`
-    : m.hasMask ? 'Shipping is on us, and your eye mask is free' : 'Shipping is on us, and you have a free eye mask waiting';
+    : toGift > 0 ? `${INTL ? '' : 'Shipping is on us. '}You are ${money(toGift)} away from a free eye mask`
+    : m.hasMask ? (INTL ? 'Your eye mask is free' : 'Shipping is on us, and your eye mask is free') : (INTL ? 'You have a free eye mask waiting' : 'Shipping is on us, and you have a free eye mask waiting');
   $('#bag-ship').innerHTML = `${say}
-    <div class="bar tiers"><i style="width:${Math.min(100, Math.max(0, m.rest) / GIFT_AT * 100)}%"></i><b style="left:${FREE_SHIP / GIFT_AT * 100}%" class="${toShip <= 0 && n ? 'hit' : ''}"></b><b style="left:100%" class="${m.free && n ? 'hit' : ''}"></b></div>
-    <div class="bar-key"><span style="left:${FREE_SHIP / GIFT_AT * 100}%">Free shipping</span><span style="left:100%">Free eye mask</span></div>
+    <div class="bar tiers"><i style="width:${Math.min(100, Math.max(0, m.rest) / GIFT_AT * 100)}%"></i>${INTL ? '' : `<b style="left:${FREE_SHIP / GIFT_AT * 100}%" class="${toShip <= 0 && n ? 'hit' : ''}"></b>`}<b style="left:100%" class="${m.free && n ? 'hit' : ''}"></b></div>
+    <div class="bar-key">${INTL ? '' : `<span style="left:${FREE_SHIP / GIFT_AT * 100}%">Free shipping</span>`}<span style="left:100%">Free eye mask</span></div>
     ${n && m.free && !m.hasMask ? `<button class="gift-claim" data-addon>Add my free eye mask</button>` : ''}`;
   $('#bag-lines').innerHTML = n ? bag.map((l, i) => { const p = byId(l.id), c = shade(p, l.colour || 0); return `<div class="line">
       <a class="thumb" href="${p.bed ? '#/bedding' : '#/p/' + p.id}">${img(c.img, '')}</a>
