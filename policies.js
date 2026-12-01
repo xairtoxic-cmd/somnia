@@ -58,7 +58,7 @@ const POLICIES = {
 
 const FAQS = [
   ['Products', [
-    ['What are your pajamas made from?', 'It depends on the set: silk satin for the Feather, Leopard Shirt and Cake sets, lyocell for the Leopard Prowl and Big Cat Cami sets, brushed cotton for the Check and Gingerbread sets, and stretch modal for the Leopard Cami Set. The exact fabric is listed under Fabric on every product page.'],
+    ['What are your pajamas made from?', 'It depends on the set: silk satin for the Feather, Leopard Shirt and Cake sets, lyocell for the Leopard Prowl and Big Cat Cami sets, cotton for the Check, Gingerbread and Watercolour sets, and stretch modal for the Leopard Cami Set. The exact fabric is listed under Fabric on every product page.'],
     ['What is the eye mask made from?', 'Silk, with a ruffled silk edge and a silk-covered elastic strap.'],
     ['What is the bedding made from?', 'Washed linen, in nine colours and prints. You can mix them on the Make your bed page.'],
     ['How do I pick a size?', 'Our sets are cut relaxed, so take your usual size, or one down for a closer fit. There is a size guide and a size finder next to the size buttons on every product page.'],

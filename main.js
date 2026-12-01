@@ -25,7 +25,7 @@ const P = [
   { id: 'feather-satin-set', name: 'Feather Satin Set', fabric: 'silk', fabricName: 'Silk satin with feather trim', cat: 'silk', price: 524, colour: 'Cream', hex: '#f1e6cf', img: 'p-feather-front',
     video: 'feather-set-walk', gallery: ['p-feather-side', 'p-feather-arms'],
     colours: [
-      { name: 'Cream', hex: '#f1e6cf', img: 'p-feather-front', video: 'feather-set-walk', gallery: ['p-feather-side', 'p-feather-arms'] },
+      { name: 'Cream', hex: '#f1e6cf', img: 'p-feather-front', video: 'feather-set-walk', gallery: ['l-feather-bath', 'p-feather-side', 'p-feather-arms'] },
       { name: 'Black', hex: '#17161a', img: 'p-feather-black-front', fit: 1, video: 'feather-set-walk-black', filmBg: '#c7bdb5', gallery: ['p-feather-black-side', 'p-feather-black-arms', 'p-feather-black-pockets'] },
       { name: 'Burgundy', hex: '#5a1426', img: 'p-feather-burgundy-front', video: 'feather-set-walk-burgundy', filmBg: '#b2a8a0', gallery: ['p-feather-burgundy-side', 'p-feather-burgundy-arms', 'p-feather-burgundy-pocket'] },
     ],
@@ -61,7 +61,7 @@ const P = [
     lede: 'A long-sleeve shirt and wide-leg trouser in ivory lyocell, with big prowling leopards drawn across it and dark piping at every edge. The grown-up leopard.',
     details: ['Shirt with notch collar, chest pocket and dark piping', 'Wide-leg trouser with elastic waist', 'Large prowling leopard print', 'Model wears size S'] },
   { id: 'big-cat-cami-set', name: 'Big Cat Cami Set', fabric: 'silk', fabricName: 'Printed lyocell', cat: 'lyocell', price: 315, was: 420, colour: 'Ivory', hex: '#f1e8dc', img: 'p-bigcat-front', video: 'big-cat-cami-set-walk',
-    gallery: ['p-bigcat-side', 'p-bigcat-arms', 'p-bigcat-hands-back'],
+    gallery: ['l-bigcat-sofa', 'p-bigcat-side', 'p-bigcat-arms', 'p-bigcat-hands-back'],
     fab: { name: 'Lyocell', line: 'A fluid ivory lyocell with a soft matte sheen, printed with oversized hand-painted leopards in black with flecks of cobalt blue.', care: 'Machine wash cold, in a bag' },
     lede: 'A loose cami with thin straps and a wide-leg trouser with a deep turned-up cuff, in ivory lyocell with oversized painted leopards and a few cobalt-blue spots.',
     details: ['V-neck cami with thin straps', 'Wide-leg trouser with elastic waist and turned-up cuff', 'Oversized leopard print with cobalt-blue spots', 'Model wears size S'] },
@@ -75,6 +75,11 @@ const P = [
     fab: { name: 'Brushed cotton', line: 'A soft cotton brushed on the surface so it feels warm the moment you put it on, in cream with a knit-style holiday pattern.', care: 'Machine wash cold', feel: 'Soft, brushed, warm', warmth: 4 },
     lede: 'A long-sleeve shirt and wide-leg trouser in brushed cream cotton, banded with gingerbread figures, little green trees and red stitching. For December mornings and matching photos.',
     details: ['Shirt with notch collar and chest pocket', 'Wide-leg trouser with elastic waist and pockets', 'Banded gingerbread and tree pattern', 'Model wears size S'] },
+  { id: 'watercolour-set', name: 'Watercolour Set', fabric: 'cotton', fabricName: 'Printed cotton poplin', cat: 'cotton', price: 365, colour: 'Watercolour', hex: '#b9c4e6', img: 'p-water-front', video: 'watercolour-set-walk',
+    gallery: ['p-water-side', 'p-water-arms'],
+    fab: { name: 'Cotton poplin', line: 'A crisp, smooth cotton poplin printed with soft washes of blue, green, orange and pink that run into each other like wet paint.', care: 'Machine wash cold' },
+    lede: 'A long-sleeve shirt and wide-leg trouser in crisp cotton, printed like a watercolour: periwinkle, leaf green, orange and pink bleeding into each other. No two panels look the same.',
+    details: ['Shirt with notch collar, contrast trim and a chest pocket', 'Wide-leg trouser with elastic waist and a piped cuff', 'All-over watercolour print', 'Model wears size S'] },
   { id: 'silk-eye-mask', name: 'Five More Minutes Eye Mask', fabric: 'silk', fabricName: 'Silk', cat: 'silk', price: 68, colour: 'Cream', hex: '#efe3cc', img: 'p-eye-mask', oneSize: 1,
     fab: { name: 'Silk', line: 'Smooth silk with a soft sheen, cool against the skin and gentle on lashes and hair.', care: 'Hand wash cold' },
     careLong: 'Hand wash cold with a mild detergent, press the water out in a towel and dry flat out of direct sun. Do not wring, bleach or tumble dry.',
@@ -260,7 +265,7 @@ function bestGrid(tab) {
 /* ---------- views ---------- */
 const FILMS = [['feather-satin-set', 'feather-set-walk'], ['leopard-shirt-set', 'leopard-shirt-set-walk'], ['forest-check-set', 'check-set-walk-cloud'], ['feather-satin-set', 'feather-set-walk-burgundy']];
 const tileNote = k => { if (k === 'linen') return '9 linens'; const n = P.filter(o => o.cat === k && !o.oneSize).length; return n === 1 ? '1 set' : n + ' sets'; };
-const TILES = [['silk', 'p-feather-burgundy-front'], ['cotton', 'l-check-bed'], ['linen', 'l-linen'], ['modal', 'l-cami-pillows'], ['lyocell', 'p-bigcat-front']];
+const TILES = [['silk', 'l-feather-bath'], ['cotton', 'l-check-bed'], ['linen', 'l-linen'], ['modal', 'l-cami-pillows'], ['lyocell', 'l-bigcat-sofa']];
 const HERO = [['feather-satin-set', 'p-feather-front'], ['leopard-shirt-set', 'p-leopard-shirt-front'], ['forest-check-set', 'p-check-front'], ['leopard-cami-set', 'p-leopard-cami-front']];
 
 const views = {
@@ -385,7 +390,7 @@ const views = {
       <section class="feature">
         <div class="feature-pic">${img('l-cami-pillows', 'A model in the Leopard Cami Set carrying three pillows')}</div>
         <div class="feature-copy"><h2>A small range, on purpose</h2>
-          <p>Right now Somnia is eight sets: satin with feather trim in three colours, leopard four ways, a brushed check in two colours, a butter-yellow cake print and a gingerbread set for the holidays.</p>
+          <p>Right now Somnia is nine sets: satin with feather trim in three colours, leopard four ways, a brushed check in two colours, a butter-yellow cake print, a watercolour print and a gingerbread set for the holidays.</p>
           <p>Each one is cut loose enough to sleep in and put together enough to answer the door in.</p>
           <a class="btn" href="#/shop">Shop all pajamas</a></div>
       </section>

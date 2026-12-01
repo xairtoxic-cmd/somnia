@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=46">
+<link rel="stylesheet" href="styles.css?v=48">
 <script>if (localStorage.getItem('somnia-night') === '1') document.documentElement.classList.add('night');</script>
 </head>
 <body>
@@ -104,20 +104,25 @@
   <nav>
     <a href="#/shop">Shop all</a>
     <a class="hot" href="#/shop/sale">Sale</a>
-    <a href="#/shop/silk">Silk</a>
-    <a href="#/shop/cotton">Cotton</a>
-    <a href="#/shop/linen">Linen</a>
-    <a href="#/shop/modal">Modal</a>
-    <a href="#/shop/lyocell">Lyocell</a>
-    <a href="#/quiz">Sleeper quiz</a>
+    <details class="menu-group">
+      <summary>Shop by fabric</summary>
+      <a href="#/shop/silk">Silk</a>
+      <a href="#/shop/cotton">Cotton</a>
+      <a href="#/shop/linen">Linen</a>
+      <a href="#/shop/modal">Modal</a>
+      <a href="#/shop/lyocell">Lyocell</a>
+    </details>
+    <a href="#/bedding">Make your bed</a>
     <a href="#/about">Our story</a>
-    <a href="#/care">Care</a>
-  </nav>
-  <nav class="menu-small" aria-label="Help">
-    <a href="#/faq">FAQ</a>
-    <a href="#/shipping">Shipping</a>
-    <a href="#/returns">Returns & refunds</a>
-    <a href="#/wishlist">Wishlist</a>
+    <details class="menu-group">
+      <summary>Help</summary>
+      <a href="#/faq">FAQ</a>
+      <a href="#/shipping">Shipping</a>
+      <a href="#/returns">Returns & refunds</a>
+      <a href="#/care">Care</a>
+      <a href="#/quiz">Sleeper quiz</a>
+      <a href="#/wishlist">Wishlist</a>
+    </details>
   </nav>
 </aside>
 
@@ -128,8 +133,8 @@
   <div class="bag-foot" id="bag-foot"></div>
 </aside>
 
-<script src="policies.js?v=4"></script>
+<script src="policies.js?v=5"></script>
 <script src="bedding.js?v=9"></script>
-<script src="main.js?v=43"></script>
+<script src="main.js?v=45"></script>
 </body>
 </html>
