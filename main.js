@@ -138,16 +138,18 @@ function finderCard(i) {
 }
 
 /* ---------- views ---------- */
+const FILMS = [['feather-satin-set', 'feather-set-walk'], ['leopard-shirt-set', 'leopard-shirt-set-walk'], ['forest-check-set', 'check-set-walk-cloud'], ['feather-satin-set', 'feather-set-walk-burgundy']];
 const HERO = [['feather-satin-set', 'p-feather-front'], ['leopard-shirt-set', 'p-leopard-shirt-front'], ['forest-check-set', 'p-check-front'], ['leopard-cami-set', 'p-leopard-cami-front']];
 
 const views = {
   home() {
     const feather = byId('feather-satin-set');
     return `
-    <section class="hero">
-      <div class="hero-copy"><h1>Pajamas for sleeping in.</h1>
-        <div><p>Satin with feather trim, leopard two ways and a brushed check.</p><a class="link" href="#/shop">Shop all pajamas</a></div></div>
-      <div class="hero-strip">${HERO.map(([id, pic]) => { const p = byId(id); return `<a href="#/p/${id}">${img(pic, p.name, 1)}<span><b>${p.name}</b>${money(p.price)}</span></a>`; }).join('')}</div>
+    <section class="banner">
+      <div class="banner-films">${FILMS.slice(0, matchMedia('(max-width: 1000px)').matches ? 1 : 4).map(([id, v], i) => `<a href="#/p/${id}" aria-label="${byId(id).name}"><video data-start="${i * 1.5}" src="assets/video/${v}.mp4" poster="assets/video/${v}.jpg" ${matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : 'autoplay'} muted loop playsinline preload="metadata"></video></a>`).join('')}</div>
+      <div class="banner-copy"><p class="banner-kicker">The first collection</p><h1>Pajamas for<br>sleeping in.</h1>
+        <p>Satin with feather trim, leopard two ways and a brushed check.</p>
+        <a class="btn light" href="#/shop">Shop all pajamas</a></div>
     </section>
 
     <section class="sec">
@@ -319,6 +321,8 @@ function setup() {
     };
     $('#sort').onchange = draw; draw();
   }
+  // home banner: each film starts a little later than the last, so the studio is never empty across the row
+  $$('.banner video').forEach(v => v.addEventListener('loadedmetadata', () => { v.currentTime = +v.dataset.start; }, { once: true }));
 }
 
 function route() {

@@ -256,3 +256,19 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.02em; line-height: 1.08; }
   .icon-btn { width: 36px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---------- home banner: the walk films side by side, headline over the bottom ---------- */
+.banner { position: relative; background: #b9b0a7; overflow: hidden; }
+.banner-films { display: grid; grid-template-columns: repeat(4, 1fr); height: min(calc(100vh - 100px), 44.4vw); height: min(calc(100svh - 100px), 44.4vw); min-height: 420px; }
+.banner-films a { display: block; overflow: hidden; }
+.banner-films video { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.banner::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.55)); pointer-events: none; }
+.banner-copy { position: absolute; z-index: 1; left: var(--pad); right: var(--pad); bottom: clamp(24px, 4vw, 56px); color: #fff; pointer-events: none; }
+.banner-copy h1 { font-size: clamp(44px, 7.4vw, 112px); letter-spacing: -.04em; line-height: .94; }
+.banner-kicker { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 14px; }
+.banner-copy h1 + p { margin: 16px 0 22px; max-width: 40ch; font-size: 16px; }
+.banner-copy .btn { pointer-events: auto; }
+.btn.light { background: #fff; color: #151515; }
+@media (max-width: 1000px) {
+  .banner-films { grid-template-columns: 1fr; height: calc(100svh - 150px); min-height: 460px; }
+}
