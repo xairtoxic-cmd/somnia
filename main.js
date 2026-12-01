@@ -1,6 +1,6 @@
 /* Somnia storefront — static prototype. Bag and wishlist live in localStorage; nothing is sent anywhere. */
 
-const FREE_SHIP = 150; // placeholder threshold, CAD
+const FREE_SHIP = 150; // placeholder threshold, USD. Somnia is based in California
 const SIZES = ['XS', 'S', 'M', 'L', 'XL'];
 
 const FABRICS = {
@@ -50,7 +50,7 @@ const P = [
     lede: 'An oversized long-sleeve shirt with a matching short in small-spot leopard. Buttoned up for bed, thrown over a tee for breakfast.',
     details: ['Oversized long-sleeve shirt with notch collar', 'Matching short with a curved hem', 'Elastic waist', 'Model wears size S'] },
   { id: 'leopard-cami-set', name: 'Leopard Cami Set', fabric: 'jersey', fabricName: 'Soft stretch jersey', cat: 'leopard', price: 95, colour: 'Leopard', hex: '#c9a57f', img: 'p-leopard-cami-front', word: 'cami', video: 'leopard-cami-set-walk', filmBg: '#b4ab9f',
-    gallery: ['p-leopard-cami-side', 'p-leopard-cami-arms', 'p-leopard-cami-hip', 'p-leopard-cami-back-hands'],
+    gallery: ['l-cami-sofa', 'p-leopard-cami-side', 'l-cami-door-2', 'p-leopard-cami-arms', 'l-cami-pillows', 'p-leopard-cami-hip', 'l-cami-door-1', 'p-leopard-cami-back-hands'],
     fab: { name: 'Stretch jersey', line: 'A fine, soft jersey with stretch in every direction, printed in a large leopard spot and trimmed in blush pink.', care: 'Machine wash cold', warmth: 2, feel: 'Soft, stretchy, light' },
     pitch: 'the least you can wear to bed. the most fun.',
     lede: 'A scoop-neck cami and a low-rise short in big-spot leopard, with thin straps and a blush pink trim. Made for warm nights and warm sleepers.',
@@ -189,6 +189,32 @@ function reelHTML() {
       </div></article>`; }).join('')}</div>
   </section>`;
 }
+const TRYONS = [['big-cat-cami-set', 'tryon-big-cat'], ['forest-check-set', 'tryon-check']];
+function tryonHTML() {
+  return `<section class="sec tryon">
+    <div class="tryon-copy"><p class="eyebrow">Tried on at home</p><h2>See them on</h2>
+      <p>No studio, no runway. Just the set, a bedroom and a phone. Pick your size right under the video.</p>
+      <a class="link" href="#/shop">Shop all pajamas</a></div>
+    <div class="tryon-row">${TRYONS.map(([id, v]) => { const p = byId(id), c = shade(p, 0); return `<article class="reel live card" data-card="${id}" data-at="0">
+      <button class="reel-film" data-tryon aria-label="Play or pause the ${p.name} try-on">
+        <video src="assets/video/${v}.mp4" poster="assets/video/${v}.jpg" muted loop playsinline preload="none"></video><span class="reel-bar"><i></i></span></button>
+      <div class="reel-info">
+        <a class="reel-name" href="#/p/${p.id}">${img(c.img, '')}<span><b>${p.name}</b>${money(p.price)}</span></a>
+        <div class="reel-sizes">${SIZES.map(z => `<button data-quick="${z}" aria-label="Add size ${z} to bag">${z}</button>`).join('')}</div>
+        <a class="link" href="#/p/${p.id}">View the set</a>
+      </div></article>`; }).join('')}</div>
+  </section>`;
+}
+function setupTryon() {
+  const vids = $$('.tryon video'); if (!vids.length) return;
+  vids.forEach(v => v.addEventListener('timeupdate', () => { if (v.duration) $('.reel-bar i', v.parentElement).style.width = (v.currentTime / v.duration * 100) + '%'; }));
+  if (calm) return;
+  let tick = 0;
+  const check = () => vids.forEach(v => { const r = v.getBoundingClientRect(), mid = r.top + r.height / 2, on = mid > 0 && mid < innerHeight && !v.dataset.held; on ? v.play().catch(() => {}) : v.pause(); });
+  const onScroll = () => { if (!vids[0].isConnected) return removeEventListener('scroll', onScroll); cancelAnimationFrame(tick); tick = requestAnimationFrame(check); };
+  addEventListener('scroll', onScroll, { passive: true });
+  check();
+}
 function setupReel() {
   const rail = $('#reel'); if (!rail) return;
   const items = $$('.reel', rail);
@@ -219,7 +245,7 @@ function setupReel() {
 /* ---------- views ---------- */
 const FILMS = [['feather-satin-set', 'feather-set-walk'], ['leopard-shirt-set', 'leopard-shirt-set-walk'], ['forest-check-set', 'check-set-walk-cloud'], ['feather-satin-set', 'feather-set-walk-burgundy']];
 const tileNote = k => { const l = P.filter(o => o.cat === k); return l.length > 1 ? l.length + ' sets' : l[0].colours ? l[0].colours.length + ' colours' : ''; };
-const TILES = [['feather', 'p-feather-burgundy-front'], ['leopard', 'p-prowl-front'], ['check', 'p-check-cloud-front'], ['cake', 'p-cake-front'], ['holiday', 'p-ginger-front']];
+const TILES = [['feather', 'p-feather-burgundy-front'], ['leopard', 'l-cami-pillows'], ['check', 'p-check-cloud-front'], ['cake', 'p-cake-front'], ['holiday', 'p-ginger-front']];
 const HERO = [['feather-satin-set', 'p-feather-front'], ['leopard-shirt-set', 'p-leopard-shirt-front'], ['forest-check-set', 'p-check-front'], ['leopard-cami-set', 'p-leopard-cami-front']];
 
 const views = {
@@ -238,7 +264,7 @@ const views = {
       <div class="tiles">${TILES.map(([k, pic]) => `<a href="#/shop/${k}">${img(pic, CATS[k].title)}<span><b>${CATS[k].title}</b><i>${tileNote(k)}</i></span></a>`).join('')}</div>
     </section>
 
-    ${reelHTML()}
+    ${tryonHTML()}
 
     <section class="sec">
       <div class="sec-head"><h2>The collection</h2><a class="link" href="#/shop">Shop all</a></div>
@@ -246,16 +272,15 @@ const views = {
     </section>
 
     <section class="sec bedhome">
-      <div class="sec-head"><div><h2>Make your bed</h2><p>Eight washed linens, four pieces, 4,096 beds. Drag a linen onto the duvet, a pillow or the sheet.</p></div><a class="link" href="#/bedding">Bedding</a></div>
+      <div class="sec-head"><div><h2>Make your bed</h2><p>Nine washed linens, four pieces, 6,561 beds. Drag a linen onto the duvet, a pillow or the sheet. Pillowcases from $48, and the whole bed is 15% off.</p></div><a class="link" href="#/bedding">Bedding</a></div>
       ${bedBuilderHTML()}
     </section>
 
     <section class="feature">
-      <a class="feature-pic" href="#/p/${feather.id}">${img('p-feather-burgundy-arms', 'The Feather Satin Set in burgundy')}</a>
-      <div class="feature-copy"><p class="eyebrow">New</p><h2>The Feather Satin Set</h2>
-        <p>${feather.fab.line} In three colours.</p>
-        <p class="dots big">${feather.colours.map(c => `<i style="background:${c.hex}" title="${c.name}"></i>`).join('')}<span>${feather.colours.map(c => c.name).join(', ')}</span></p>
-        <a class="btn" href="#/p/${feather.id}">Shop the set</a></div>
+      <a class="feature-pic" href="#/p/leopard-cami-set">${img('l-cami-sofa', 'The Leopard Cami Set, worn lying on a white sofa')}</a>
+      <div class="feature-copy"><p class="eyebrow">The warm-night set</p><h2>The Leopard Cami Set</h2>
+        <p>${byId('leopard-cami-set').lede}</p>
+        <a class="btn" href="#/p/leopard-cami-set">Shop the set · ${money(byId('leopard-cami-set').price)}</a></div>
     </section>
 
     <section class="sec" id="quiz">${finderHTML()}</section>
@@ -309,12 +334,12 @@ const views = {
           <button class="wish ${wish.includes(p.id) ? 'on' : ''}" data-wish="${p.id}" aria-label="Save ${p.name}" aria-pressed="${wish.includes(p.id)}">${HEART}</button></div>
         <p class="hint" id="hint" role="alert"></p>
         ${p.oneSize ? '' : addonHTML()}
-        <p class="trust">Complimentary shipping in Canada over ${money(FREE_SHIP)}${wears ? ` · ${wears}` : ''}</p>
+        <p class="trust">Complimentary US shipping over ${money(FREE_SHIP)}${wears ? ` · ${wears}` : ''}</p>
 
         <details class="acc" open><summary>Details</summary><div><ul>${p.details.map(d => `<li>${d}</li>`).join('')}</ul></div></details>
         <details class="acc"><summary>Fabric</summary><div><p>${f.name}. ${f.line}</p></div></details>
         <details class="acc"><summary>Care</summary><div><p>${careOf(p)}</p></div></details>
-        <details class="acc"><summary>Shipping</summary><div><p>Complimentary shipping in Canada on orders over ${money(FREE_SHIP)}.</p></div></details>
+        <details class="acc"><summary>Shipping</summary><div><p>Complimentary US shipping on orders over ${money(FREE_SHIP)}. Sent from California.</p></div></details>
       </div>
     </section>
 
@@ -333,9 +358,9 @@ const views = {
 
   about() {
     return `<section class="page-head"><h1>Our story</h1>
-        <p>Somnia is the Latin word for dreams. We make pajamas around one idea: what you wear to bed should feel as considered as what you wear out.</p></section>
+        <p>Somnia is the Latin word for dreams. We make pajamas around one idea: what you wear to bed should feel as considered as what you wear out. We are based in California.</p></section>
       <section class="feature">
-        <div class="feature-pic">${img('p-feather-arms', 'The Feather Satin Set in cream')}</div>
+        <div class="feature-pic">${img('l-cami-pillows', 'A model in the Leopard Cami Set carrying three pillows')}</div>
         <div class="feature-copy"><h2>A small range, on purpose</h2>
           <p>Right now Somnia is eight sets: satin with feather trim in three colours, leopard four ways, a brushed check in two colours, a butter-yellow cake print and a gingerbread set for the holidays.</p>
           <p>Each one is cut loose enough to sleep in and put together enough to answer the door in.</p>
@@ -399,7 +424,7 @@ function addToBag(id, size, colour = 0) {
 }
 function drawBag() {
   const n = bag.reduce((s, l) => s + l.qty, 0);
-  const total = bag.reduce((s, l) => s + l.qty * priceOf(byId(l.id), l.size), 0);
+  const saving = bedSaving(bag), total = bag.reduce((s, l) => s + l.qty * priceOf(byId(l.id), l.size), 0) - saving;
   $('#bag-n').textContent = n;
   const wc = $('#wish-count'); wc.textContent = wish.length; wc.hidden = !wish.length;
   const left = FREE_SHIP - total;
@@ -413,7 +438,7 @@ function drawBag() {
       <span>${money(priceOf(p, l.size) * l.qty)}</span></div>`; }).join('')
     : `<p class="empty">Your bag is empty.</p>`;
   if (n && !bag.some(l => l.id === MASK)) $('#bag-lines').insertAdjacentHTML('beforeend', `<div class="bag-add">${addonHTML()}</div>`);
-  $('#bag-foot').innerHTML = n ? `<div class="sum"><span>Subtotal</span><span>${money(total)}</span></div>
+  $('#bag-foot').innerHTML = n ? `${saving ? `<div class="bag-save"><span>Whole bed, 15% off</span><span>−${money(saving)}</span></div>` : ''}<div class="sum"><span>Subtotal</span><span>${money(total)}</span></div>
     <p>Taxes and shipping are worked out at checkout.</p><button class="btn wide" id="checkout">Checkout</button>`
     : `<a class="btn wide" href="#/shop">Shop all pajamas</a>`;
 }
@@ -457,6 +482,7 @@ function setup() {
   // home banner: each film starts a little later than the last, so the studio is never empty across the row
   $$('.banner video').forEach(v => v.addEventListener('loadedmetadata', () => { v.currentTime = +v.dataset.start; }, { once: true }));
   setupReel();
+  setupTryon();
   setupBedding();
   const banner = $('.banner');
   if (banner && 'IntersectionObserver' in window && !calm) new IntersectionObserver(([e]) => $$('video', banner).forEach(v => e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.05 }).observe(banner);
@@ -477,10 +503,12 @@ function route() {
 /* ---------- events ---------- */
 let size = null;
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-reel],[data-reelgo],[data-cardcolour],[data-quick],[data-quickopen],[data-guide],[data-unit],[data-addon],[data-zoom],[data-sheetclose],[data-colour],[data-usual],[data-fit],[data-buybar],[data-film],[data-lights],[data-wish],[data-find],[data-size],[data-qty],[data-close],#add,#checkout,#menu-open,#bag-open,#scrim');
+  const t = e.target.closest('[data-tryon],[data-reel],[data-reelgo],[data-cardcolour],[data-quick],[data-quickopen],[data-guide],[data-unit],[data-addon],[data-zoom],[data-sheetclose],[data-colour],[data-usual],[data-fit],[data-buybar],[data-film],[data-lights],[data-wish],[data-find],[data-size],[data-qty],[data-close],#add,#checkout,#menu-open,#bag-open,#scrim');
   if (!t) return;
   if ('sheetclose' in t.dataset) {
     if (e.target === t || t.classList.contains('zoom')) closeSheet();
+  } else if ('tryon' in t.dataset) {
+    const v = $('video', t); if (v.paused) { delete v.dataset.held; v.play().catch(() => {}); } else { v.dataset.held = 1; v.pause(); }
   } else if ('reel' in t.dataset) {
     const it = t.closest('.reel'), v = $('video', it);
     if (!it.classList.contains('live')) $('#reel').goTo(it);
@@ -503,7 +531,7 @@ document.addEventListener('click', e => {
     cardEl.classList.remove('open');
     addToBag(cardEl.dataset.card, t.dataset.quick, +cardEl.dataset.at);
   } else if ('guide' in t.dataset) {
-    openSheet(guideHTML());
+    openSheet(guideHTML(1));
   } else if (t.dataset.unit) {
     $('.sheet-body').innerHTML = guideHTML(+t.dataset.unit);
   } else if ('addon' in t.dataset) {

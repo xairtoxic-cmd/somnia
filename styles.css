@@ -457,3 +457,33 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.02em; line-height: 1.08; }
   .bedhome .bed-stage { margin: 0 calc(var(--pad) * -1); }
 }
 .bed-stage { background: #fff; }
+
+/* bedding v7: the bed has no background of its own, a leopard linen, and a whole-bed saving */
+.bed-stage, .night .bed-stage { background: transparent; }
+.bed-said { color: var(--soft); }
+.bed-said b { color: var(--ink); }
+.bed-chip.dots { background: radial-gradient(circle at 30% 30%, #1c1a1b 0 17%, transparent 18%), radial-gradient(circle at 74% 68%, #1c1a1b 0 15%, transparent 16%), radial-gradient(circle at 78% 20%, #1c1a1b 0 8%, transparent 9%), radial-gradient(circle at 26% 76%, #1c1a1b 0 9%, transparent 10%), var(--c); }
+.bed-chip.leopard { background: url(assets/b-leopard.webp) center / 260% auto; }
+.bed-designs { grid-template-columns: repeat(5, 1fr); }
+.bed-deal { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 10px 12px; background: var(--tint); font-size: 13px; color: var(--soft); }
+.bed-deal.on { color: var(--ink); }
+.bed-deal.on span:last-child { color: var(--wine); font-weight: 500; }
+.bed-panel .sum { margin-top: 12px; }
+.sum s { font-weight: 400; color: var(--soft); margin-right: 6px; }
+.bag-save { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px; color: var(--wine); }
+@media (max-width: 560px) { .bed-designs { grid-template-columns: repeat(3, 1fr); } }
+
+
+/* ================= try-ons: two home videos beside a short note ================= */
+.tryon { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(24px, 5vw, 80px); align-items: center; }
+.tryon-copy h2 { font-size: clamp(30px, 4vw, 56px); letter-spacing: -.03em; }
+.tryon-copy p:not(.eyebrow) { margin: 14px 0 22px; max-width: 36ch; color: var(--soft); font-size: 16px; }
+.tryon-row { display: grid; grid-template-columns: repeat(2, clamp(230px, 24vw, 340px)); gap: 16px; align-items: start; }
+.tryon .reel { flex: none; transform: none; opacity: 1; }
+.tryon .reel-film video { aspect-ratio: 9 / 16; }
+@media (max-width: 1000px) {
+  .tryon { grid-template-columns: 1fr; padding-right: 0; }
+  .tryon-row { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-right: var(--pad); }
+  .tryon-row::-webkit-scrollbar { display: none; }
+  .tryon .reel { flex: 0 0 72vw; scroll-snap-align: start; }
+}
