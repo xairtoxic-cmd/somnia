@@ -33,12 +33,16 @@ const P = [
     careLong: 'Hand wash cold or dry clean. Keep the feather trim out of water where you can, shake it out and let it air dry, and never tumble dry or iron over the feathers.',
     lede: 'The one for getting ready, staying in and being photographed. An oversized satin shirt and wide-leg trouser in cream, with feather cuffs and feather hems that move when you do.',
     details: ['Oversized shirt with notch lapel collar and covered buttons', 'Dropped shoulder and wide sleeve with feather cuffs', 'Wide-leg trouser with elastic waist and feather hems', 'Model wears size S'] },
-  { id: 'forest-check-set', name: 'Forest Check Set', fabric: 'cotton', fabricName: 'Brushed cotton', cat: 'check', price: 145, colour: 'Forest Check', hex: '#4a4a3c', img: 'p-check-front', word: 'check', video: 'forest-check-set-walk', filmBg: '#a89a8d',
+  { id: 'forest-check-set', name: 'Brushed Check Set', fabric: 'cotton', fabricName: 'Brushed cotton', cat: 'check', price: 145, colour: 'Forest', hex: '#4a4a3c', img: 'p-check-front', word: 'check', video: 'forest-check-set-walk',
     gallery: ['p-check-side', 'p-check-arms', 'p-check-pockets'],
-    fab: { name: 'Brushed cotton', line: 'A soft cotton brushed on the surface so it feels warm the moment you put it on, woven in a dark forest-green check.', care: 'Machine wash cold', feel: 'Soft, brushed, warm', warmth: 4 },
+    colours: [
+      { name: 'Forest', hex: '#4a4a3c', img: 'p-check-front', video: 'forest-check-set-walk', gallery: ['p-check-side', 'p-check-arms', 'p-check-pockets'] },
+      { name: 'Cloud', hex: '#e9e7e2', img: 'p-check-cloud-front', video: 'check-set-walk-cloud', gallery: ['p-check-cloud-side', 'p-check-cloud-arms', 'p-check-cloud-pockets'] },
+    ],
+    fab: { name: 'Brushed cotton', line: 'A soft cotton brushed on the surface so it feels warm the moment you put it on, woven in a fine check.', care: 'Machine wash cold', feel: 'Soft, brushed, warm', warmth: 4 },
     pitch: 'for cold nights and slow mornings.',
-    lede: 'A long-sleeve shirt and wide-leg trouser in a dark forest-green check, with pale piping and Somnia stitched on the chest.',
-    details: ['Oversized shirt with notch collar and pale piping', 'Wide-leg trouser with drawstring waist and pockets', 'Somnia embroidered on the chest and at the hip', 'Model wears size S'] },
+    lede: 'A long-sleeve shirt and wide-leg trouser in brushed cotton check, with contrast piping and Somnia stitched on the chest. In dark forest green or pale cloud grey.',
+    details: ['Oversized shirt with notch collar and contrast piping', 'Wide-leg trouser with pockets', 'Somnia embroidered on the chest and at the waist', 'Model wears size S'] },
   { id: 'leopard-shirt-set', name: 'Leopard Shirt Set', fabric: 'silk', fabricName: 'Printed satin', cat: 'leopard', price: 165, colour: 'Leopard', hex: '#a9773f', img: 'p-leopard-shirt-front', word: 'leopard', video: 'leopard-shirt-set-walk', filmBg: '#bbb6ae',
     gallery: ['p-leopard-shirt-side', 'p-leopard-shirt-arms', 'p-leopard-shirt-hip'],
     fab: { name: 'Printed satin', line: 'A fluid satin with a soft sheen, printed all over in a small golden leopard spot.', care: 'Machine wash cold, in a bag' },
@@ -57,7 +61,7 @@ const CATS = {
   all: { title: 'All Pajamas', text: 'Every Somnia set in one place.', img: 'p-feather-burgundy-arms' },
   feather: { title: 'Feather Sets', text: 'Satin pajamas with feather cuffs and hems, for the nights you dress up to stay in.', img: 'p-feather-arms' },
   leopard: { title: 'Leopard', text: 'Two leopard sets: a long-sleeve shirt with shorts, and a cami with shorts.', img: 'p-leopard-shirt-arms' },
-  check: { title: 'Forest Check', text: 'Brushed cotton in a dark forest-green check, for cold nights.', img: 'p-check-arms' },
+  check: { title: 'Check', text: 'Brushed cotton check in forest green and cloud grey, for cold nights.', img: 'p-check-arms' },
 };
 
 const FIND = [
@@ -142,7 +146,7 @@ const views = {
     return `
     <section class="hero">
       <div class="hero-copy"><h1>Pajamas for sleeping in.</h1>
-        <div><p>Satin with feather trim, leopard two ways and a brushed forest check.</p><a class="link" href="#/shop">Shop all pajamas</a></div></div>
+        <div><p>Satin with feather trim, leopard two ways and a brushed check.</p><a class="link" href="#/shop">Shop all pajamas</a></div></div>
       <div class="hero-strip">${HERO.map(([id, pic]) => { const p = byId(id); return `<a href="#/p/${id}">${img(pic, p.name, 1)}<span><b>${p.name}</b>${money(p.price)}</span></a>`; }).join('')}</div>
     </section>
 
@@ -233,7 +237,7 @@ const views = {
       <section class="feature">
         <div class="feature-pic">${img('p-feather-arms', 'The Feather Satin Set in cream')}</div>
         <div class="feature-copy"><h2>A small range, on purpose</h2>
-          <p>Right now Somnia is four sets: satin with feather trim in three colours, leopard two ways, and a brushed forest check.</p>
+          <p>Right now Somnia is four sets: satin with feather trim in three colours, leopard two ways, and a brushed check.</p>
           <p>Each one is cut loose enough to sleep in and put together enough to answer the door in.</p>
           <a class="btn" href="#/shop">Shop all pajamas</a></div>
       </section>
@@ -241,7 +245,7 @@ const views = {
         <div><b>01</b><h3>Cut to move</h3><p>Room through the shoulder and the leg, because nobody sleeps standing still.</p></div>
         <div><b>02</b><h3>Dressed up for staying in</h3><p>Feather cuffs and satin for the nights you get ready to go nowhere.</p></div>
         <div><b>03</b><h3>A little bit wild</h3><p>Leopard as a long shirt with shorts, or as a cami set for warm nights.</p></div>
-        <div><b>04</b><h3>Warm when it counts</h3><p>A brushed forest check for when the heating is off and the duvet is on.</p></div>
+        <div><b>04</b><h3>Warm when it counts</h3><p>A brushed check for when the heating is off and the duvet is on.</p></div>
       </div></section>`;
   },
 
