@@ -545,7 +545,7 @@ function route() {
   const view = name === '' || name === 'quiz' ? views.home : views[name] && name !== 'home' && name !== 'missing' ? views[name] : views.missing;
   $('#app').innerHTML = view(arg);
   const titles = { '': 'Pajamas for sleeping in', quiz: 'Sleeper quiz', shop: arg === 'linen' ? 'Linen bedding' : (CATS[arg] || CATS.all).title, p: byId(arg)?.name, about: 'Our story', track: 'Track your order', care: 'Care', wishlist: 'Wishlist', bedding: 'Make your bed', returns: 'Returns & refunds', shipping: 'Shipping', terms: 'Terms of service', privacy: 'Privacy', faq: 'FAQ' };
-  document.title = `${titles[name] || 'Not found'} | Somnia`;
+  if (window.SOMNIA_FIRST === undefined) window.SOMNIA_FIRST = 1; else document.title = `${titles[name] || 'Not found'} | Somnia`;
   closeDrawers(true);
   window.scrollTo({ top: 0, behavior: 'instant' });
   setup();
