@@ -33,14 +33,14 @@ const P = [
     careLong: 'Hand wash cold or dry clean. Keep the feather trim out of water where you can, shake it out and let it air dry, and never tumble dry or iron over the feathers.',
     lede: 'The one for getting ready, staying in and being photographed. An oversized satin shirt and wide-leg trouser in cream, with feather cuffs and feather hems that move when you do.',
     details: ['Oversized shirt with notch lapel collar and covered buttons', 'Dropped shoulder and wide sleeve with feather cuffs', 'Wide-leg trouser with elastic waist and feather hems', 'Model wears size S'] },
-  { id: 'leopard-shirt-set', name: 'Leopard Shirt Set', fabric: 'silk', fabricName: 'Printed satin', cat: 'leopard', price: 165, colour: 'Leopard', hex: '#a9773f', img: 'p-leopard-shirt-front', tag: 'New', best: 1, word: 'leopard',
-    gallery: ['p-leopard-shirt-side', 'p-leopard-shirt-arms', 'p-leopard-shirt-hip'],
+  { id: 'leopard-shirt-set', name: 'Leopard Shirt Set', fabric: 'silk', fabricName: 'Printed satin', cat: 'leopard', price: 165, colour: 'Leopard', hex: '#a9773f', img: 'p-leopard-shirt-front', tag: 'New', best: 1, word: 'leopard', video: 'leopard-shirt-set-walk', filmBg: '#bbb6ae',
+    gallery: ['p-leopard-shirt-side', 'p-leopard-shirt-arms', 'p-leopard-shirt-hip', 'p-leopard-shirt-flat', 'p-leopard-shirt-shorts'],
     fab: { name: 'Printed satin', line: 'A fluid satin with a soft sheen, printed all over in a small golden leopard spot.', care: 'Machine wash cold, in a bag' },
     pitch: 'a little bit wild. a lot of sleep.',
     lede: 'An oversized long-sleeve shirt with a matching short in small-spot leopard. Buttoned up for bed, thrown over a tee for breakfast.',
     details: ['Oversized long-sleeve shirt with notch collar', 'Matching short with a curved hem', 'Elastic waist', 'Model wears size S'] },
   { id: 'leopard-cami-set', name: 'Leopard Cami Set', fabric: 'jersey', fabricName: 'Soft stretch jersey', cat: 'leopard', price: 95, colour: 'Leopard', hex: '#c9a57f', img: 'p-leopard-cami-front', tag: 'New', word: 'cami',
-    gallery: ['p-leopard-cami-side', 'p-leopard-cami-arms', 'p-leopard-cami-hip', 'p-leopard-cami-back-hands'],
+    gallery: ['p-leopard-cami-side', 'p-leopard-cami-arms', 'p-leopard-cami-hip', 'p-leopard-cami-back-hands', 'p-leopard-cami-flat', 'p-leopard-cami-shorts'],
     fab: { name: 'Stretch jersey', line: 'A fine, soft jersey with stretch in every direction, printed in a large leopard spot and trimmed in blush pink.', care: 'Machine wash cold', warmth: 2, feel: 'Soft, stretchy, light' },
     pitch: 'the least you can wear to bed. the most fun.',
     lede: 'A scoop-neck cami and a low-rise short in big-spot leopard, with thin straps and a blush pink trim. Made for warm nights and warm sleepers.',
@@ -132,7 +132,7 @@ function card(p) {
   </article>`;
 }
 let colourAt = 0;
-const shade = (p, i = colourAt) => p.colours ? p.colours[i] || p.colours[0] : { name: p.colour, hex: p.hex, img: p.img, video: p.video, gallery: p.gallery || (p.extra ? [p.extra] : []) };
+const shade = (p, i = colourAt) => p.colours ? p.colours[i] || p.colours[0] : { name: p.colour, hex: p.hex, img: p.img, video: p.video, filmBg: p.filmBg, gallery: p.gallery || (p.extra ? [p.extra] : []) };
 function galleryHTML(p) {
   const c = shade(p), more = c.gallery || [];
   const wears = (p.details.find(d => /^Model wears/.test(d)) || '').replace('size ', '');
