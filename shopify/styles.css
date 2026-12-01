@@ -578,6 +578,9 @@ a.notice:hover u { text-decoration-thickness: 2px; }
 .menu-group a:last-child { margin-bottom: 12px; }
 .menu nav .menu-group a { display: block; }
 
+/* three try-ons now: narrower columns so the note still fits beside them */
+.tryon-row { grid-template-columns: repeat(3, clamp(190px, 20vw, 300px)); gap: 14px; }
+
 
 /* pages Shopify writes itself (policies), shown in the same dress */
 .plain-head { display: flex; justify-content: center; padding: 22px 20px; border-bottom: 1px solid var(--line); }

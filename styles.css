@@ -577,3 +577,6 @@ a.notice:hover u { text-decoration-thickness: 2px; }
 .menu nav .menu-group a:hover { color: var(--ink); }
 .menu-group a:last-child { margin-bottom: 12px; }
 .menu nav .menu-group a { display: block; }
+
+/* three try-ons now: narrower columns so the note still fits beside them */
+.tryon-row { grid-template-columns: repeat(3, clamp(190px, 20vw, 300px)); gap: 14px; }

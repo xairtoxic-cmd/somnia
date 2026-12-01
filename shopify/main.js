@@ -202,7 +202,7 @@ function reelHTML() {
       </div></article>`; }).join('')}</div>
   </section>`;
 }
-const TRYONS = [['big-cat-cami-set', 'tryon-big-cat'], ['forest-check-set', 'tryon-check']];
+const TRYONS = [['leopard-cami-set', 'tryon-leopard-cami'], ['big-cat-cami-set', 'tryon-big-cat'], ['forest-check-set', 'tryon-check']];
 function tryonHTML() {
   return `<section class="sec tryon">
     <div class="tryon-copy"><p class="eyebrow">Tried on at home</p><h2>See them on</h2>
