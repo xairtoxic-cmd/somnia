@@ -69,7 +69,7 @@ let bedArt = null;   // promise of { base, masks: {key: img}, hit: {key: alpha a
 function bedLoad() {
   if (bedArt) return bedArt;
   const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
-  return bedArt = Promise.all([load('assets/bed-base.webp?v=2'), load('assets/bed-dots.png?v=2'), ...BED_PIECES.map(p => load(`assets/bed-mask-${p.key}.png?v=2`))]).then(([base, dots, ...ms]) => {
+  return bedArt = Promise.all([load('assets/bed-base.webp?v=3'), load('assets/bed-dots.png?v=3'), ...BED_PIECES.map(p => load(`assets/bed-mask-${p.key}.png?v=3`))]).then(([base, dots, ...ms]) => {
     const hw = 300, hh = Math.round(300 * BED_H / BED_W), c = Object.assign(document.createElement('canvas'), { width: hw, height: hh }), x = c.getContext('2d', { willReadFrequently: true });
     const masks = {}, hit = {};
     BED_PIECES.forEach((p, i) => { masks[p.key] = ms[i]; x.clearRect(0, 0, hw, hh); x.drawImage(ms[i], 0, 0, hw, hh); const d = x.getImageData(0, 0, hw, hh).data, a = new Uint8Array(hw * hh); for (let n = 0; n < a.length; n++) a[n] = d[n * 4 + 3]; hit[p.key] = a; });
