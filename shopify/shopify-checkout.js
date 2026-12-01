@@ -18,7 +18,7 @@ function somniaLocalize(setThresholds) {
   if (!L || !L.prices || L.currency === 'USD') return;
   const at = k => L.prices[k], rates = [];
   for (const p of P) {
-    const o1 = p.colours ? p.colours[0].name : p.colour, v = at([p.id, o1, p.oneSize ? '' : p.pair ? SIZES[0] + ' / ' + SIZES[0] : SIZES[0]].join('|'));
+    const o1 = p.colours ? p.colours[0].name : p.colour, v = at([p.id, o1, p.oneSize ? '' : p.pair ? 'Hers ' + SIZES[0] + ' + His ' + SIZES[0] : SIZES[0]].join('|'));
     if (!v || !v[0]) continue;
     rates.push(v[0] / p.price);
     p.price = v[0];

@@ -643,7 +643,7 @@ document.addEventListener('click', e => {
     $$(`#sizes-${who} button`).forEach(b => { b.classList.toggle('on', b === t); b.setAttribute('aria-pressed', b === t); });
     $(`#${who}-said`).textContent = z; $('#hint').textContent = '';
     const a = $('#sizes-hers .on'), b = $('#sizes-his .on');
-    size = a && b ? `${a.textContent} / ${b.textContent}` : null;
+    size = a && b ? `Hers ${a.textContent} + His ${b.textContent}` : null;
   } else if (t.dataset.size) {
     size = t.dataset.size;
     $$('#sizes button').forEach(b => { b.classList.toggle('on', b === t); b.setAttribute('aria-pressed', b === t); });
