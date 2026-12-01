@@ -113,8 +113,9 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const SOMNIA_FMT = window.SOMNIA_LOCAL && SOMNIA_LOCAL.currency !== 'USD' ? new Intl.NumberFormat('en', { style: 'currency', currency: SOMNIA_LOCAL.currency, currencyDisplay: 'narrowSymbol' }) : null;
 const money = n => SOMNIA_FMT ? SOMNIA_FMT.format(n).replace(/[.,]00$/, '') : '$' + n.toFixed(2).replace(/\.00$/, '');
-if (window.somniaLocalize) somniaLocalize(v => { FREE_SHIP = v.ship; GIFT_AT = v.gift; GIFT_SET_OFF = v.setOff; });
-document.querySelectorAll('[data-gift-at]').forEach(e => e.textContent = money(GIFT_AT));
+window.SOMNIA_T = { ship: 150, gift: 450, setOff: 20 };
+if (window.somniaLocalize) somniaLocalize(v => { SOMNIA_T = v; FREE_SHIP = v.ship; });
+document.querySelectorAll('[data-gift-at]').forEach(e => e.textContent = money(SOMNIA_T.gift));
 const img = (n, alt = '', eager) => `<img src="${AB}${n}.webp" alt="${alt}" ${eager ? '' : 'loading="lazy"'}>`;
 const byId = id => P.find(p => p.id === id) || BED.find(p => p.id === id);
 const priceOf = (p, size) => p.prices?.[size] ?? p.price;
@@ -417,7 +418,7 @@ const views = {
 
 /* ---------- add-on, size guide, larger photos ---------- */
 const MASK = 'silk-eye-mask';
-let GIFT_AT = 450, GIFT_SET_OFF = 20;   // spend this much and the eye mask is free; with any set it is this much less
+const GIFT_AT = SOMNIA_T.gift, GIFT_SET_OFF = SOMNIA_T.setOff;   // spend this much and the eye mask is free; with any set it is this much less
 const isSet = l => { const p = byId(l.id); return !p.bed && !p.oneSize; };
 function bagMath() {
   const bedOff = bedSaving(bag), mask = bag.find(l => l.id === MASK), maskPrice = byId(MASK).price;
