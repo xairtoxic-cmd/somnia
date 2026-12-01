@@ -477,3 +477,115 @@ em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-w
 .night .fence { color: #fde9ee; }
 
 @media (max-width: 560px) { .wordmark .logo { width: 104px; } }
+
+/* ================= cloud layer: soft and cloudy ================= */
+:root { --paper: #fff8fa; --card: #f8eef1; --line: #f3dfe5; --r: 32px; --round: "Fredoka", var(--font); }
+:root.night { --paper: #24040c; --card: #3a0a17; --line: #5c1c2d; }
+
+h1, h2, .marq span, .finder-a h3, .types button b, .sheep-n, .menu nav a, .fabrics h3, .rules h3 { font-family: var(--round); font-weight: 500; letter-spacing: -0.012em; }
+h1 { line-height: 1.020; }
+.card h3 { font-family: var(--round); font-weight: 500; letter-spacing: 0; }
+
+/* soft colour drifting behind the page */
+#haze { position: fixed; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
+#haze i { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .550; animation: float 38s ease-in-out infinite alternate; }
+#haze i:nth-child(1) { width: 46vw; height: 46vw; left: -12vw; top: 8vh; background: var(--pink); }
+#haze i:nth-child(2) { width: 38vw; height: 38vw; right: -10vw; top: 38vh; background: #ffe9c9; animation-duration: 46s; animation-delay: -12s; }
+#haze i:nth-child(3) { width: 42vw; height: 42vw; left: 28vw; bottom: -22vw; background: #e4ecff; animation-duration: 52s; animation-delay: -25s; }
+.night #haze i { opacity: .300; }
+.night #haze i:nth-child(1) { background: #7a1730; }
+.night #haze i:nth-child(2) { background: #4a1040; }
+.night #haze i:nth-child(3) { background: #5c1c2d; }
+@keyframes float { from { transform: translate(0, 0) scale(1); } to { transform: translate(6vw, -8vh) scale(1.180); } }
+
+/* a drawn cloud */
+.cloud { position: absolute; left: -24%; width: var(--w, 150px); height: calc(var(--w, 150px) * .340); border-radius: 999px; background: #fff; opacity: var(--o, .900); animation: drift var(--d, 60s) linear infinite; animation-delay: var(--at, 0s); pointer-events: none; }
+.cloud::before, .cloud::after { content: ""; position: absolute; border-radius: 50%; background: inherit; aspect-ratio: 1; }
+.cloud::before { width: 44%; left: 15%; top: -78%; }
+.cloud::after { width: 32%; left: 50%; top: -48%; }
+.night .cloud { background: #6b2137; }
+@keyframes drift { from { left: -24%; } to { left: 108%; } }
+
+/* cloud edges */
+.hero::after, .banner::before, .foot::before { content: ""; position: absolute; left: 0; right: 0; height: 46px; z-index: 4; pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 100%, var(--edge) 0 69%, transparent 70%) 0 100% / 92px 46px repeat-x,
+    radial-gradient(circle at 50% 100%, var(--edge) 0 69%, transparent 70%) 46px 100% / 150px 34px repeat-x; }
+.hero::after, .banner::before { --edge: var(--paper); bottom: -1px; }
+.foot { overflow: visible; position: relative; margin-top: clamp(90px, 10vw, 150px); }
+.foot::before { --edge: var(--wine); top: -45px; }
+.dots { bottom: 62px; }
+.slide-copy { bottom: clamp(56px, 9vh, 96px); }
+.banner div { bottom: clamp(52px, 6vw, 76px); }
+.slide::after { background: linear-gradient(90deg, rgba(60,10,25,.340), rgba(60,10,25,0) 58%), linear-gradient(0deg, rgba(60,10,25,.200), rgba(60,10,25,0) 45%); }
+
+/* soft surfaces */
+.head { background: color-mix(in srgb, var(--paper) 78%, transparent); backdrop-filter: blur(18px) saturate(1.300); border-bottom-color: transparent; box-shadow: 0 10px 30px -22px rgba(79,6,23,.350); }
+.notice { background: linear-gradient(90deg, #fde1e8, var(--pink), #fde1e8); }
+.card-img { box-shadow: 0 18px 40px -26px rgba(79,6,23,.450); }
+.card:hover .card-img { transform: translateY(-8px); box-shadow: 0 34px 60px -22px color-mix(in srgb, var(--c, var(--pink)) 75%, transparent); }
+.btn { box-shadow: 0 10px 24px -14px rgba(79,6,23,.500); }
+.btn:hover { transform: translateY(-3px); box-shadow: 0 18px 34px -12px rgba(252,150,180,.900); }
+.tile { box-shadow: 0 24px 50px -30px rgba(79,6,23,.500); }
+.tile::after { background: linear-gradient(0deg, rgba(60,10,25,.460), rgba(60,10,25,0) 60%); }
+.types button { box-shadow: 0 14px 30px -20px rgba(79,6,23,.450); }
+.types button.on { transform: translateY(-4px); box-shadow: 0 0 0 4px #fff, 0 22px 44px -14px var(--t); }
+.night .types button.on { box-shadow: 0 0 0 4px var(--pink), 0 22px 44px -14px var(--t); }
+.finder-a { box-shadow: 0 30px 60px -30px var(--t, var(--pink)); }
+.round, .sizes button { box-shadow: 0 8px 18px -12px rgba(79,6,23,.400); }
+.chip { transform: rotate(-3deg); box-shadow: 0 6px 14px -8px rgba(79,6,23,.500); }
+.bag, .menu { box-shadow: 0 0 80px rgba(79,6,23,.250); }
+.menu { border-radius: 0 var(--r) var(--r) 0; }
+.bag { border-radius: var(--r) 0 0 var(--r); }
+.scrim { background: rgba(255,225,233,.550); backdrop-filter: blur(6px); }
+.night .scrim { background: rgba(36,4,12,.600); }
+.fabrics { border-top: 0; gap: 16px; }
+.fabrics > div, .fabrics > div + div { padding: 28px; border: 0; border-radius: var(--r); background: color-mix(in srgb, var(--paper) 55%, #fff); box-shadow: 0 20px 44px -30px rgba(79,6,23,.450); }
+.night .fabrics > div { background: var(--card); }
+.rules { border-top: 0; gap: 16px; }
+.rules div { padding: 24px; border-radius: var(--r); background: color-mix(in srgb, var(--paper) 55%, #fff); box-shadow: 0 20px 44px -30px rgba(79,6,23,.450); }
+.night .rules div { background: var(--card); }
+.gallery figure, .duo figure { box-shadow: 0 24px 50px -30px rgba(79,6,23,.500); }
+
+/* marquee becomes a soft ribbon */
+.marq { margin: clamp(48px, 6vw, 88px) var(--pad) 0; border-radius: 999px; transform: rotate(-1deg); background: linear-gradient(90deg, #fde1e8, var(--pink) 30%, var(--pink) 70%, #fde1e8); box-shadow: 0 22px 44px -24px rgba(252,150,180,.900);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.night .marq { box-shadow: none; }
+
+/* statement: a patch of sky */
+.state { background: linear-gradient(180deg, #fde4ea, #fff5f7); box-shadow: 0 30px 60px -36px rgba(252,150,180,.900); }
+.state .stars { display: none; }
+.state .moon { opacity: .900; }
+.night .state { background: linear-gradient(180deg, #3a0a17, #2c0612); box-shadow: none; }
+.night .state .stars { display: block; }
+.night .state .cloud { --o: .450; }
+
+/* sheep field in the clouds */
+.sheep { background: linear-gradient(180deg, #dbe8fb, #fbe6ee); box-shadow: 0 30px 60px -36px rgba(120,150,220,.700); }
+.night .sheep { background: linear-gradient(180deg, #2c0612, #3a0a17); box-shadow: none; }
+.sheep-ground { background: #fff; height: 70px; border-radius: 0; -webkit-mask: none; opacity: .950;
+  background: radial-gradient(circle at 50% 100%, #fff 0 69%, transparent 70%) 0 0 / 120px 60px repeat-x, linear-gradient(#fff, #fff) 0 100% / 100% 24px no-repeat; }
+.night .sheep-ground { background: radial-gradient(circle at 50% 100%, #5c1c2d 0 69%, transparent 70%) 0 0 / 120px 60px repeat-x, linear-gradient(#5c1c2d, #5c1c2d) 0 100% / 100% 24px no-repeat; }
+.sheep-moon { box-shadow: 0 0 50px 14px rgba(255,255,255,.800); opacity: .950; }
+
+[data-rv] { transform: translateY(26px) scale(.985); filter: blur(6px); transition: opacity .900s, transform .900s cubic-bezier(.2,.7,.2,1), filter .900s; }
+[data-rv].in { filter: none; }
+
+@media (max-width: 1000px) {
+  .hero::after, .banner::before, .foot::before { height: 30px; background-size: 60px 30px, 98px 22px; }
+  .foot::before { top: -29px; }
+  .dots { bottom: 42px; }
+  .slide-copy { bottom: 48px; }
+  .fabrics > div + div { border-top: 0; padding-left: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .cloud { left: var(--rest, 30%); } [data-rv] { filter: none; } }
+
+/* cloud edges, drawn as touching puffs */
+.hero::after, .banner::before, .foot::before { background:
+    radial-gradient(46px circle at 50% 100%, var(--edge) 98%, transparent) 0 100% / 92px 46px repeat-x,
+    radial-gradient(30px circle at 50% 100%, var(--edge) 98%, transparent) 46px 100% / 92px 30px repeat-x; }
+@media (max-width: 1000px) {
+  .hero::after, .banner::before, .foot::before { background:
+    radial-gradient(30px circle at 50% 100%, var(--edge) 98%, transparent) 0 100% / 60px 30px repeat-x,
+    radial-gradient(20px circle at 50% 100%, var(--edge) 98%, transparent) 30px 100% / 60px 20px repeat-x; }
+}

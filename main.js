@@ -142,7 +142,7 @@ const views = {
 
     <div class="marq" aria-hidden="true"><div class="marq-track">${[0, 1].map(() => SAYINGS.map(s => `<span>${s}</span>`).join('')).join('')}</div></div>
 
-    <section class="state" data-rv><span class="stars"></span><span class="moon"></span>
+    <section class="state" data-rv><span class="stars"></span><span class="moon"></span><span class="cloud" style="--w:190px;top:22%;--d:70s;--at:-20s;--rest:12%"></span><span class="cloud" style="--w:120px;top:68%;--d:95s;--at:-60s;--rest:70%"></span><span class="cloud" style="--w:90px;top:40%;--d:120s;--at:-100s;--rest:84%"></span>
       <p>Somnia is the Latin word for dreams. We make the things you wear to get there: washable silk, crisp poplin and soft jersey, cut to be slept in and good enough to be seen in.</p>
     </section>
 
@@ -168,7 +168,7 @@ const views = {
     <section class="sheep" id="sheep" aria-label="Counting sheep">
       <div class="sheep-copy"><h2>Can't sleep? <em>Count sheep.</em></h2><p id="sheep-say">Tap one as it jumps the fence.</p></div>
       <div class="sheep-n" id="sheep-n" aria-live="polite">0</div>
-      <span class="sheep-moon"></span><div class="sheep-ground"></div>
+      <span class="sheep-moon"></span><span class="cloud" style="--w:170px;top:34%;--d:80s;--at:-30s;--rest:30%"></span><span class="cloud" style="--w:110px;top:20%;--d:110s;--at:-85s;--rest:62%"></span><div class="sheep-ground"></div>
       <svg class="fence" width="90" height="58" viewBox="0 0 90 58" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M12 56V10M45 56V6M78 56V10M4 24h82M4 42h82"/></svg>
     </section>`;
   },
