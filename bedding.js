@@ -63,8 +63,8 @@ function bedBuilderHTML() {
       <div class="bed-panel">
         <div class="label">Bed size</div>
         <div class="chips" id="bed-sizes">${BED_SIZES.map(z => `<button class="${z === s.size ? 'on' : ''}" data-bedsize="${z}" aria-pressed="${z === s.size}">${z}</button>`).join('')}</div>
-        <div class="label">Linen <span>Drag one onto the bed, or tap a piece first</span></div>
-        <div class="bed-designs">${BED_FABRICS.map((d, i) => `<button data-design="${i}" title="${d.name}" aria-label="${d.name}">${bedChip(d)}<small>${d.name}</small></button>`).join('')}</div>
+        <div class="label">Linen <span id="bed-linen-for">for the ${BED_PIECES.find(p => p.key === s.sel).label.toLowerCase()}</span></div>
+        <div class="bed-designs">${BED_FABRICS.map((d, i) => `<button class="${s.f[s.sel] === i && s.on[s.sel] ? 'on' : ''}" data-design="${i}" title="${d.name}" aria-label="${d.name}">${bedChip(d)}<small>${d.name}</small></button>`).join('')}</div>
         <div class="label">Your pieces</div>
         <div id="bed-panel">${bedPanelHTML()}</div>
         <p class="trust">Pillowcases from ${money(BED[2].prices.Twin)} each. Nine linens on four pieces: 6,561 ways to make it.</p>
@@ -72,7 +72,7 @@ function bedBuilderHTML() {
     </div>`;
 }
 function beddingView() {
-  return `<section class="page-head"><h1>Make your bed</h1><p>Nine washed linens, four pieces, every combination. Drag a linen onto the duvet, a pillow or the sheet and see the bed change.</p></section>
+  return `<section class="page-head"><h1>Make your bed</h1><p>Nine washed linens, four pieces, every combination. Tap the duvet, a pillow or the sheet, then pick its linen.</p></section>
     <section class="bedwrap">${bedBuilderHTML()}</section>`;
 }
 
@@ -81,13 +81,18 @@ let bedArt = null;   // promise of { base, masks: {key: img}, hit: {key: alpha a
 function bedLoad() {
   if (bedArt) return bedArt;
   const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
-  return bedArt = Promise.all([load('assets/bed-base.webp?v=4'), load('assets/bed-dots.png?v=4'), load('assets/bed-leopard.webp?v=4'), ...BED_PIECES.map(p => load(`assets/bed-mask-${p.key}.png?v=4`))]).then(([base, dots, leopard, ...ms]) => {
+  return bedArt = Promise.all([load('assets/bed-base.webp?v=5'), load('assets/bed-dots.png?v=5'), load('assets/bed-leopard.webp?v=5'), ...BED_PIECES.map(p => load(`assets/bed-mask-${p.key}.png?v=5`))]).then(([base, dots, leopard, ...ms]) => {
     const hw = 300, hh = Math.round(300 * BED_H / BED_W), c = Object.assign(document.createElement('canvas'), { width: hw, height: hh }), x = c.getContext('2d', { willReadFrequently: true });
     const masks = {}, hit = {};
     BED_PIECES.forEach((p, i) => { masks[p.key] = ms[i]; x.clearRect(0, 0, hw, hh); x.drawImage(ms[i], 0, 0, hw, hh); const d = x.getImageData(0, 0, hw, hh).data, a = new Uint8Array(hw * hh); for (let n = 0; n < a.length; n++) a[n] = d[n * 4 + 3]; hit[p.key] = a; });
     const all = Object.assign(document.createElement('canvas'), { width: BED_W, height: BED_H }), ax = all.getContext('2d');
     ms.forEach(m => ax.drawImage(m, 0, 0, BED_W, BED_H));   // every piece together: used to cut the bed out of its white background
-    return { base, layers: { dots, leopard }, all, masks, hit, hw, hh };
+    const rings = {};
+    BED_PIECES.forEach((p, i) => { const r = Object.assign(document.createElement('canvas'), { width: BED_W, height: BED_H }), x = r.getContext('2d');
+      for (let n = 0; n < 12; n++) x.drawImage(ms[i], Math.cos(n * Math.PI / 6) * 5, Math.sin(n * Math.PI / 6) * 5, BED_W, BED_H);
+      x.globalCompositeOperation = 'destination-out'; x.drawImage(ms[i], 0, 0, BED_W, BED_H);
+      x.globalCompositeOperation = 'source-in'; x.fillStyle = '#b3475f'; x.fillRect(0, 0, BED_W, BED_H); rings[p.key] = r; });
+    return { base, layers: { dots, leopard }, all, rings, masks, hit, hw, hh };
   });
 }
 let bedTint, bedOff;
@@ -109,10 +114,13 @@ function bedPaint(art, preview) {
   c.globalCompositeOperation = 'multiply'; c.drawImage(bedTint, 0, 0);
   c.globalCompositeOperation = 'destination-in'; c.drawImage(art.all, 0, 0);   // nothing but the bed, so it sits on a light or dark page alike
   c.globalCompositeOperation = 'source-over';
+  c.drawImage(art.rings[bedState.sel], 0, 0);
 }
 function bedDraw() {
   const panel = document.getElementById('bed-panel'); if (!panel) return;
   panel.innerHTML = bedPanelHTML();
+  const st = bedState, lab = document.querySelector('#bed-linen-for'); if (lab) lab.textContent = 'for the ' + BED_PIECES.find(p => p.key === st.sel).label.toLowerCase();
+  document.querySelectorAll('.bed-designs button').forEach(b => b.classList.toggle('on', st.on[st.sel] && st.f[st.sel] === +b.dataset.design));
   document.querySelectorAll('#bed-sizes button').forEach(b => { const on = b.dataset.bedsize === bedState.size; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   const sp = BED_PIECES.find(p => p.key === bedState.sel);
   document.getElementById('bed-said').innerHTML = `<b>${sp.label}</b> · ${bedState.on[sp.key] ? BED_FABRICS[bedState.f[sp.key]].name : 'not included'}`;
@@ -122,7 +130,7 @@ function bedDraw() {
 function setupBedding() {
   const root = document.getElementById('bedding'); if (!root) return;
   const cv = document.getElementById('bed-canvas');
-  let art = null, drag = null, shown = null;
+  let art = null;
   bedLoad().then(a => { art = a; bedDraw(); });
   const pieceAt = e => {
     if (!art) return null;
@@ -130,36 +138,14 @@ function setupBedding() {
     if (x < 0 || y < 0 || x >= art.hw || y >= art.hh) return null;
     return BED_PIECES.find(p => art.hit[p.key][y * art.hw + x] > 90)?.key || null;
   };
-  cv.addEventListener('pointermove', e => { if (!drag) cv.style.cursor = pieceAt(e) ? 'pointer' : ''; });
+  cv.addEventListener('pointermove', e => { cv.style.cursor = pieceAt(e) ? 'pointer' : ''; });
   cv.addEventListener('click', e => { const k = pieceAt(e); if (k) { bedState.sel = k; bedDraw(); } });
-  root.addEventListener('pointerdown', e => {
-    const sw = e.target.closest('[data-design]'); if (!sw) return;
-    drag = { d: +sw.dataset.design, x0: e.clientX, y0: e.clientY, moved: false, el: sw };
-    root.setPointerCapture(e.pointerId); e.preventDefault();
-  });
-  root.addEventListener('pointermove', e => {
-    if (!drag) return;
-    if (!drag.moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 5) return;
-    drag.moved = true;
-    if (!drag.ghost) { drag.ghost = drag.el.querySelector('.bed-chip').cloneNode(true); drag.ghost.classList.add('bed-ghost'); document.body.append(drag.ghost); }
-    drag.ghost.style.left = e.clientX + 'px'; drag.ghost.style.top = e.clientY + 'px';
-    const k = pieceAt(e);
-    if (k !== shown && art) { shown = k; bedPaint(art, k ? { key: k, f: drag.d } : null); }   // try it on before you let go
-  });
-  const end = e => {
-    if (!drag) return;
-    const d = drag; drag = null; shown = null; d.ghost?.remove();
-    const k = d.moved ? pieceAt(e) : bedState.sel;
-    if (k) { bedState.f[k] = d.d; bedState.on[k] = true; bedState.sel = k; }
-    bedDraw();
-  };
-  root.addEventListener('pointerup', end);
-  root.addEventListener('pointercancel', end);
   root.addEventListener('click', e => {
-    const t = e.target.closest('[data-bedsel],[data-bedtoggle],[data-bedsize],[data-bedlucky],[data-bedmatch],[data-bedreset],[data-bedadd]');
+    const t = e.target.closest('[data-design],[data-bedsel],[data-bedtoggle],[data-bedsize],[data-bedlucky],[data-bedmatch],[data-bedreset],[data-bedadd]');
     if (!t) return;
     const s = bedState;
-    if (t.dataset.bedsel) s.sel = t.dataset.bedsel;
+    if (t.dataset.design) { s.f[s.sel] = +t.dataset.design; s.on[s.sel] = true; }
+    else if (t.dataset.bedsel) s.sel = t.dataset.bedsel;
     else if (t.dataset.bedtoggle) s.on[t.dataset.bedtoggle] = !s.on[t.dataset.bedtoggle];
     else if (t.dataset.bedsize) s.size = t.dataset.bedsize;
     else if ('bedlucky' in t.dataset) BED_PIECES.forEach(p => { s.f[p.key] = Math.floor(Math.random() * BED_FABRICS.length); s.on[p.key] = true; });

@@ -22,7 +22,7 @@ const FABRICS = {
 };
 
 const P = [
-  { id: 'feather-satin-set', name: 'Feather Satin Set', fabric: 'silk', fabricName: 'Satin with feather trim', cat: 'feather', price: 245, colour: 'Cream', hex: '#f1e6cf', img: 'p-feather-front',
+  { id: 'feather-satin-set', name: 'Feather Satin Set', fabric: 'silk', fabricName: 'Satin with feather trim', cat: 'feather', price: 524, colour: 'Cream', hex: '#f1e6cf', img: 'p-feather-front',
     video: 'feather-set-walk', gallery: ['p-feather-side', 'p-feather-arms'],
     colours: [
       { name: 'Cream', hex: '#f1e6cf', img: 'p-feather-front', video: 'feather-set-walk', gallery: ['p-feather-side', 'p-feather-arms'] },
@@ -33,7 +33,7 @@ const P = [
     careLong: 'Hand wash cold or dry clean. Keep the feather trim out of water where you can, shake it out and let it air dry, and never tumble dry or iron over the feathers.',
     lede: 'The one for getting ready, staying in and being photographed. An oversized satin shirt and wide-leg trouser in cream, with feather cuffs and feather hems that move when you do.',
     details: ['Oversized shirt with notch lapel collar and covered buttons', 'Dropped shoulder and wide sleeve with feather cuffs', 'Wide-leg trouser with elastic waist and feather hems', 'Model wears size S'] },
-  { id: 'forest-check-set', name: 'Brushed Check Set', fabric: 'cotton', fabricName: 'Brushed cotton', cat: 'check', price: 145, colour: 'Forest', hex: '#4a4a3c', img: 'p-check-front', word: 'check', video: 'forest-check-set-walk',
+  { id: 'forest-check-set', name: 'Brushed Check Set', fabric: 'cotton', fabricName: 'Brushed cotton', cat: 'check', price: 236, was: 295, colour: 'Forest', hex: '#4a4a3c', img: 'p-check-front', word: 'check', video: 'forest-check-set-walk',
     gallery: ['p-check-side', 'p-check-arms', 'p-check-pockets'],
     colours: [
       { name: 'Forest', hex: '#4a4a3c', img: 'p-check-front', video: 'forest-check-set-walk', gallery: ['p-check-side', 'p-check-arms', 'p-check-pockets'] },
@@ -43,39 +43,39 @@ const P = [
     pitch: 'for cold nights and slow mornings.',
     lede: 'A long-sleeve shirt and wide-leg trouser in brushed cotton check, with contrast piping and Somnia stitched on the chest. In dark forest green or pale cloud grey.',
     details: ['Oversized shirt with notch collar and contrast piping', 'Wide-leg trouser with pockets', 'Somnia embroidered on the chest and at the waist', 'Model wears size S'] },
-  { id: 'leopard-shirt-set', name: 'Leopard Shirt Set', fabric: 'silk', fabricName: 'Printed satin', cat: 'leopard', price: 165, colour: 'Leopard', hex: '#a9773f', img: 'p-leopard-shirt-front', word: 'leopard', video: 'leopard-shirt-set-walk', filmBg: '#bbb6ae',
+  { id: 'leopard-shirt-set', name: 'Leopard Shirt Set', fabric: 'silk', fabricName: 'Printed satin', cat: 'leopard', price: 246, was: 289, colour: 'Leopard', hex: '#a9773f', img: 'p-leopard-shirt-front', word: 'leopard', video: 'leopard-shirt-set-walk', filmBg: '#bbb6ae',
     gallery: ['p-leopard-shirt-side', 'p-leopard-shirt-arms', 'p-leopard-shirt-hip'],
     fab: { name: 'Printed satin', line: 'A fluid satin with a soft sheen, printed all over in a small golden leopard spot.', care: 'Machine wash cold, in a bag' },
     pitch: 'a little bit wild. a lot of sleep.',
     lede: 'An oversized long-sleeve shirt with a matching short in small-spot leopard. Buttoned up for bed, thrown over a tee for breakfast.',
     details: ['Oversized long-sleeve shirt with notch collar', 'Matching short with a curved hem', 'Elastic waist', 'Model wears size S'] },
-  { id: 'leopard-cami-set', name: 'Leopard Cami Set', fabric: 'jersey', fabricName: 'Soft stretch jersey', cat: 'leopard', price: 95, colour: 'Leopard', hex: '#c9a57f', img: 'p-leopard-cami-front', word: 'cami', video: 'leopard-cami-set-walk', filmBg: '#b4ab9f',
+  { id: 'leopard-cami-set', name: 'Leopard Cami Set', fabric: 'jersey', fabricName: 'Soft stretch jersey', cat: 'leopard', price: 230, colour: 'Leopard', hex: '#c9a57f', img: 'p-leopard-cami-front', word: 'cami', video: 'leopard-cami-set-walk', filmBg: '#b4ab9f',
     gallery: ['l-cami-sofa', 'p-leopard-cami-side', 'l-cami-door-2', 'p-leopard-cami-arms', 'l-cami-pillows', 'p-leopard-cami-hip', 'l-cami-door-1', 'p-leopard-cami-back-hands'],
     fab: { name: 'Stretch jersey', line: 'A fine, soft jersey with stretch in every direction, printed in a large leopard spot and trimmed in blush pink.', care: 'Machine wash cold', warmth: 2, feel: 'Soft, stretchy, light' },
     pitch: 'the least you can wear to bed. the most fun.',
     lede: 'A scoop-neck cami and a low-rise short in big-spot leopard, with thin straps and a blush pink trim. Made for warm nights and warm sleepers.',
     details: ['Scoop-neck cami with thin straps', 'Low-rise short', 'Blush pink trim at the neckline and waist', 'Model wears size S'] },
-  { id: 'leopard-prowl-set', name: 'Leopard Prowl Set', fabric: 'silk', fabricName: 'Printed satin', cat: 'leopard', price: 175, colour: 'Ivory', hex: '#efe6d8', img: 'p-prowl-front', video: 'leopard-prowl-set-walk',
+  { id: 'leopard-prowl-set', name: 'Leopard Prowl Set', fabric: 'silk', fabricName: 'Printed satin', cat: 'leopard', price: 398, colour: 'Ivory', hex: '#efe6d8', img: 'p-prowl-front', video: 'leopard-prowl-set-walk',
     gallery: ['p-prowl-side', 'p-prowl-arms', 'p-prowl-hip'],
     fab: { name: 'Printed satin', line: 'A fluid ivory satin with a soft sheen, printed with large hand-drawn leopards and finished with dark piping.', care: 'Machine wash cold, in a bag' },
     lede: 'A long-sleeve shirt and wide-leg trouser in ivory satin, with big prowling leopards drawn across it and dark piping at every edge. The grown-up leopard.',
     details: ['Shirt with notch collar, chest pocket and dark piping', 'Wide-leg trouser with elastic waist', 'Large prowling leopard print', 'Model wears size S'] },
-  { id: 'big-cat-cami-set', name: 'Big Cat Cami Set', fabric: 'silk', fabricName: 'Printed satin', cat: 'leopard', price: 155, colour: 'Ivory', hex: '#f1e8dc', img: 'p-bigcat-front', video: 'big-cat-cami-set-walk',
+  { id: 'big-cat-cami-set', name: 'Big Cat Cami Set', fabric: 'silk', fabricName: 'Printed satin', cat: 'leopard', price: 315, was: 420, colour: 'Ivory', hex: '#f1e8dc', img: 'p-bigcat-front', video: 'big-cat-cami-set-walk',
     gallery: ['p-bigcat-side', 'p-bigcat-arms', 'p-bigcat-hands-back'],
     fab: { name: 'Printed satin', line: 'A fluid ivory satin with a soft sheen, printed with oversized hand-painted leopards in black with flecks of cobalt blue.', care: 'Machine wash cold, in a bag' },
     lede: 'A loose cami with thin straps and a wide-leg trouser with a deep turned-up cuff, in ivory satin with oversized painted leopards and a few cobalt-blue spots.',
     details: ['V-neck cami with thin straps', 'Wide-leg trouser with elastic waist and turned-up cuff', 'Oversized leopard print with cobalt-blue spots', 'Model wears size S'] },
-  { id: 'cake-satin-set', name: 'Cake Satin Set', fabric: 'silk', fabricName: 'Printed satin', cat: 'cake', price: 165, colour: 'Butter', hex: '#f5ecc0', img: 'p-cake-front', video: 'cake-set-walk',
+  { id: 'cake-satin-set', name: 'Cake Satin Set', fabric: 'silk', fabricName: 'Printed satin', cat: 'cake', price: 312, colour: 'Butter', hex: '#f5ecc0', img: 'p-cake-front', video: 'cake-set-walk',
     gallery: ['p-cake-side', 'p-cake-arms'],
     fab: { name: 'Printed satin', line: 'A fluid satin with a soft sheen in pale butter yellow, printed all over with little vintage cakes.', care: 'Machine wash cold, in a bag' },
     lede: 'A long-sleeve shirt and wide-leg trouser in butter-yellow satin, covered in heart cakes, cherry cakes and tiered cakes. Pajamas for birthdays, and for every night that should feel like one.',
     details: ['Relaxed shirt with notch collar, piping and cuffed sleeves', 'Wide-leg trouser with elastic waist', 'All-over cake print', 'Model wears size S'] },
-  { id: 'gingerbread-set', name: 'Gingerbread Set', fabric: 'cotton', fabricName: 'Brushed cotton', cat: 'holiday', price: 135, colour: 'Cream', hex: '#efe2cf', img: 'p-ginger-front', video: 'gingerbread-set-walk',
+  { id: 'gingerbread-set', name: 'Gingerbread Set', fabric: 'cotton', fabricName: 'Brushed cotton', cat: 'holiday', price: 238, was: 340, colour: 'Cream', hex: '#efe2cf', img: 'p-ginger-front', video: 'gingerbread-set-walk',
     gallery: ['p-ginger-side', 'p-ginger-arms', 'p-ginger-pockets'],
     fab: { name: 'Brushed cotton', line: 'A soft cotton brushed on the surface so it feels warm the moment you put it on, in cream with a knit-style holiday pattern.', care: 'Machine wash cold', feel: 'Soft, brushed, warm', warmth: 4 },
     lede: 'A long-sleeve shirt and wide-leg trouser in brushed cream cotton, banded with gingerbread figures, little green trees and red stitching. For December mornings and matching photos.',
     details: ['Shirt with notch collar and chest pocket', 'Wide-leg trouser with elastic waist and pockets', 'Banded gingerbread and tree pattern', 'Model wears size S'] },
-  { id: 'silk-eye-mask', name: 'Five More Minutes Eye Mask', fabric: 'silk', fabricName: 'Silk', cat: 'accessories', price: 45, colour: 'Cream', hex: '#efe3cc', img: 'p-eye-mask', oneSize: 1,
+  { id: 'silk-eye-mask', name: 'Five More Minutes Eye Mask', fabric: 'silk', fabricName: 'Silk', cat: 'accessories', price: 68, colour: 'Cream', hex: '#efe3cc', img: 'p-eye-mask', oneSize: 1,
     fab: { name: 'Silk', line: 'Smooth silk with a soft sheen, cool against the skin and gentle on lashes and hair.', care: 'Hand wash cold' },
     careLong: 'Hand wash cold with a mild detergent, press the water out in a towel and dry flat out of direct sun. Do not wring, bleach or tumble dry.',
     lede: 'A cream silk eye mask with a ruffled edge and "Five more minutes" embroidered across the front in soft grey. For lie-ins, naps and long flights.',
@@ -110,6 +110,8 @@ const money = n => '$' + n.toFixed(2).replace(/\.00$/, '');
 const img = (n, alt = '', eager) => `<img src="assets/${n}.webp" alt="${alt}" ${eager ? '' : 'loading="lazy"'}>`;
 const byId = id => P.find(p => p.id === id) || BED.find(p => p.id === id);
 const priceOf = (p, size) => p.prices?.[size] ?? p.price;
+const offOf = p => p.was ? Math.round((1 - p.price / p.was) * 100) : 0;
+const priceHTML = p => p.was ? `<s>${money(p.was)}</s> <b class="now">${money(p.price)}</b>` : money(p.price);
 const store = {
   get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
   set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
@@ -141,11 +143,12 @@ function card(p) {
     <div class="card-media">
       <a class="card-img" href="#/p/${p.id}">${img(c0.img, `${p.name} in ${c0.name}`)}${second ? `<span class="card-alt">${img(second, '')}</span>` : ''}</a>
       <button class="wish ${wish.includes(p.id) ? 'on' : ''}" data-wish="${p.id}" aria-label="Save ${p.name}" aria-pressed="${wish.includes(p.id)}">${HEART}</button>
+      ${p.was ? `<span class="tag sale">−${offOf(p)}%</span>` : ''}
       <button class="quick-open" data-quickopen aria-label="Quick add ${p.name}" aria-expanded="false">+</button>
       <div class="quick"><span>${p.oneSize ? 'Quick add' : 'Quick add · choose a size'}</span>
         <div>${(p.oneSize ? ['One size'] : SIZES).map(z => `<button data-quick="${z}">${p.oneSize ? 'Add to bag' : z}</button>`).join('')}</div></div>
     </div>
-    <div class="card-info"><h3><a href="#/p/${p.id}">${p.name}</a></h3><span>${money(p.price)}</span></div>
+    <div class="card-info"><h3><a href="#/p/${p.id}">${p.name}</a></h3><span class="card-price">${priceHTML(p)}</span></div>
     <p class="card-sub"><span class="dots">${dots}</span><span class="card-said">${p.colours ? c0.name : p.fabricName}</span></p>
   </article>`;
 }
@@ -183,7 +186,7 @@ function reelHTML() {
         <video src="assets/video/${c.video}.mp4" poster="assets/video/${c.video}.jpg" muted loop playsinline preload="none"></video>
         <span class="reel-no">${String(i + 1).padStart(2, '0')}</span><span class="reel-bar"><i></i></span></button>
       <div class="reel-info">
-        <a class="reel-name" href="#/p/${p.id}">${img(c.img, '')}<span><b>${p.name}</b>${money(p.price)}</span></a>
+        <a class="reel-name" href="#/p/${p.id}">${img(c.img, '')}<span><b>${p.name}</b><i>${priceHTML(p)}</i></span></a>
         <div class="reel-sizes">${SIZES.map(z => `<button data-quick="${z}" aria-label="Add size ${z} to bag">${z}</button>`).join('')}</div>
         <a class="link" href="#/p/${p.id}">View the set</a>
       </div></article>`; }).join('')}</div>
@@ -199,7 +202,7 @@ function tryonHTML() {
       <button class="reel-film" data-tryon aria-label="Play or pause the ${p.name} try-on">
         <video src="assets/video/${v}.mp4" poster="assets/video/${v}.jpg" muted loop playsinline preload="none"></video><span class="reel-bar"><i></i></span></button>
       <div class="reel-info">
-        <a class="reel-name" href="#/p/${p.id}">${img(c.img, '')}<span><b>${p.name}</b>${money(p.price)}</span></a>
+        <a class="reel-name" href="#/p/${p.id}">${img(c.img, '')}<span><b>${p.name}</b><i>${priceHTML(p)}</i></span></a>
         <div class="reel-sizes">${SIZES.map(z => `<button data-quick="${z}" aria-label="Add size ${z} to bag">${z}</button>`).join('')}</div>
         <a class="link" href="#/p/${p.id}">View the set</a>
       </div></article>`; }).join('')}</div>
@@ -272,7 +275,7 @@ const views = {
     </section>
 
     <section class="sec bedhome">
-      <div class="sec-head"><div><h2>Make your bed</h2><p>Nine washed linens, four pieces, 6,561 beds. Drag a linen onto the duvet, a pillow or the sheet. Pillowcases from $48, and the whole bed is 15% off.</p></div><a class="link" href="#/bedding">Bedding</a></div>
+      <div class="sec-head"><div><h2>Make your bed</h2><p>Nine washed linens, four pieces, 6,561 beds. Tap a piece of the bed, then pick its linen. Pillowcases from $48, and the whole bed is 15% off.</p></div><a class="link" href="#/bedding">Bedding</a></div>
       ${bedBuilderHTML()}
     </section>
 
@@ -314,7 +317,7 @@ const views = {
       <div class="info">
         <p class="crumb"><a href="#/shop">Shop</a> / <a href="#/shop/${p.cat}">${CATS[p.cat].title}</a></p>
         <h1>${p.name}</h1>
-        <p class="price">${money(p.price)}</p>
+        <p class="price">${priceHTML(p)}${p.was ? ` <em class="off">${offOf(p)}% off</em>` : ''}</p>
         <p class="lede">${p.lede}</p>
 
         <div class="label">Colour <span id="colour-said">${shade(p).name}</span></div>

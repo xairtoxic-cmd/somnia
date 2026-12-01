@@ -487,3 +487,14 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.02em; line-height: 1.08; }
   .tryon-row::-webkit-scrollbar { display: none; }
   .tryon .reel { flex: 0 0 72vw; scroll-snap-align: start; }
 }
+
+
+/* sale prices, and the bedding picker without dragging */
+.tag.sale { position: absolute; left: 8px; top: 8px; padding: 4px 8px; background: #4f0617; color: #fff; font-size: 11px; letter-spacing: .06em; }
+.card-price { white-space: nowrap; }
+.card-price s, .price s, .reel-name s { color: var(--soft); font-weight: 400; margin-right: 4px; }
+.now { font-weight: 500; color: var(--wine); }
+.price .off { margin-left: 8px; font-style: normal; font-size: 13px; color: var(--wine); }
+.reel-name i { font-style: normal; }
+.bed-designs button { cursor: pointer; touch-action: auto; }
+.bed-designs button.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
