@@ -527,3 +527,5 @@ a.notice:hover u { text-decoration-thickness: 2px; }
 .policy .fine { margin-top: 34px; font-size: 14px; color: var(--soft); }
 .policy h2 + .acc { margin-top: 4px; }
 @media (max-width: 1000px) { .foot-cols { grid-template-columns: 1fr 1fr; } }
+
+.head-links { gap: 24px; }
