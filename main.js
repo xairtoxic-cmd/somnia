@@ -60,7 +60,7 @@ const P = [
     fab: { name: 'Printed satin', line: 'A fluid ivory satin with a soft sheen, printed with large hand-drawn leopards and finished with dark piping.', care: 'Machine wash cold, in a bag' },
     lede: 'A long-sleeve shirt and wide-leg trouser in ivory satin, with big prowling leopards drawn across it and dark piping at every edge. The grown-up leopard.',
     details: ['Shirt with notch collar, chest pocket and dark piping', 'Wide-leg trouser with elastic waist', 'Large prowling leopard print', 'Model wears size S'] },
-  { id: 'big-cat-cami-set', name: 'Big Cat Cami Set', fabric: 'silk', fabricName: 'Printed satin', cat: 'leopard', price: 155, colour: 'Ivory', hex: '#f1e8dc', img: 'p-bigcat-front',
+  { id: 'big-cat-cami-set', name: 'Big Cat Cami Set', fabric: 'silk', fabricName: 'Printed satin', cat: 'leopard', price: 155, colour: 'Ivory', hex: '#f1e8dc', img: 'p-bigcat-front', video: 'big-cat-cami-set-walk',
     gallery: ['p-bigcat-side', 'p-bigcat-arms', 'p-bigcat-hands-back'],
     fab: { name: 'Printed satin', line: 'A fluid ivory satin with a soft sheen, printed with oversized hand-painted leopards in black with flecks of cobalt blue.', care: 'Machine wash cold, in a bag' },
     lede: 'A loose cami with thin straps and a wide-leg trouser with a deep turned-up cuff, in ivory satin with oversized painted leopards and a few cobalt-blue spots.',
