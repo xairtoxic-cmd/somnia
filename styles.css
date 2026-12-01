@@ -849,3 +849,71 @@ h1 em, h2 em { font-family: var(--serif); font-style: normal; font-weight: 650; 
 /* six links in the header: tighten them, and fall back to the menu button before they reach the logo */
 .head-links { gap: 20px; }
 @media (max-width: 1240px) { .head-links { display: none; } #menu-open { display: grid; } }
+
+/* ================= photo wall: nothing cropped, nothing padded =================
+   Each photo and film keeps its own shape. Two columns on desktop, a swipeable strip on phones. */
+@media (min-width: 1001px) {
+  .gallery { display: block; columns: 2; column-gap: 8px; }
+  .gallery figure, .gallery figure.film, .gallery figure.solo { aspect-ratio: auto; max-height: none; margin: 0 0 8px; break-inside: avoid; background: none; }
+  .gallery figure img, .gallery figure.film video { display: block; width: 100%; height: auto; object-fit: fill; }
+}
+@media (max-width: 1000px) {
+  .gallery figure, .gallery figure.film, .gallery figure.solo { flex: 0 0 auto; height: 66vh; max-height: 560px; aspect-ratio: auto; background: none; }
+  .gallery figure img, .gallery figure.film video { display: block; height: 100%; width: auto; max-width: none; object-fit: fill; }
+}
+.gallery figure.film { background: none !important; }
+.line .thumb img { object-position: top; }
+
+/* ================= home: the Somnia desktop =================
+   Idea borrowed from Dore & Rose's sale banner (a computer desktop of little windows). Somnia's version is a
+   soft night desktop: burgundy sky, pink windows you can drag by the title bar and close, shortcuts down the side. */
+.desk { position: relative; margin: 18px var(--pad) 0; height: clamp(600px, 56vw, 780px); border-radius: var(--r); border: 1.500px solid var(--out); overflow: hidden;
+  background: radial-gradient(circle at 78% 12%, #7a1730 0, rgba(122,23,48,0) 42%), linear-gradient(160deg, #4f0617, #2a030d); }
+.desk::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle, #ffd9e3 1px, transparent 1.600px), radial-gradient(circle, #fff 1px, transparent 1.400px); background-size: 130px 110px, 210px 170px; background-position: 20px 30px, 90px 80px; opacity: .320; animation: twinkle 5s ease-in-out infinite; }
+.desk-moon { position: absolute; right: 5%; bottom: 8%; width: 110px; height: 110px; border-radius: 50%; background: radial-gradient(circle at 36% 36%, #fff6c9, #f6e27a 60%, #e9c94f); box-shadow: 0 0 80px 10px rgba(246,226,122,.350); opacity: .900; }
+.desk-icons { position: absolute; z-index: 2; left: clamp(14px, 2.200vw, 32px); top: 50%; transform: translateY(-50%); display: grid; gap: 18px; }
+.desk-icon { display: grid; justify-items: center; gap: 6px; width: 84px; color: #ffd9e3; font-size: 12px; font-weight: 600; text-align: center; line-height: 1.150; transition: transform .300s cubic-bezier(.5,1.8,.4,1), color .200s; }
+.desk-icon svg { width: 40px; height: 40px; padding: 7px; border-radius: 12px; background: rgba(252,197,211,.160); box-sizing: content-box; transition: background .200s; }
+.desk-icon:hover { transform: translateY(-3px) rotate(-3deg); color: #fff; }
+.desk-icon:hover svg { background: var(--pink); color: var(--wine); }
+
+.win { position: absolute; left: var(--x); top: var(--y); width: var(--w); z-index: 3; border-radius: 16px; overflow: hidden; background: #fff8fa; color: var(--wine); border: 1.500px solid var(--wine); box-shadow: 8px 8px 0 rgba(0,0,0,.280); transition: box-shadow .200s, opacity .350s, scale .350s; }
+.win.held { box-shadow: 16px 18px 0 rgba(0,0,0,.240); cursor: grabbing; }
+.win.asleep { opacity: 0; scale: .600; }
+.win-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 8px 7px 14px; background: var(--pink); border-bottom: 1.500px solid var(--wine); font-size: 12px; font-weight: 700; letter-spacing: .040em; cursor: grab; user-select: none; touch-action: none; }
+.win-bar span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.win-bar button { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 1.500px solid var(--wine); font-size: 10px; line-height: 1; display: grid; place-items: center; transition: background .200s, transform .250s cubic-bezier(.5,1.8,.4,1); }
+.win-bar button:hover { background: var(--wine); color: #fff; transform: rotate(90deg); }
+.win-main .win-body { padding: clamp(20px, 3vw, 44px); text-align: center; }
+.win-main h1 { font-size: clamp(34px, 5.200vw, 80px); text-transform: lowercase; color: var(--wine); }
+.win-main .word { color: #c2476a; font-size: 1em; }
+.win-main p { margin: 14px 0 22px; font-size: clamp(15px, 1.300vw, 19px); color: #6d3442; }
+.win-main .btn.dark { background: var(--wine); color: #fff; border-color: var(--wine); }
+.win-pic .win-body { display: block; position: relative; }
+.win-pic img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; transition: transform .600s cubic-bezier(.2,.7,.2,1); }
+.win-pic:hover img { transform: scale(1.040); }
+.win-pic b { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 7px 10px; border-radius: 999px; background: rgba(255,255,255,.920); font-size: 12px; font-weight: 600; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.win-note .win-body { padding: 16px 14px; display: grid; justify-items: center; gap: 10px; text-align: center; font-size: 13px; line-height: 1.300; }
+.note-bow { width: 46px; height: 46px; border-radius: 50%; background: var(--pink); display: grid; place-items: center; }
+.note-ok { padding: 6px 22px; border-radius: 999px; border: 1.500px solid var(--wine); font-size: 12px; font-weight: 700; background: #fff; }
+.note-ok:hover { background: var(--pink); }
+.desk-reset { position: absolute; z-index: 2; left: 50%; bottom: 18px; transform: translateX(-50%); padding: 9px 18px; border-radius: 999px; background: var(--pink); color: var(--wine); font-size: 13px; font-weight: 700; border: 1.500px solid var(--wine); }
+
+@media (max-width: 1000px) {
+  .desk { height: auto; padding: 16px 14px 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .win-main, .desk-icons, .desk-reset { grid-column: 1 / -1; }
+  .desk-moon { width: 64px; height: 64px; right: 16px; bottom: auto; top: 14px; opacity: .500; }
+  .desk-icons { position: static; transform: none; display: flex; justify-content: space-around; gap: 6px; padding: 0 10px; order: 3; }
+  .desk-icon { width: 72px; font-size: 11px; }
+  .desk-icon svg { width: 30px; height: 30px; }
+  .win { position: relative; left: auto; top: auto; width: auto; box-shadow: 5px 5px 0 rgba(0,0,0,.280); }
+  .win-main { order: 1; }
+  .win-bar { cursor: default; }
+  .desk .win-pic { order: 2; }
+  .desk .win-note { display: none; }
+  .desk-icons { padding: 0; }
+  .desk-reset { position: static; transform: none; justify-self: center; order: 4; }
+}
+@media (prefers-reduced-motion: reduce) { .desk::before { animation: none; } }
+
+@media (max-width: 1000px) { .win-pic b { white-space: normal; border-radius: 12px; line-height: 1.250; } }
