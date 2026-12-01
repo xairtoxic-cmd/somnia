@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Somnia | Sleepwear for better nights</title>
+<meta name="description" content="Somnia makes washable silk, cotton poplin and modal jersey sleepwear, and the essentials that go with a good night.">
+<meta name="robots" content="noindex"><!-- preview build -->
+<link rel="icon" href="assets/icon-64.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="theme-color" content="#fcc5d3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=6">
+<script>if (localStorage.getItem('somnia-night') === '1') document.documentElement.classList.add('night');</script>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+
+<div class="notice"><span id="notice-text">Complimentary shipping across Canada on orders over $150</span></div>
+
+<header class="head">
+  <button class="icon-btn" id="menu-open" aria-label="Open menu">
+    <svg width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1 2h24M1 9h16M1 16h10"/></svg>
+  </button>
+  <nav class="head-links" aria-label="Main">
+    <a href="#/shop">Shop all</a>
+    <a href="#/shop/silk">Silk</a>
+    <a href="#/shop/cotton">Cotton</a>
+    <a href="#/shop/essentials">Essentials</a>
+  </nav>
+  <a class="wordmark" href="#/" aria-label="Somnia home"><span class="logo"></span></a>
+  <div class="head-right">
+    <a class="head-text" href="#/about">Our story</a>
+    <button class="lights" id="lights" data-lights aria-pressed="false" aria-label="Lights out">
+      <span class="lights-knob"><svg class="sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></svg><svg class="moon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/></svg></span>
+    </button>
+    <a class="icon-btn" href="#/wishlist" aria-label="Wishlist">
+      <svg width="22" height="20" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M11 18.5S1.5 13 1.5 6.6A4.9 4.9 0 0 1 11 4.4a4.9 4.9 0 0 1 9.5 2.2C20.500 13 11 18.5 11 18.5Z"/></svg>
+      <span class="count" id="wish-count" hidden>0</span>
+    </a>
+    <button class="icon-btn" id="bag-open" aria-label="Open bag">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.500 7h15l-1.200 13H4.700L3.500 7Z"/><path d="M7.500 7V5.500a3.500 3.500 0 0 1 7 0V7"/></svg>
+      <span class="count" id="bag-count" hidden>0</span>
+    </button>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <div class="foot-news">
+      <h2>Sleep notes, now and then</h2>
+      <p>New colours, restocks and the occasional thought on sleeping well.</p>
+      <form id="news" novalidate>
+        <input type="email" name="email" placeholder="Email address" aria-label="Email address" required>
+        <button type="submit">Sign up</button>
+      </form>
+      <p class="form-note" id="news-note" role="status"></p>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <h3>Shop</h3>
+        <a href="#/shop">All sleepwear</a>
+        <a href="#/shop/silk">Washable silk</a>
+        <a href="#/shop/cotton">Cotton</a>
+        <a href="#/shop/essentials">Sleep essentials</a>
+      </div>
+      <div>
+        <h3>Somnia</h3>
+        <a href="#/about">Our story</a>
+        <a href="#/fabrics">Fabric guide</a>
+        <a href="#/care">Care</a>
+        <a href="#/wishlist">Wishlist</a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-mark" aria-hidden="true"><span class="logo"></span></div>
+  <div class="foot-base"><span>© 2026 Somnia</span><span>Preview build. Prices and policies are placeholders.</span></div>
+</footer>
+
+<!-- menu -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="menu" id="menu" aria-label="Menu" hidden>
+  <button class="icon-btn close" data-close aria-label="Close menu">✕</button>
+  <nav>
+    <a href="#/shop">Shop all</a>
+    <a href="#/shop/silk">Washable silk</a>
+    <a href="#/shop/cotton">Cotton</a>
+    <a href="#/shop/essentials">Sleep essentials</a>
+    <a href="#/fabrics">Fabric guide</a>
+    <a href="#/about">Our story</a>
+    <a href="#/care">Care</a>
+  </nav>
+</aside>
+
+<!-- bag -->
+<aside class="bag" id="bag" aria-label="Your bag" hidden>
+  <div class="bag-head"><h2>Your bag</h2><button class="icon-btn close" data-close aria-label="Close bag">✕</button></div>
+  <div class="bag-ship" id="bag-ship"></div>
+  <div class="bag-lines" id="bag-lines"></div>
+  <div class="bag-foot" id="bag-foot"></div>
+</aside>
+
+<script src="main.js?v=4"></script>
+</body>
+</html>
