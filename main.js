@@ -70,6 +70,11 @@ const P = [
     fab: { name: 'Printed satin', line: 'A fluid satin with a soft sheen in pale butter yellow, printed all over with little vintage cakes.', care: 'Machine wash cold, in a bag' },
     lede: 'A long-sleeve shirt and wide-leg trouser in butter-yellow satin, covered in heart cakes, cherry cakes and tiered cakes. Pajamas for birthdays, and for every night that should feel like one.',
     details: ['Relaxed shirt with notch collar, piping and cuffed sleeves', 'Wide-leg trouser with elastic waist', 'All-over cake print', 'Model wears size S'] },
+  { id: 'gingerbread-set', name: 'Gingerbread Set', fabric: 'cotton', fabricName: 'Brushed cotton', cat: 'holiday', price: 135, colour: 'Cream', hex: '#efe2cf', img: 'p-ginger-front',
+    gallery: ['p-ginger-side', 'p-ginger-arms', 'p-ginger-pockets'],
+    fab: { name: 'Brushed cotton', line: 'A soft cotton brushed on the surface so it feels warm the moment you put it on, in cream with a knit-style holiday pattern.', care: 'Machine wash cold', feel: 'Soft, brushed, warm', warmth: 4 },
+    lede: 'A long-sleeve shirt and wide-leg trouser in brushed cream cotton, banded with gingerbread figures, little green trees and red stitching. For December mornings and matching photos.',
+    details: ['Shirt with notch collar and chest pocket', 'Wide-leg trouser with elastic waist and pockets', 'Banded gingerbread and tree pattern', 'Model wears size S'] },
   { id: 'silk-eye-mask', name: 'Five More Minutes Eye Mask', fabric: 'silk', fabricName: 'Silk', cat: 'accessories', price: 45, colour: 'Cream', hex: '#efe3cc', img: 'p-eye-mask', oneSize: 1,
     fab: { name: 'Silk', line: 'Smooth silk with a soft sheen, cool against the skin and gentle on lashes and hair.', care: 'Hand wash cold' },
     careLong: 'Hand wash cold with a mild detergent, press the water out in a towel and dry flat out of direct sun. Do not wring, bleach or tumble dry.',
@@ -83,6 +88,7 @@ const CATS = {
   leopard: { title: 'Leopard', text: 'Leopard four ways: a satin shirt with shorts, a jersey cami with shorts, prowling leopards on an ivory shirt set, and big painted cats on a cami and trouser.', img: 'p-leopard-shirt-arms' },
   check: { title: 'Check', text: 'Brushed cotton check in forest green and cloud grey, for cold nights.', img: 'p-check-arms' },
   cake: { title: 'Cake', text: 'Butter-yellow satin printed with little vintage cakes.' },
+  holiday: { title: 'Holiday', text: 'Brushed cotton with gingerbread figures and little green trees, for December.' },
   accessories: { title: 'Accessories', text: 'Small things for better sleep, starting with a silk eye mask.' },
 };
 
@@ -168,7 +174,7 @@ function finderCard(i) {
 /* ---------- views ---------- */
 const FILMS = [['feather-satin-set', 'feather-set-walk'], ['leopard-shirt-set', 'leopard-shirt-set-walk'], ['forest-check-set', 'check-set-walk-cloud'], ['feather-satin-set', 'feather-set-walk-burgundy']];
 const tileNote = k => { const l = P.filter(o => o.cat === k); return l.length > 1 ? l.length + ' sets' : l[0].colours ? l[0].colours.length + ' colours' : ''; };
-const TILES = [['feather', 'p-feather-burgundy-front'], ['leopard', 'p-prowl-front'], ['check', 'p-check-cloud-front'], ['cake', 'p-cake-front']];
+const TILES = [['feather', 'p-feather-burgundy-front'], ['leopard', 'p-prowl-front'], ['check', 'p-check-cloud-front'], ['cake', 'p-cake-front'], ['holiday', 'p-ginger-front']];
 const HERO = [['feather-satin-set', 'p-feather-front'], ['leopard-shirt-set', 'p-leopard-shirt-front'], ['forest-check-set', 'p-check-front'], ['leopard-cami-set', 'p-leopard-cami-front']];
 
 const views = {
@@ -189,7 +195,7 @@ const views = {
 
     <section class="sec">
       <div class="sec-head"><h2>The collection</h2><a class="link" href="#/shop">Shop all</a></div>
-      <div class="grid">${P.map(card).join('')}</div>
+      <div class="grid">${P.filter(p => !p.oneSize).map(card).join('')}</div>
     </section>
 
     <section class="feature">
@@ -276,7 +282,7 @@ const views = {
       <section class="feature">
         <div class="feature-pic">${img('p-feather-arms', 'The Feather Satin Set in cream')}</div>
         <div class="feature-copy"><h2>A small range, on purpose</h2>
-          <p>Right now Somnia is seven sets: satin with feather trim in three colours, leopard four ways, a brushed check in two colours, and a butter-yellow cake print.</p>
+          <p>Right now Somnia is eight sets: satin with feather trim in three colours, leopard four ways, a brushed check in two colours, a butter-yellow cake print and a gingerbread set for the holidays.</p>
           <p>Each one is cut loose enough to sleep in and put together enough to answer the door in.</p>
           <a class="btn" href="#/shop">Shop all pajamas</a></div>
       </section>
