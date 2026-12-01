@@ -70,7 +70,7 @@ const P = [
     fab: { name: 'Printed satin', line: 'A fluid satin with a soft sheen in pale butter yellow, printed all over with little vintage cakes.', care: 'Machine wash cold, in a bag' },
     lede: 'A long-sleeve shirt and wide-leg trouser in butter-yellow satin, covered in heart cakes, cherry cakes and tiered cakes. Pajamas for birthdays, and for every night that should feel like one.',
     details: ['Relaxed shirt with notch collar, piping and cuffed sleeves', 'Wide-leg trouser with elastic waist', 'All-over cake print', 'Model wears size S'] },
-  { id: 'gingerbread-set', name: 'Gingerbread Set', fabric: 'cotton', fabricName: 'Brushed cotton', cat: 'holiday', price: 135, colour: 'Cream', hex: '#efe2cf', img: 'p-ginger-front',
+  { id: 'gingerbread-set', name: 'Gingerbread Set', fabric: 'cotton', fabricName: 'Brushed cotton', cat: 'holiday', price: 135, colour: 'Cream', hex: '#efe2cf', img: 'p-ginger-front', video: 'gingerbread-set-walk',
     gallery: ['p-ginger-side', 'p-ginger-arms', 'p-ginger-pockets'],
     fab: { name: 'Brushed cotton', line: 'A soft cotton brushed on the surface so it feels warm the moment you put it on, in cream with a knit-style holiday pattern.', care: 'Machine wash cold', feel: 'Soft, brushed, warm', warmth: 4 },
     lede: 'A long-sleeve shirt and wide-leg trouser in brushed cream cotton, banded with gingerbread figures, little green trees and red stitching. For December mornings and matching photos.',
