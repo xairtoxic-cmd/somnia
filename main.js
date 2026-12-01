@@ -97,14 +97,29 @@ function toast(text) {
 function card(p) {
   return `<article class="card" style="--c:${p.hex}">
     <a class="card-img" href="#/p/${p.id}">${img(p.img, `${p.name} in ${p.colour}`)}
-      ${p.tag ? `<span class="chip ${p.tag === 'New' ? 'light' : ''}">${p.tag}</span>` : ''}</a>
+      <span class="big-word" aria-hidden="true">${word(p)}</span>
+      ${p.tag ? `<span class="badge"><span>${p.tag === 'Bestseller' ? 'Best<br>seller' : p.tag}</span></span>` : ''}</a>
     <button class="wish ${wish.includes(p.id) ? 'on' : ''}" data-wish="${p.id}" aria-label="Save ${p.name}" aria-pressed="${wish.includes(p.id)}">${HEART}</button>
-    <button class="quick" data-quick="${p.id}" aria-label="${p.oneSize ? 'Add' : 'Choose a size for'} ${p.name}">+</button>
-    <div class="sw"><i style="background:${p.hex}"></i>${p.colour}</div>
-    <h3><a href="#/p/${p.id}">${p.name}</a></h3>
-    <p class="fab">${p.fabricName}</p>
+    <div class="card-row"><h3><a href="#/p/${p.id}">${p.name}</a></h3>
+      <button class="add-pill" data-quick="${p.id}" aria-label="${p.oneSize ? 'Add' : 'Choose a size for'} ${p.name}">Add +</button></div>
+    <p class="fab"><i style="background:${p.hex}"></i>${p.fabricName} · ${p.colour}</p>
     <p class="price">${money(p.price)}</p>
   </article>`;
+}
+const word = p => p.id.includes('mask') ? 'mask' : p.id.includes('pillow') ? 'pillow' : p.id.includes('robe') ? 'robe' : { silk: 'silk', cotton: 'poplin', jersey: 'jersey' }[p.fabric];
+const ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+const SHOPBY = [
+  ['silk', 'Washable silk', 'detail-silk', '#/shop/silk'], ['cotton', 'Crisp poplin', 'life-poplin', '#/shop/cotton'],
+  ['jersey', 'Soft jersey', 'p-jersey', '#/p/jersey-sleep-set'], ['essentials', 'Sleep essentials', 'p-mask', '#/shop/essentials'],
+];
+const FTABS = { silk: ['cool to the touch. fine in the wash.', 'detail-silk', '#/shop/silk'], cotton: ['crisp tonight. softer every wash.', 'life-poplin', '#/shop/cotton'], jersey: ['soft, stretchy, made for curling up.', 'p-jersey', '#/p/jersey-sleep-set'] };
+function fabricPanel(k) {
+  const f = FABRICS[k], [head, pic, link] = FTABS[k];
+  return `<div class="ft-copy"><div class="pills" role="tablist">${Object.keys(FTABS).map(t => `<button role="tab" aria-selected="${t === k}" class="${t === k ? 'on' : ''}" data-ftab="${t}">${FABRICS[t].name.split(' ').pop()}</button>`).join('')}</div>
+      <h2>${head}</h2><p>${f.line}</p>
+      <dl><dt>Feel</dt><dd>${f.feel}</dd><dt>Warmth</dt><dd>${meter(f.warmth)}</dd><dt>Care</dt><dd>${f.care}</dd></dl>
+      <a class="btn dark" href="${link}">Shop ${f.name.toLowerCase()}</a></div>
+    <figure class="ft-pic">${img(pic, f.name)}</figure>`;
 }
 const meter = n => `<span class="meter" role="img" aria-label="${n} of 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? 'f' : ''}"></i>`).join('')}</span>`;
 
@@ -134,7 +149,7 @@ const views = {
     </section>
 
     <section class="sec">
-      <div class="sec-head"><h2>Bestsellers</h2><a class="more" href="#/shop">View all</a></div>
+      <div class="sec-head"><h2>current faves</h2><a class="more" href="#/shop">Shop all</a></div>
       <div class="tabs" id="home-tabs">${tabs.map(([k, t], i) => `<button class="${i ? '' : 'on'}" data-tab="${k}">${t}</button>`).join('')}
         <span class="arrows"><button class="round" data-rail="-1" aria-label="Previous">←</button><button class="round" data-rail="1" aria-label="Next">→</button></span></div>
       <div class="rail" id="home-rail">${P.filter(p => p.best).map(card).join('')}</div>
@@ -146,24 +161,19 @@ const views = {
       <p>Somnia is the Latin word for dreams. We make the things you wear to get there: washable silk, crisp poplin and soft jersey, cut to be slept in and good enough to be seen in.</p>
     </section>
 
-    <section class="sec"><div class="tiles">
-      <a class="tile" href="#/shop/silk" data-rv>${img('detail-silk', 'Close view of midnight silk with ivory piping')}
-        <div class="tile-copy"><h2>Silk that goes in the wash</h2><p>Cool to the touch, easy to live with.</p><span class="btn">Shop silk</span></div></a>
-      <a class="tile" href="#/shop/cotton" data-rv>${img('life-poplin', 'A woman reading in bed in striped cotton pajamas')}
-        <div class="tile-copy"><h2>The poplin edit</h2><p>Stripes and gingham that soften with every wash.</p><span class="btn">Shop cotton</span></div></a>
-    </div></section>
+    <section class="sec">
+      <div class="sec-head"><h2>shop by feeling</h2><a class="more" href="#/shop">Shop all</a></div>
+      <div class="shopby">${SHOPBY.map(([k, label, pic, link]) => `<a class="by" href="${link}" data-rv>${img(pic, '')}<span class="by-arrow">${ARROW}</span><b>${label}</b></a>`).join('')}</div>
+    </section>
 
     <section class="sec"><div data-rv>${finderHTML()}</div></section>
 
     <section class="sec">
-      <div class="sec-head"><h2>Sleep essentials</h2><a class="more" href="#/shop/essentials">Shop all</a></div>
+      <div class="sec-head"><h2>bedside extras</h2><a class="more" href="#/shop/essentials">Shop all</a></div>
       <div class="grid three">${['silk-sleep-mask', 'silk-pillowcase', 'silk-robe'].map(id => card(byId(id))).join('')}</div>
     </section>
 
-    <section class="sec">
-      <div class="sec-head"><h2>Three fabrics, chosen for sleep</h2><a class="more" href="#/fabrics">Fabric guide</a></div>
-      ${fabricsRow()}
-    </section>
+    <section class="ftabs" id="ftabs" data-rv>${fabricPanel('silk')}</section>
 
     <section class="sheep" id="sheep" aria-label="Counting sheep">
       <div class="sheep-copy"><h2>Can't sleep? <em>Count sheep.</em></h2><p id="sheep-say">Tap one as it jumps the fence.</p></div>
@@ -293,7 +303,7 @@ function addToBag(id, size) {
 function drawBag() {
   const n = bag.reduce((s, l) => s + l.qty, 0);
   const total = bag.reduce((s, l) => s + l.qty * byId(l.id).price, 0);
-  const bc = $('#bag-count'); bc.textContent = n; bc.hidden = !n;
+  $('#bag-n').textContent = n;
   const wc = $('#wish-count'); wc.textContent = wish.length; wc.hidden = !wish.length;
   const left = FREE_SHIP - total;
   $('#bag-ship').innerHTML = `${!n ? `Complimentary shipping over ${money(FREE_SHIP)}` : left > 0 ? `${money(left)} away from complimentary shipping` : 'You have complimentary shipping'}
@@ -416,7 +426,7 @@ function route() {
 /* ---------- events ---------- */
 let size = null;
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-lights],[data-wish],[data-quick],[data-tab],[data-rail],[data-find],[data-size],[data-qty],[data-close],#add,#checkout,#menu-open,#bag-open,#scrim');
+  const t = e.target.closest('[data-ftab],[data-lights],[data-wish],[data-quick],[data-tab],[data-rail],[data-find],[data-size],[data-qty],[data-close],#add,#checkout,#menu-open,#bag-open,#scrim');
   if (!t) return;
   if ('lights' in t.dataset) {
     const on = !document.documentElement.classList.contains('night');
@@ -439,6 +449,10 @@ document.addEventListener('click', e => {
   } else if (t.dataset.rail) {
     const rail = $('#home-rail');
     rail.scrollBy({ left: +t.dataset.rail * rail.clientWidth * .8, behavior: 'smooth' });
+  } else if (t.dataset.ftab) {
+    const box = $('#ftabs'); box.innerHTML = fabricPanel(t.dataset.ftab);
+    box.classList.remove('swapped'); void box.offsetWidth; box.classList.add('swapped');
+    $(`[data-ftab="${t.dataset.ftab}"]`, box).focus();
   } else if (t.dataset.find) {
     $$('#find-opts button').forEach(b => { b.classList.toggle('on', b === t); b.setAttribute('aria-pressed', b === t); });
     const a = $('#find-a'); a.innerHTML = finderCard(+t.dataset.find); a.style.setProperty('--t', FIND[+t.dataset.find].c);
@@ -472,7 +486,7 @@ window.addEventListener('hashchange', () => { size = null; route(); });
 /* stars, notice rotation, footer wordmark */
 $('#sky').innerHTML = Array.from({ length: 70 }, (_, i) => `<i class="${i % 9 ? '' : 'big'}" style="left:${(i * 37.7) % 100}%;top:${(i * 61.3) % 100}%;animation-delay:${(i % 10) * .3}s"></i>`).join('');
 $('#lights').setAttribute('aria-pressed', document.documentElement.classList.contains('night'));
-if (!calm) { let n = 0; setInterval(() => { const s = $('#notice-text'); n = (n + 1) % NOTICES.length; s.textContent = NOTICES[n]; s.classList.remove('flip'); void s.offsetWidth; s.classList.add('flip'); }, 4500); }
+$('#notice-track').innerHTML = [0, 1, 2, 3].map(() => NOTICES.map(n => `<span>${n}</span>`).join('')).join('');
 
 drawBag();
 route();

@@ -589,3 +589,139 @@ h1 { line-height: 1.020; }
     radial-gradient(30px circle at 50% 100%, var(--edge) 98%, transparent) 0 100% / 60px 30px repeat-x,
     radial-gradient(20px circle at 50% 100%, var(--edge) 98%, transparent) 30px 100% / 60px 20px repeat-x; }
 }
+
+/* ================= lemme + rhode layer =================
+   From Lemme: pastel header band, chunky soft lowercase serif headings, thin dark outlines,
+   scalloped badges, dark pill buttons, "shop by" tiles with a round arrow, tabbed split panel, scrolling notice.
+   From Rhode: hero set inside the page with rounded corners, caps text navigation, "Bag (0)" as words,
+   big lowercase word on each product tile, calm centred spacing. */
+:root { --out: var(--wine); --serif: "Fraunces", Georgia, serif; --r: 26px; }
+:root.night { --out: #b9788a; }
+
+h1, h2, .finder-a h3, .menu nav a, .rules h3, .fabrics h3 { font-family: var(--serif); font-weight: 650; font-variation-settings: "SOFT" 100; letter-spacing: -0.030em; line-height: 1; }
+h2 { font-size: clamp(34px, 4.200vw, 60px); text-transform: lowercase; }
+h1 em, h2 em { font-family: var(--serif); font-style: normal; font-weight: 650; font-size: 1em; }
+.card h3, .types button b { font-family: var(--font); font-weight: 600; letter-spacing: -0.010em; }
+.sec-head { align-items: center; margin-bottom: 30px; }
+.more { font-weight: 600; letter-spacing: .060em; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.500px; }
+.more::after { content: none; }
+.more:hover { text-decoration-thickness: 3px; }
+
+/* notice: a scrolling line */
+.notice { padding: 9px 0; overflow: hidden; background: var(--wine); color: var(--pink); }
+.notice-track { display: flex; width: max-content; animation: slide 40s linear infinite; }
+.notice-track span { white-space: nowrap; padding-right: 22px; }
+.notice-track span::after { content: "✦"; padding-left: 22px; }
+
+/* header: pastel band, caps words */
+.head { background: color-mix(in srgb, var(--pink) 82%, transparent); border-bottom: 1.500px solid var(--out); box-shadow: none; backdrop-filter: blur(14px); }
+.night .head { background: color-mix(in srgb, #3a0a17 88%, transparent); }
+.head-links a, .head-text, .bag-btn { font-size: 14px; font-weight: 600; letter-spacing: .050em; text-transform: uppercase; }
+.bag-btn { padding: 8px 0; }
+.bag-btn:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+/* hero: set inside the page, like a picture card */
+.hero { margin: 18px var(--pad) 0; border-radius: var(--r); border: 1.500px solid var(--out); height: min(74vh, 720px); }
+.hero::after { content: none; }
+.slide-copy { left: clamp(20px, 3vw, 44px); bottom: clamp(26px, 5vh, 52px); max-width: 640px; }
+.slide-copy h1 { font-size: clamp(44px, 6.400vw, 96px); text-transform: lowercase; }
+.word { color: var(--pink); font-size: 1em; line-height: 1; padding-bottom: .060em; }
+.dots { bottom: 30px; right: clamp(20px, 3vw, 44px); }
+.sticker { border-radius: 0; background: none; top: 22px; right: 22px; filter: drop-shadow(4px 4px 0 var(--wine)); }
+.sticker::before { content: ""; position: absolute; inset: 0; background: var(--pink); -webkit-mask: url(assets/scallop.svg) center / contain no-repeat; mask: url(assets/scallop.svg) center / contain no-repeat; }
+.sticker svg { z-index: 1; }
+.sticker svg.ring { inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); }
+.sticker svg.ring text { font-size: 12.500px; }
+
+/* buttons: dark pills, caps */
+.btn { min-height: 54px; padding: 0 32px; font-size: 14px; font-weight: 700; letter-spacing: .050em; border: 1.500px solid var(--out); box-shadow: none; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--out); background: var(--pink); }
+.btn.dark { background: var(--wine); color: #fff; border-color: var(--wine); }
+.night .btn.dark { background: var(--pink); color: var(--wine); border-color: var(--pink); }
+.btn.dark:hover { background: var(--pink); color: var(--wine); border-color: var(--out); }
+.round { border: 1.500px solid var(--out); background: var(--paper); box-shadow: none; width: 46px; height: 46px; }
+.round:hover { background: var(--wine); color: #fff; }
+
+/* product cards */
+.rail { grid-auto-columns: calc((100% - 48px) / 3.300); gap: 24px; padding: 4px 4px 14px; }
+.grid { gap: 40px 24px; }
+.card-img { border: 1.500px solid var(--out); border-radius: var(--r); box-shadow: none; aspect-ratio: 4 / 4.600; }
+.card:hover .card-img { transform: translateY(-5px); box-shadow: 0 6px 0 var(--out); }
+.big-word { position: absolute; left: 16px; top: 8px; font-family: "Fredoka", var(--font); font-weight: 600; font-size: clamp(36px, 4.200vw, 60px); letter-spacing: -0.040em; line-height: 1; color: var(--wine); opacity: .920; mix-blend-mode: multiply; pointer-events: none; }
+.badge { position: absolute; left: 12px; bottom: 12px; width: 74px; height: 74px; display: grid; place-items: center; text-align: center; filter: drop-shadow(3px 3px 0 var(--wine)); transform: rotate(-8deg); transition: transform .400s cubic-bezier(.5,1.8,.4,1); }
+.badge::before { content: ""; position: absolute; inset: 0; background: var(--pink); -webkit-mask: url(assets/scallop.svg) center / contain no-repeat; mask: url(assets/scallop.svg) center / contain no-repeat; }
+.badge span { position: relative; font-size: 12px; font-weight: 700; line-height: 1.050; color: var(--wine); }
+.card:hover .badge { transform: rotate(8deg) scale(1.080); }
+.wish { top: 12px; right: 12px; border: 1.500px solid var(--wine); background: #fff; }
+.card-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.card h3 { font-size: 19px; }
+.add-pill { flex: none; height: 42px; padding: 0 18px; border-radius: 999px; background: var(--wine); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .050em; text-transform: uppercase; transition: transform .250s cubic-bezier(.5,1.8,.4,1), background .200s, color .200s; }
+.add-pill:hover { background: var(--pink); color: var(--wine); transform: scale(1.060) rotate(-2deg); box-shadow: 0 0 0 1.500px var(--wine); }
+.night .add-pill { background: var(--pink); color: var(--wine); }
+.card .fab { display: flex; align-items: center; gap: 8px; margin: 4px 0 6px; font-size: 14px; }
+.card .fab i { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,.150); flex: none; }
+.price { font-weight: 600; }
+.tabs button { font-weight: 600; font-size: 13px; padding: 9px 18px; border: 1.500px solid var(--out); border-radius: 999px; color: var(--ink); }
+.tabs { gap: 10px; }
+.tabs button.on { background: var(--wine); color: #fff; border-color: var(--wine); }
+.night .tabs button.on { background: var(--pink); color: var(--wine); border-color: var(--pink); }
+
+/* shop by */
+.shopby { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.by { position: relative; aspect-ratio: 1; border-radius: var(--r); border: 1.500px solid var(--out); overflow: hidden; display: block; }
+.by img { transition: transform .700s cubic-bezier(.2,.7,.2,1); }
+.by:hover img { transform: scale(1.060); }
+.by::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(255,255,255,.900), rgba(255,255,255,0) 46%); }
+.by b { position: absolute; z-index: 2; left: 20px; right: 20px; bottom: 18px; font-size: clamp(16px, 1.600vw, 21px); font-weight: 700; letter-spacing: .020em; text-transform: uppercase; line-height: 1.100; color: var(--wine); }
+.by-arrow { position: absolute; z-index: 2; right: 14px; top: 14px; width: 46px; height: 46px; border-radius: 50%; background: #fff; color: var(--wine); border: 1.500px solid var(--wine); display: grid; place-items: center; transition: transform .350s cubic-bezier(.5,1.8,.4,1), background .200s; }
+.by:hover .by-arrow { transform: rotate(45deg) scale(1.080); background: var(--pink); }
+
+/* fabric tabs: words left, picture right */
+.ftabs { margin: clamp(56px, 7vw, 100px) 0 0; display: grid; grid-template-columns: minmax(0, .800fr) minmax(0, 1.200fr); border-block: 1.500px solid var(--out); background: color-mix(in srgb, var(--pink) 34%, var(--paper)); }
+.ft-copy { padding: clamp(28px, 4vw, 56px) var(--pad); align-self: center; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; }
+.pills button { padding: 9px 18px; border-radius: 999px; border: 1.500px solid var(--out); font-size: 13px; font-weight: 700; letter-spacing: .050em; text-transform: uppercase; background: var(--paper); transition: transform .250s cubic-bezier(.5,1.8,.4,1); }
+.pills button:hover { transform: translateY(-2px); }
+.pills button.on { background: var(--wine); color: #fff; border-color: var(--wine); }
+.ft-copy p { margin: 18px 0 20px; font-size: 18px; max-width: 440px; }
+.ft-copy dl { margin: 0 0 28px; display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; font-size: 15px; }
+.ft-copy dt { color: var(--soft); }
+.ft-copy dd { margin: 0; }
+.ft-pic { margin: 0; height: clamp(320px, 38vw, 520px); border-left: 1.500px solid var(--out); overflow: hidden; }
+.ftabs.swapped .ft-copy h2, .ftabs.swapped .ft-copy p, .ftabs.swapped .ft-pic img { animation: rise .500s both; }
+
+/* outlines on the other blocks */
+.state, .sheep, .marq, .finder-a, .types button, .gallery figure, .duo figure, .fabrics > div, .rules div { border: 1.500px solid var(--out); box-shadow: none; }
+.types button.on { box-shadow: 0 5px 0 var(--out); transform: translateY(-4px); }
+.night .types button.on { box-shadow: 0 5px 0 var(--pink); }
+.marq { -webkit-mask: none; mask: none; background: var(--pink); transform: rotate(-1deg); }
+.marq span { font-family: var(--serif); font-weight: 650; font-variation-settings: "SOFT" 100; }
+.marq span em { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1em; }
+.state p { font-family: var(--serif); font-weight: 600; font-variation-settings: "SOFT" 100; letter-spacing: -0.020em; }
+.sizes button { border: 1.500px solid var(--out); box-shadow: none; }
+.buy .wish { border: 1.500px solid var(--out); }
+.banner { margin: 18px var(--pad) 0; border-radius: var(--r); border: 1.500px solid var(--out); }
+.banner::before { content: none; }
+.banner div { bottom: clamp(24px, 4vw, 48px); }
+.banner h1 { text-transform: lowercase; }
+.info h1, .page-head h1 { text-transform: lowercase; }
+
+@media (max-width: 1000px) {
+  .rail { grid-auto-columns: calc((100% - 16px) / 1.700); gap: 16px; }
+  .grid, .grid.three { gap: 30px 14px; }
+  .shopby { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .ftabs { grid-template-columns: 1fr; }
+  .ft-pic { border-left: 0; border-top: 1.500px solid var(--out); height: 300px; }
+  .hero { margin-top: 12px; height: 70vh; }
+  .sticker { top: 14px; right: 14px; }
+  .card-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .big-word { font-size: 34px; }
+  .badge { width: 62px; height: 62px; }
+  .badge span { font-size: 10.500px; }
+  .dots { bottom: 18px; }
+}
+.big-word { font-size: clamp(30px, 3.200vw, 46px); left: 14px; top: 10px; }
+.ft-pic { height: auto; min-height: clamp(320px, 38vw, 520px); position: relative; }
+.ft-pic img { position: absolute; inset: 0; }
+.sticker svg.moon-ico { position: relative; }
+@media (max-width: 1000px) { .big-word { font-size: 28px; } .ft-pic { min-height: 300px; } }
