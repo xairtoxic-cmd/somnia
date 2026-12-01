@@ -7,6 +7,16 @@ const SUPPORT = 'hello@somniawear.com';
 const reach = () => SUPPORT ? `<a class="link" href="mailto:${SUPPORT}">${SUPPORT}</a>` : 'our support team (address coming soon)';
 
 const POLICIES = {
+  track: {
+    title: 'Track your order',
+    intro: 'See where your order is, any time. <a class="btn" style="margin-top:22px;display:inline-flex" href="https://somniawear.com/account">Track my order</a>',
+    sections: [
+      ['How it works', ['Tap Track my order and enter the email address you ordered with.', 'We email you a six-digit code. There is no password to remember.', 'You will see every order you have placed, its status and its tracking link.']],
+      ['From your emails', ['Your order confirmation email has a View your order button that opens the same page.', 'When your order ships you get a second email with the tracking number and a link to the carrier.']],
+      ['When to expect it', ['Orders ship within 10 business days, then take another 7 to 14 business days to arrive.', 'Tracking can take a day or two to show movement after you get the shipping email.', 'International parcels can pause at customs. That time is outside our control.']],
+      ['Something looks wrong?', [`If tracking has not moved for 7 days, or shows delivered and you cannot find the parcel, write to ${reach()} with your order number.`]],
+    ],
+  },
   returns: {
     title: 'Returns & refunds',
     intro: 'If something is not right, you have 30 days from delivery to send it back. Silk eye masks get 100 days.',

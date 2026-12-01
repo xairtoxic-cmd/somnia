@@ -377,6 +377,7 @@ const views = {
   },
 
   bedding() { return beddingView(); },
+  track() { return policyView('track'); },
   returns() { return policyView('returns'); },
   shipping() { return policyView('shipping'); },
   terms() { return policyView('terms'); },
@@ -543,7 +544,7 @@ function route() {
   const [name = '', arg] = location.hash.replace(/^#\/?/, '').split('/');
   const view = name === '' || name === 'quiz' ? views.home : views[name] && name !== 'home' && name !== 'missing' ? views[name] : views.missing;
   $('#app').innerHTML = view(arg);
-  const titles = { '': 'Pajamas for sleeping in', quiz: 'Sleeper quiz', shop: arg === 'linen' ? 'Linen bedding' : (CATS[arg] || CATS.all).title, p: byId(arg)?.name, about: 'Our story', care: 'Care', wishlist: 'Wishlist', bedding: 'Make your bed', returns: 'Returns & refunds', shipping: 'Shipping', terms: 'Terms of service', privacy: 'Privacy', faq: 'FAQ' };
+  const titles = { '': 'Pajamas for sleeping in', quiz: 'Sleeper quiz', shop: arg === 'linen' ? 'Linen bedding' : (CATS[arg] || CATS.all).title, p: byId(arg)?.name, about: 'Our story', track: 'Track your order', care: 'Care', wishlist: 'Wishlist', bedding: 'Make your bed', returns: 'Returns & refunds', shipping: 'Shipping', terms: 'Terms of service', privacy: 'Privacy', faq: 'FAQ' };
   document.title = `${titles[name] || 'Not found'} | Somnia`;
   closeDrawers(true);
   window.scrollTo({ top: 0, behavior: 'instant' });
