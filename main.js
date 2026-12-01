@@ -27,7 +27,7 @@ const P = [
     colours: [
       { name: 'Cream', hex: '#f1e6cf', img: 'p-feather-front', video: 'feather-set-walk', gallery: ['p-feather-side', 'p-feather-arms', 'p-feather-shirt', 'p-feather-pants'] },
       { name: 'Black', hex: '#17161a', img: 'p-feather-black-front', fit: 1, video: 'feather-set-walk-black', filmBg: '#c7bdb5', gallery: ['p-feather-black-side', 'p-feather-black-arms', 'p-feather-black-pockets', 'p-feather-black-shirt', 'p-feather-black-pants'] },
-      { name: 'Burgundy', hex: '#5a1426', img: 'p-feather-burgundy-front', gallery: ['p-feather-burgundy-side', 'p-feather-burgundy-arms', 'p-feather-burgundy-pocket'] },
+      { name: 'Burgundy', hex: '#5a1426', img: 'p-feather-burgundy-front', video: 'feather-set-walk-burgundy', filmBg: '#b2a8a0', gallery: ['p-feather-burgundy-side', 'p-feather-burgundy-arms', 'p-feather-burgundy-pocket'] },
     ],
     fab: { name: 'Satin', line: 'A fluid satin with a soft, even sheen, finished with a full feather trim at each cuff and trouser hem.', care: 'Hand wash cold, keep the feathers dry' },
     careLong: 'Hand wash cold or dry clean. Keep the feather trim out of water where you can, shake it out and let it air dry, and never tumble dry or iron over the feathers.',
