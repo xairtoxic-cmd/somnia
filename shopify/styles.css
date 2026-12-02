@@ -652,6 +652,19 @@ a.notice:hover u { text-decoration-thickness: 2px; }
   .grid.rail > * { flex: 0 0 64%; scroll-snap-align: start; }
 }
 
+/* ---------- easier to tap: card colour dots and quick-add sizes ---------- */
+.nb { white-space: nowrap; }
+.dots button { position: relative; }
+.dots button::after { content: ""; position: absolute; inset: -7px -4px; }
+@media (max-width: 700px) {
+  .dots:has(button) { gap: 11px; }
+  .dots button { width: 16px; height: 16px; }
+  .quick { left: 4px; right: 4px; bottom: 4px; padding: 8px 6px; }
+  .quick div { gap: 3px; }
+  .quick button { height: 40px; }
+  .filters a { padding: 9px 0; }
+}
+
 
 /* pages Shopify writes itself (policies), shown in the same dress */
 .plain-head { display: flex; justify-content: center; padding: 22px 20px; border-bottom: 1px solid var(--line); }

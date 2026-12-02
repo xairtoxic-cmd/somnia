@@ -291,6 +291,7 @@ function bestGrid(tab) {
 }
 
 /* ---------- views ---------- */
+const filmFile = v => v + (v === 'feather-set-walk' && matchMedia('(max-width: 700px)').matches ? '-m' : '');   // phones get the lighter copy of the home film
 const FILMS = [['feather-satin-set', 'feather-set-walk'], ['leopard-shirt-set', 'leopard-shirt-set-walk'], ['forest-check-set', 'check-set-walk-cloud'], ['feather-satin-set', 'feather-set-walk-burgundy']];
 const tileNote = k => { if (k === 'linen') return '9 linens'; const n = P.filter(o => o.cat === k && !o.oneSize).length; return n === 1 ? '1 set' : n + ' sets'; };
 const TILES = [['silk', 'l-feather-bath'], ['cotton', 'l-check-bed']];
@@ -301,7 +302,7 @@ const views = {
     const feather = byId('feather-satin-set');
     return `
     <section class="banner">
-      <div class="banner-films">${FILMS.slice(0, matchMedia('(max-width: 1000px)').matches ? 1 : 4).map(([id, v], i) => `<a href="#/p/${id}" aria-label="${byId(id).name}"><video data-start="${i * 1.5}" src="assets/video/${v}.mp4" poster="assets/video/${v}.jpg" ${matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : 'autoplay'} muted loop playsinline preload="metadata"></video></a>`).join('')}</div>
+      <div class="banner-films">${FILMS.slice(0, matchMedia('(max-width: 1000px)').matches ? 1 : 4).map(([id, v], i) => `<a href="#/p/${id}" aria-label="${byId(id).name}"><video data-start="${i * 1.5}" src="assets/video/${filmFile(v)}.mp4" poster="assets/video/${v}.jpg" ${matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : 'autoplay'} muted loop playsinline preload="metadata"></video></a>`).join('')}</div>
       <div class="banner-copy"><p class="banner-kicker">The first collection</p><h1>Pajamas for<br>sleeping in.</h1>
         <p>100% silk and 100% cotton pajamas, and cashmere blend knits for winter.</p>
         <a class="btn light" href="#/shop">Shop all pajamas</a></div>
@@ -519,7 +520,7 @@ function drawBag() {
     : `<p class="empty">Your bag is empty.</p>`;
   if (n && !m.hasMask && !m.free && m.sets) $('#bag-lines').insertAdjacentHTML('beforeend', `<div class="bag-add">${addonHTML()}</div>`);
   $('#bag-foot').innerHTML = n ? `${saving ? `<div class="bag-save"><span>Whole bed, 15% off</span><span>−${money(saving)}</span></div>` : ''}${m.giftOff ? `<div class="bag-save"><span>Free gift: eye mask</span><span>−${money(m.giftOff)}</span></div>` : ''}${m.setOff ? `<div class="bag-save"><span>Gift set saving</span><span>−${money(m.setOff)}</span></div>` : ''}<div class="sum"><span>Subtotal</span><span>${money(total)}</span></div>
-    <p>Taxes and shipping are worked out at checkout. 30-day returns.</p><button class="btn wide" id="checkout">Checkout</button>`
+    <p>${toShip <= 0 ? 'Shipping is free. Taxes are worked out at checkout.' : 'Taxes and shipping are worked out at checkout.'} <span class="nb">30-day returns.</span></p><button class="btn wide" id="checkout">Checkout</button>`
     : `<a class="btn wide" href="#/shop">Shop all pajamas</a>`;
 }
 
