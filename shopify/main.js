@@ -552,7 +552,7 @@ function route() {
   }
   const view = name === '' || name === 'quiz' ? views.home : views[name] && name !== 'home' && name !== 'missing' ? views[name] : views.missing;
   $('#app').innerHTML = view(arg);
-  const titles = { '': 'Pajamas for sleeping in', quiz: 'Sleeper quiz', shop: (CATS[arg] || CATS.all).title, p: byId(arg)?.name, about: 'Our story', track: 'Track your order', care: 'Care', wishlist: 'Wishlist', bedding: 'Shop all', returns: 'Returns & refunds', shipping: 'Shipping', terms: 'Terms of service', privacy: 'Privacy', faq: 'FAQ' };
+  const titles = { '': 'Pajamas for sleeping in', quiz: 'Sleeper quiz', shop: (CATS[arg] || CATS.all).title, p: byId(arg)?.name, about: 'Our story', track: 'Track your order', care: 'Care', wishlist: 'Wishlist', bedding: 'Shop all', returns: 'Returns & refunds', shipping: 'Shipping', terms: 'Terms of service', privacy: 'Privacy', faq: 'FAQ', blog: window.SOMNIA_TITLE };
   if (window.SOMNIA_FIRST === undefined) window.SOMNIA_FIRST = 1; else document.title = `${titles[name] || 'Not found'} | Somnia`;
   closeDrawers(true);
   window.scrollTo({ top: 0, behavior: 'instant' });
@@ -851,6 +851,9 @@ function somniaLinks(root) {
   root.querySelectorAll('a[href^="#/"]').forEach(a => { const u = somniaUrl(a.getAttribute('href').slice(2)); if (u) a.setAttribute('href', u); });
 }
 function somniaStart() {
+  const ssr = document.querySelector('#app .ssr');
+  window.SOMNIA_TITLE = document.title.split(' | Somnia')[0];
+  views.blog = () => `<section class="sec tight"><div class="narrow journal">${ssr ? ssr.innerHTML : ''}</div></section>`;   // a journal page is shown as Shopify wrote it
   if (location.hash.startsWith('#/')) { const u = somniaUrl(location.hash.slice(2)); if (u) { history.replaceState(null, '', u); window.SOMNIA_FIRST = 1; } }   // an old #/ link opens at its real address
   somniaLinks(document);
   document.addEventListener('click', e => {

@@ -645,4 +645,20 @@ a.notice:hover u { text-decoration-thickness: 2px; }
 .ssr img { max-width: 100%; height: auto; }
 .country { margin: 0; }
 .country label { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--soft); }
+.journal { margin: 0 auto; padding-top: clamp(20px, 4vw, 56px); font-size: 17px; line-height: 1.7; }
+.journal nav { font-size: 13px; color: var(--soft); margin-bottom: 22px; }
+.journal h1 { font-size: clamp(32px, 4.6vw, 54px); line-height: 1.06; letter-spacing: -.03em; margin: 0 0 14px; }
+.journal h2 { font-size: 24px; letter-spacing: -.01em; margin: 40px 0 10px; }
+.journal h3 { font-size: 18px; margin: 26px 0 6px; }
+.journal p, .journal ul, .journal ol, .journal table { margin: 0 0 16px; }
+.journal ul, .journal ol { padding-left: 22px; list-style: revert; }
+.journal li { margin: 6px 0; }
+.journal a { text-decoration: underline; text-underline-offset: 3px; }
+.journal .fine { font-size: 13px; color: var(--soft); }
+.journal table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.journal th, .journal td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+.journal .posts { list-style: none; padding: 0; }
+.journal .posts li { padding: 22px 0; border-bottom: 1px solid var(--line); }
+.journal .posts a { font-size: 22px; font-weight: 500; text-decoration: none; }
+.journal .posts p { margin: 6px 0 0; color: var(--soft); }
 .country select { max-width: 230px; height: 34px; padding: 0 8px; border: 1px solid var(--line); border-radius: 2px; background: transparent; color: inherit; font: inherit; }
