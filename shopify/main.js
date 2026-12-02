@@ -50,15 +50,15 @@ const P = [
     pitch: 'the least you can wear to bed. the most fun.',
     lede: 'A scoop-neck cami and a low-rise short in 100% silk, in big-spot leopard, with thin straps and a blush pink trim. Made for warm nights and warm sleepers.',
     details: ['Scoop-neck cami with thin straps', 'Low-rise short', 'Blush pink trim at the neckline and waist', 'Model wears size S'] },
-  { id: 'leopard-prowl-set', name: 'Prowling Leopard Cotton Pajama Set', fabric: 'cotton', fabricName: '100% cotton', cat: 'cotton', price: 299, was: 398, colour: 'Ivory', hex: '#efe6d8', img: 'p-prowl-front', video: 'leopard-prowl-set-walk',
+  { id: 'leopard-prowl-set', name: 'Prowling Leopard Silk Pajama Set', fabric: 'silk', fabricName: '100% silk', cat: 'silk', price: 299, was: 398, colour: 'Ivory', hex: '#efe6d8', img: 'p-prowl-front', video: 'leopard-prowl-set-walk',
     gallery: ['p-prowl-side', 'p-prowl-arms', 'p-prowl-hip'],
-    fab: { name: '100% cotton', line: 'A smooth ivory cotton with a soft matte finish, printed with large hand-drawn leopards and finished with dark piping.', care: 'Machine wash cold' },
-    lede: 'A long-sleeve shirt and wide-leg trouser in ivory 100% cotton, with big prowling leopards drawn across it and dark piping at every edge. The grown-up leopard.',
+    fab: { name: '100% silk', line: 'A smooth ivory silk, printed with large hand-drawn leopards and finished with dark piping.', care: 'Machine wash cold, in a bag' },
+    lede: 'A long-sleeve shirt and wide-leg trouser in ivory 100% silk, with big prowling leopards drawn across it and dark piping at every edge. The grown-up leopard.',
     details: ['Shirt with notch collar, chest pocket and dark piping', 'Wide-leg trouser with elastic waist', 'Large prowling leopard print', 'Model wears size S'] },
-  { id: 'big-cat-cami-set', name: 'Big Cat Print Cotton Cami & Trouser Pajama Set', fabric: 'cotton', fabricName: '100% cotton', cat: 'cotton', price: 315, was: 420, colour: 'Ivory', hex: '#f1e8dc', img: 'p-bigcat-front', video: 'big-cat-cami-set-walk',
+  { id: 'big-cat-cami-set', name: 'Big Cat Print Silk Cami & Trouser Pajama Set', fabric: 'silk', fabricName: '100% silk', cat: 'silk', price: 315, was: 420, colour: 'Ivory', hex: '#f1e8dc', img: 'p-bigcat-front', video: 'big-cat-cami-set-walk',
     gallery: ['l-bigcat-sofa', 'p-bigcat-side', 'p-bigcat-arms', 'p-bigcat-hands-back'],
-    fab: { name: '100% cotton', line: 'A smooth ivory cotton with a soft matte finish, printed with oversized hand-painted leopards in black with flecks of cobalt blue.', care: 'Machine wash cold' },
-    lede: 'A loose cami with thin straps and a wide-leg trouser with a deep turned-up cuff, in ivory 100% cotton with oversized painted leopards and a few cobalt-blue spots.',
+    fab: { name: '100% silk', line: 'A smooth ivory silk, printed with oversized hand-painted leopards in black with flecks of cobalt blue.', care: 'Machine wash cold, in a bag' },
+    lede: 'A loose cami with thin straps and a wide-leg trouser with a deep turned-up cuff, in ivory 100% silk with oversized painted leopards and a few cobalt-blue spots.',
     details: ['V-neck cami with thin straps', 'Wide-leg trouser with elastic waist and turned-up cuff', 'Oversized leopard print with cobalt-blue spots', 'Model wears size S'] },
   { id: 'cake-satin-set', name: 'Cake Print Silk Satin Pajama Set', fabric: 'silk', fabricName: '100% silk satin', cat: 'silk', price: 250, was: 312, colour: 'Butter', hex: '#f5ecc0', img: 'p-cake-front', video: 'cake-set-walk',
     gallery: ['p-cake-side', 'p-cake-arms'],
@@ -76,10 +76,10 @@ const P = [
     fab: { name: '100% brushed cotton', line: 'A soft cotton brushed on the surface so it feels warm the moment you put it on, in cream with a knit-style holiday pattern.', care: 'Machine wash cold', feel: 'Soft, brushed, warm', warmth: 4 },
     lede: 'A long-sleeve shirt and wide-leg trouser in brushed cream cotton, banded with gingerbread figures, little green trees and red stitching. For December mornings and matching photos.',
     details: ['Shirt with notch collar and chest pocket', 'Wide-leg trouser with elastic waist and pockets', 'Banded gingerbread and tree pattern', 'Model wears size S'] },
-  { id: 'watercolour-set', name: 'Watercolour Print Cotton Pajama Set', fabric: 'cotton', fabricName: '100% cotton poplin', cat: 'cotton', price: 292, was: 365, colour: 'Watercolour', hex: '#b9c4e6', img: 'p-water-front', video: 'watercolour-set-walk',
+  { id: 'watercolour-set', name: 'Watercolour Print Silk Pajama Set', fabric: 'silk', fabricName: '100% silk', cat: 'silk', price: 292, was: 365, colour: 'Watercolour', hex: '#b9c4e6', img: 'p-water-front', video: 'watercolour-set-walk',
     gallery: ['p-water-side', 'p-water-arms'],
-    fab: { name: '100% cotton poplin', line: 'A crisp, smooth cotton poplin printed with soft washes of blue, green, orange and pink that run into each other like wet paint.', care: 'Machine wash cold' },
-    lede: 'A long-sleeve shirt and wide-leg trouser in crisp cotton, printed like a watercolour: periwinkle, leaf green, orange and pink bleeding into each other. No two panels look the same.',
+    fab: { name: '100% silk', line: 'A smooth silk printed with soft washes of blue, green, orange and pink that run into each other like wet paint.', care: 'Machine wash cold, in a bag' },
+    lede: 'A long-sleeve shirt and wide-leg trouser in 100% silk, printed like a watercolour: periwinkle, leaf green, orange and pink bleeding into each other. No two panels look the same.',
     details: ['Shirt with notch collar, contrast trim and a chest pocket', 'Wide-leg trouser with elastic waist and a piped cuff', 'All-over watercolour print', 'Model wears size S'] },
   { id: 'stripe-couples-set', name: 'His & Hers Striped Cotton Pajama Set', fabric: 'cotton', fabricName: '100% cotton', cat: 'cotton', price: 215, pair: 1, colour: 'Blush & Sand', hex: '#e6cfc0', img: 'p-stripe-front', video: 'stripe-couples-set-walk',
     gallery: ['p-stripe-lean', 'p-stripe-arms', 'p-stripe-straight'],
@@ -279,7 +279,7 @@ function setupReel() {
 }
 
 /* ---------- bestsellers: one set from each fabric, and a tab per fabric ---------- */
-const BEST = ['feather-satin-set', 'forest-check-set', 'leopard-cami-set', 'leopard-prowl-set', 'stripe-couples-set'];   // silk, cotton, silk, cotton, cotton
+const BEST = ['feather-satin-set', 'forest-check-set', 'leopard-cami-set', 'leopard-prowl-set', 'stripe-couples-set'];   // silk, cotton, silk, silk, cotton
 const linenCard = () => `<article class="card">
     <div class="card-media"><a class="card-img" href="#/bedding">${img('l-linen', 'A bed dressed in Somnia linen')}</a></div>
     <div class="card-info"><h3><a href="#/bedding">Linen Bedding</a></h3><span class="card-price">from ${money(BED[2].prices.Twin)}</span></div>
