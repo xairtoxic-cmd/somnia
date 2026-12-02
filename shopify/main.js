@@ -88,7 +88,7 @@ const P = [
     details: ['Two full sets: a shirt and trouser for her, a shirt and trouser for him', 'Notch collar and button front on both shirts', 'Elastic-waist trousers with pockets', '100% cotton', 'Choose her size and his size separately'] },
   { id: 'santa-knit-set', name: 'Santa Leopard Cashmere Blend Knit Holiday Set', fabric: 'cotton', fabricName: 'Cashmere blend knit', cat: 'santa', santa: 1, price: 278, colour: 'Santa leopard', hex: '#8a5a3a', img: 'p-knit-santa-front', video: 'santa-knit-set-walk',
     gallery: ['p-knit-santa-side', 'p-knit-santa-pockets', 'p-knit-santa-arms'],
-    fab: { name: 'Cashmere blend knit', kicker: 'Soft and warm', line: 'A thick, soft cashmere blend knit with the pattern knitted in, not printed: brown leopard spots with a Santa in a red hat tucked between them.', care: 'Hand wash cold or dry clean', feel: 'Soft, thick, warm', warmth: 5 },
+    fab: { name: 'Cashmere blend knit', kicker: 'Soft and warm', line: 'A thick, soft cashmere blend knit with the pattern knitted into the fabric: brown leopard spots with a Santa in a red hat tucked between them.', care: 'Hand wash cold or dry clean', feel: 'Soft, thick, warm', warmth: 5 },
     careLong: 'Hand wash cold with a wool or cashmere detergent, or dry clean. Do not wring: press the water out in a towel, reshape while damp and dry flat, because hanging a wet knit stretches it. Do not bleach or tumble dry.',
     lede: 'The set the campaign is named after. A cropped crew-neck sweater and wide-leg trouser in a brown leopard cashmere blend knit, with small Santa faces in red hats hiding between the spots. Festive from across the room, funny up close.',
     details: ['Cropped crew-neck sweater with wide sleeves', 'Wide-leg trouser with a fold-over waistband and drawstring', 'Leopard and Santa pattern knitted in', 'Cashmere blend knit', 'Model wears size S'] },
@@ -233,7 +233,7 @@ const TRYONS = [['leopard-cami-set', 'tryon-leopard-cami'], ['big-cat-cami-set',
 function tryonHTML() {
   return `<section class="sec tryon">
     <div class="tryon-copy"><p class="eyebrow">Tried on at home</p><h2>See them on</h2>
-      <p>No studio, no runway. Just the set, a bedroom and a phone. Pick your size right under the video.</p>
+      <p>Each set, filmed at home on a phone. Pick your size right under the video.</p>
       <a class="link" href="#/shop">Shop all pajamas</a></div>
     <div class="tryon-row">${TRYONS.map(([id, v]) => { const p = byId(id), c = shade(p, 0); return `<article class="reel live card" data-card="${id}" data-at="0">
       <button class="reel-film" data-tryon aria-label="Play or pause the ${p.name} try-on">
@@ -331,7 +331,7 @@ const views = {
 
     <section class="sec spread">
       <div class="spread-copy"><p class="eyebrow">Checked in</p><h2>Pajamas that leave the room</h2>
-        <p>Down the corridor, into the lift, across the lobby. Sets made to be slept in and good enough to be seen in.</p>
+        <p>Sets made to be slept in, and good enough to wear down the corridor and across the lobby.</p>
         <a class="link" href="#/shop">Shop all pajamas</a></div>
       <div class="spread-pics">
         <a href="#/shop/cotton">${img('l-hotel-cart', 'Two friends in Somnia pajamas riding a brass luggage cart down a hotel corridor')}</a>
@@ -427,7 +427,7 @@ const views = {
         <div class="feature-pic">${img('l-hotel-lobby', 'Two friends in Somnia pajamas wheeling a luggage cart across a checkered lobby floor')}</div>
         <div class="feature-copy"><h2>A small range, on purpose</h2>
           <p>Right now Somnia is ten sets: satin with feather trim in three colours, leopard four ways, a brushed check in two colours, a butter-yellow cake print, a watercolour print, a striped his-and-hers set and a gingerbread set for the holidays, plus a pink toile-print robe with lace cuffs.</p>
-          <p>Our pajamas are 100% premium silk or 100% premium cotton: no polyester, no plastic. Our winter knits are a soft cashmere blend.</p>
+          <p>Our pajamas are 100% premium silk or 100% premium cotton, with no polyester. Our winter knits are a soft cashmere blend.</p>
           <p>Each one is cut loose enough to sleep in and put together enough to answer the door in.</p>
           <p>See them worn on Instagram at <a class="link" href="https://www.instagram.com/somniaafterhours/" target="_blank" rel="noopener">@somniaafterhours</a>.</p>
           <a class="btn" href="#/shop">Shop all pajamas</a></div>
@@ -792,7 +792,7 @@ document.addEventListener('submit', e => {
   const toggle = on => {
     panel.hidden = !on; fab.setAttribute('aria-expanded', on); root.classList.toggle('open', on);
     if (on) {
-      root.querySelector('.chat-status').textContent = open() ? 'Team online now · Mon–Fri 10am–6pm ET' : 'Team offline · Mon–Fri 10am–6pm ET';
+      root.querySelector('.chat-status').textContent = open() ? 'Team online now · Mon to Fri, 10am to 6pm ET' : 'Team offline · Mon to Fri, 10am to 6pm ET';
       if (!log.children.length) say('Hello, and welcome to Somnia. I can track an order, help with a return, or answer questions about shipping, sizing and care. If you would rather talk to a person, just say so.', 'bot');
       if (matchMedia('(min-width: 700px)').matches) input.focus();
     }
