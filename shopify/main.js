@@ -187,6 +187,7 @@ function card(p) {
 }
 
 /* photos and film for the chosen colour, each shown whole at its own shape */
+const ledeOf = p => p.colours ? p.lede.replace(' in cream,', ` in ${shade(p).name.toLowerCase()},`) : p.lede;
 function galleryHTML(p) {
   const c = shade(p), more = c.gallery || [], dim = n => n.startsWith('p-feather-black') ? ' width="900" height="1600"' : ' width="1200" height="1600"';
   return `${c.video ? `<figure class="film"><video src="${VB}${c.video}.mp4" poster="${VB}${c.video}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="${p.name} worn by a model who walks in, poses and walks out"></video>
@@ -367,7 +368,7 @@ const views = {
         <p class="crumb"><a href="#/shop">Shop</a> / <a href="#/shop/${p.cat}">${CATS[p.cat].title}</a></p>
         <h1>${p.name}</h1>
         <p class="price">${priceHTML(p)}${p.was ? ` <em class="off">${offOf(p)}% off</em>` : ''}</p>
-        <p class="lede">${p.colours ? p.lede.replace(' in cream,', ` in ${shade(p).name.toLowerCase()},`) : p.lede}</p>
+        <p class="lede">${ledeOf(p)}</p>
 
         <div class="label">Colour <span id="colour-said">${shade(p).name}</span></div>
         <div class="sw-row">${(p.colours || [shade(p)]).map((c, i) => `<button class="${i === colourAt ? 'on' : ''}" data-colour="${i}" style="background:${c.hex}" aria-label="${c.name}" aria-pressed="${i === colourAt}" title="${c.name}"></button>`).join('')}</div>
@@ -633,6 +634,7 @@ document.addEventListener('click', e => {
     const p = byId($('#add').dataset.id);
     $$('.sw-row button').forEach(b => { b.classList.toggle('on', b === t); b.setAttribute('aria-pressed', b === t); });
     $('#colour-said').textContent = shade(p).name;
+    const l = $('.lede'); if (l) l.textContent = ledeOf(p);
     const g = $('#gallery'); g.innerHTML = galleryHTML(p); g.scrollLeft = 0;
   } else if (t.dataset.usual || t.dataset.fit) {
     $$('button', t.parentElement).forEach(b => { b.classList.toggle('on', b === t); b.setAttribute('aria-pressed', b === t); });
