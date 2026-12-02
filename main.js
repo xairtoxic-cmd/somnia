@@ -135,7 +135,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const INTL = false;   // international orders get the same free-shipping threshold as the US
 const money = n => '$' + n.toFixed(2).replace(/\.00$/, '');
-const img = (n, alt = '', eager) => `<img src="assets/${n}.webp" alt="${alt}" ${eager ? '' : 'loading="lazy"'}>`;
+const img = (n, alt = '', eager, extra = '') => `<img src="assets/${n}.webp" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}${extra}>`;
 const byId = id => P.find(p => p.id === id) || BED.find(p => p.id === id);
 const priceOf = (p, size) => p.prices?.[size] ?? p.price;
 const offOf = p => p.was ? Math.round((1 - p.price / p.was) * 100) : 0;
@@ -184,11 +184,11 @@ function card(p) {
 
 /* photos and film for the chosen colour, each shown whole at its own shape */
 function galleryHTML(p) {
-  const c = shade(p), more = c.gallery || [];
+  const c = shade(p), more = c.gallery || [], dim = n => n.startsWith('p-feather-black') ? ' width="900" height="1600"' : ' width="1200" height="1600"';
   return `${c.video ? `<figure class="film"><video src="assets/video/${c.video}.mp4" poster="assets/video/${c.video}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="${p.name} worn by a model who walks in, poses and walks out"></video>
       <button class="film-btn" data-film aria-label="Pause the film" aria-pressed="false">Pause</button></figure>` : ''}
-    <figure data-zoom="${c.img}">${img(c.img, `${p.name} in ${c.name}`, 1)}</figure>
-    ${more.map(g => `<figure data-zoom="${g}">${img(g, `${p.name} in ${c.name}, another view`)}</figure>`).join('')}`;
+    <figure data-zoom="${c.img}">${img(c.img, `${p.name} in ${c.name}`, 1, dim(c.img))}</figure>
+    ${more.map(g => `<figure data-zoom="${g}">${img(g, `${p.name} in ${c.name}, another view`, 0, dim(g))}</figure>`).join('')}`;
 }
 
 function finderHTML() {
@@ -534,8 +534,10 @@ function closeDrawers(keep) {
   if (!keep && lastFocus) lastFocus.focus?.();
 }
 
+const barColour = () => document.querySelector('meta[name=theme-color]')?.setAttribute('content', document.documentElement.classList.contains('night') ? '#0f0f10' : '#ffffff');
+barColour();
 function setLights(on) {
-  document.documentElement.classList.toggle('night', on);
+  document.documentElement.classList.toggle('night', on); barColour();
   localStorage.setItem('somnia-night', on ? '1' : '0');
   const b = $('#lights'); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Lights on' : 'Lights out');
 }

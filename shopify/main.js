@@ -139,7 +139,7 @@ const money = n => SOMNIA_FMT ? SOMNIA_FMT.format(n).replace(/[.,]00$/, '') : '$
 window.SOMNIA_T = { ship: 55, gift: 450, setOff: 20 };
 if (window.somniaLocalize) somniaLocalize(v => { SOMNIA_T = v; FREE_SHIP = v.ship; });
 document.querySelectorAll('[data-gift-at]').forEach(e => e.textContent = money(SOMNIA_T.gift));
-const img = (n, alt = '', eager) => `<img src="${AB}${n}.webp" alt="${alt}" ${eager ? '' : 'loading="lazy"'}>`;
+const img = (n, alt = '', eager, extra = '') => `<img src="${AB}${n}.webp" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}${extra}>`;
 const byId = id => P.find(p => p.id === id) || BED.find(p => p.id === id);
 const priceOf = (p, size) => p.prices?.[size] ?? p.price;
 const offOf = p => p.was ? Math.round((1 - p.price / p.was) * 100) : 0;
@@ -188,11 +188,11 @@ function card(p) {
 
 /* photos and film for the chosen colour, each shown whole at its own shape */
 function galleryHTML(p) {
-  const c = shade(p), more = c.gallery || [];
+  const c = shade(p), more = c.gallery || [], dim = n => n.startsWith('p-feather-black') ? ' width="900" height="1600"' : ' width="1200" height="1600"';
   return `${c.video ? `<figure class="film"><video src="${VB}${c.video}.mp4" poster="${VB}${c.video}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="${p.name} worn by a model who walks in, poses and walks out"></video>
       <button class="film-btn" data-film aria-label="Pause the film" aria-pressed="false">Pause</button></figure>` : ''}
-    <figure data-zoom="${c.img}">${img(c.img, `${p.name} in ${c.name}`, 1)}</figure>
-    ${more.map(g => `<figure data-zoom="${g}">${img(g, `${p.name} in ${c.name}, another view`)}</figure>`).join('')}`;
+    <figure data-zoom="${c.img}">${img(c.img, `${p.name} in ${c.name}`, 1, dim(c.img))}</figure>
+    ${more.map(g => `<figure data-zoom="${g}">${img(g, `${p.name} in ${c.name}, another view`, 0, dim(g))}</figure>`).join('')}`;
 }
 
 function finderHTML() {
@@ -538,8 +538,10 @@ function closeDrawers(keep) {
   if (!keep && lastFocus) lastFocus.focus?.();
 }
 
+const barColour = () => document.querySelector('meta[name=theme-color]')?.setAttribute('content', document.documentElement.classList.contains('night') ? '#0f0f10' : '#ffffff');
+barColour();
 function setLights(on) {
-  document.documentElement.classList.toggle('night', on);
+  document.documentElement.classList.toggle('night', on); barColour();
   localStorage.setItem('somnia-night', on ? '1' : '0');
   const b = $('#lights'); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Lights on' : 'Lights out');
 }
@@ -880,6 +882,8 @@ function somniaStart() {
   views.blog = () => `<section class="sec tight"><div class="narrow journal">${ssr ? ssr.innerHTML : ''}</div></section>`;   // a journal page is shown as Shopify wrote it
   if (location.hash.startsWith('#/')) { const u = somniaUrl(location.hash.slice(2)); if (u) { history.replaceState(null, '', u); window.SOMNIA_FIRST = 1; } }   // an old #/ link opens at its real address
   somniaLinks(document);
+  // a page change cross-fades where the browser supports it, and is instant otherwise or when motion is reduced
+  const somniaGo = () => { const go = () => { size = null; colourAt = 0; route(); }; if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(go); else go(); };
   document.addEventListener('click', e => {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = e.target.closest('a[href]');
@@ -890,7 +894,7 @@ function somniaStart() {
     e.preventDefault();
     if (url !== location.pathname || location.hash) history.pushState(null, '', url);
     const c = document.querySelector('link[rel=canonical]'); if (c) c.href = location.origin + url;
-    size = null; colourAt = 0; route();
+    somniaGo();
   });
-  window.addEventListener('popstate', () => { size = null; colourAt = 0; route(); });
+  window.addEventListener('popstate', somniaGo);
 }
