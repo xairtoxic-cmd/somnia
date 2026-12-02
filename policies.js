@@ -77,7 +77,7 @@ const POLICIES = {
 
 const FAQS = [
   ['Products', [
-    ['What are your pajamas made from?', 'Everything we sell is 100% silk or 100% cotton. Natural fibres only, no polyester. Silk for the Feather, Leopard Shirt, Leopard Cami and Cake sets and the Toile robe; cotton for the Check, Gingerbread, Watercolour, Striped, Prowling Leopard and Big Cat sets. The exact fabric is listed under Fabric on every product page.'],
+    ['What are your pajamas made from?', 'Our pajama sets are 100% silk or 100% cotton, with no polyester. Silk for the Feather, Leopard Shirt, Leopard Cami and Cake sets and the Toile robe; cotton for the Check, Gingerbread, Watercolour, Striped, Prowling Leopard and Big Cat sets. The three knit lounge sets in the Heard Santa's in town campaign are a cashmere blend. The exact fabric is listed under Fabric on every product page.'],
     ['What is the eye mask made from?', 'Silk, with a ruffled silk edge and a silk-covered elastic strap.'],
     ['How do I pick a size?', 'Our sets are cut relaxed, so take your usual size, or one down for a closer fit. There is a size guide and a size finder next to the size buttons on every product page.'],
   ]],

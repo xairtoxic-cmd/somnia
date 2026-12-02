@@ -299,7 +299,7 @@ const views = {
     <section class="banner">
       <div class="banner-films">${FILMS.slice(0, matchMedia('(max-width: 1000px)').matches ? 1 : 4).map(([id, v], i) => `<a href="#/p/${id}" aria-label="${byId(id).name}"><video data-start="${i * 1.5}" src="assets/video/${v}.mp4" poster="assets/video/${v}.jpg" ${matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : 'autoplay'} muted loop playsinline preload="metadata"></video></a>`).join('')}</div>
       <div class="banner-copy"><p class="banner-kicker">The first collection</p><h1>Pajamas for<br>sleeping in.</h1>
-        <p>100% silk and 100% cotton. Natural fibres only.</p>
+        <p>100% silk and 100% cotton pajamas, and cashmere blend knits for winter.</p>
         <a class="btn light" href="#/shop">Shop all pajamas</a></div>
     </section>
 
@@ -419,7 +419,7 @@ const views = {
         <div class="feature-pic">${img('l-hotel-lobby', 'Two friends in Somnia pajamas wheeling a luggage cart across a checkered lobby floor')}</div>
         <div class="feature-copy"><h2>A small range, on purpose</h2>
           <p>Right now Somnia is ten sets: satin with feather trim in three colours, leopard four ways, a brushed check in two colours, a butter-yellow cake print, a watercolour print, a striped his-and-hers set and a gingerbread set for the holidays, plus a pink toile-print robe with lace cuffs.</p>
-          <p>Everything we sell is 100% premium silk or 100% premium cotton. Natural fibres only: no polyester, no plastic.</p>
+          <p>Our pajamas are 100% premium silk or 100% premium cotton: no polyester, no plastic. Our winter knits are a soft cashmere blend.</p>
           <p>Each one is cut loose enough to sleep in and put together enough to answer the door in.</p>
           <p>See them worn on Instagram at <a class="link" href="https://www.instagram.com/somniaafterhours/" target="_blank" rel="noopener">@somniaafterhours</a>.</p>
           <a class="btn" href="#/shop">Shop all pajamas</a></div>
@@ -742,7 +742,7 @@ document.addEventListener('submit', e => {
     [/\b(discount|code|promo|coupon|sale|offer|free mask|gift set)\b/i, () => 'Most sets are on sale right now, up to 40% off. Add the silk sleep mask to any set and the mask is $20 less, and it is free when the rest of your bag reaches $450.' + btn('#/shop/sale', 'Shop the sale')],
     [/\b(wash|care|iron|dry|shrink)/i, () => 'As a rule: cold wash with like colours, no bleach or softener, and dry out of direct sun. Each set has its own care note on its product page.' + btn('#/care', 'Care guide')],
     [/\b(instagram|insta|ig|social)\b/i, () => 'We are on Instagram at @somniaafterhours.' + btn('https://www.instagram.com/somniaafterhours/', 'Open Instagram', 1)],
-    [/\b(fabric|material|silk|cotton|modal|lyocell|polyester|natural|made (of|from))\b/i, () => 'Everything we sell is 100% silk or 100% cotton. Natural fibres only, no polyester. The exact fabric is listed on every product page, and you can shop by fabric from the menu.' + btn('#/shop', 'Shop all pajamas')],
+    [/\b(fabric|material|silk|cotton|modal|lyocell|polyester|natural|cashmere|knit|made (of|from))\b/i, () => 'Our pajama sets are 100% silk or 100% cotton, with no polyester, and our winter knit sets are a cashmere blend. The exact fabric is listed on every product page, and you can shop by fabric from the menu.' + btn('#/shop', 'Shop all pajamas')],
     [/^(hi|hello|hey|hiya|good (morning|afternoon|evening))\b/i, () => 'Hello. I can track an order, explain returns, or answer questions about shipping, sizing and care. What do you need?'],
     [/\b(thanks|thank you|thx|great|perfect)\b/i, () => 'You are welcome. Anything else?'],
   ];
