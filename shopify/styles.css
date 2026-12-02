@@ -665,6 +665,12 @@ a.notice:hover u { text-decoration-thickness: 2px; }
   .filters a { padding: 9px 0; }
 }
 
+/* ---------- home: journal row ---------- */
+.journal ul { border-top: 1px solid var(--line); }
+.journal li a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); font-size: clamp(16px, 1.6vw, 20px); font-weight: 500; letter-spacing: -.01em; }
+.journal li span { flex: none; font-size: 13px; font-weight: 400; color: var(--soft); letter-spacing: 0; }
+.journal li a:hover span { color: var(--ink); }
+
 
 /* pages Shopify writes itself (policies), shown in the same dress */
 .plain-head { display: flex; justify-content: center; padding: 22px 20px; border-bottom: 1px solid var(--line); }

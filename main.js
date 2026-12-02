@@ -292,6 +292,9 @@ function bestGrid(tab) {
 
 /* ---------- views ---------- */
 const filmFile = v => v + (v === 'feather-set-walk' && matchMedia('(max-width: 700px)').matches ? '-m' : '');   // phones get the lighter copy of the home film
+const JOURNAL = 'https://somniawear.com/blogs/news';
+const GUIDES = { silk: ['how-to-wash-silk-pajamas', 'How to wash silk pajamas'], feather: ['how-to-care-for-feather-trim-pajamas', 'How to care for feather trim pajamas'], knit: ['how-to-wash-a-cashmere-blend-knit', 'How to wash a cashmere blend knit'], cotton: ['silk-vs-cotton-pajamas', 'Silk vs cotton pajamas'], pair: ['matching-pajamas-for-couples', 'Matching pajamas for couples'] };
+const guideOf = p => GUIDES[p.id.startsWith('feather') ? 'feather' : p.santa ? 'knit' : p.pair ? 'pair' : p.fabric];
 const FILMS = [['feather-satin-set', 'feather-set-walk'], ['leopard-shirt-set', 'leopard-shirt-set-walk'], ['forest-check-set', 'check-set-walk-cloud'], ['feather-satin-set', 'feather-set-walk-burgundy']];
 const tileNote = k => { if (k === 'linen') return '9 linens'; const n = P.filter(o => o.cat === k && !o.oneSize).length; return n === 1 ? '1 set' : n + ' sets'; };
 const TILES = [['silk', 'l-feather-bath'], ['cotton', 'l-check-bed']];
@@ -337,6 +340,11 @@ const views = {
     </section>
 
     <section class="sec" id="quiz">${finderHTML()}</section>
+
+    <section class="sec journal">
+      <div class="sec-head"><h2>From the journal</h2><a class="link" href="${JOURNAL}">All guides</a></div>
+      <ul>${[['bridal-pajamas-wedding-morning', 'Bridal pajamas: what to wear on the wedding morning'], ['how-to-choose-pajamas-as-a-gift', 'How to choose pajamas as a gift'], ['silk-vs-cotton-pajamas', 'Silk vs cotton pajamas'], ['how-to-care-for-feather-trim-pajamas', 'How to care for feather trim pajamas']].map(([h, t]) => `<li><a href="${JOURNAL}/${h}">${t}<span aria-hidden="true">Read</span></a></li>`).join('')}</ul>
+    </section>
 
     <section class="statement"><p>Somnia is the Latin word for dreams. We make the things you wear to get there, cut to be slept in and good enough to be seen in.</p>
       <a class="link" href="#/about">Our story</a></section>`;
@@ -392,7 +400,7 @@ const views = {
 
         <details class="acc" open><summary>Details</summary><div><ul>${p.details.map(d => `<li>${d}</li>`).join('')}</ul></div></details>
         <details class="acc"><summary>Fabric</summary><div><p>${f.name}. ${f.line}</p></div></details>
-        <details class="acc"><summary>Care</summary><div><p>${careOf(p)}</p></div></details>
+        <details class="acc"><summary>Care</summary><div><p>${careOf(p)} <a class="link" href="${JOURNAL}/${guideOf(p)[0]}">${guideOf(p)[1]}</a></p></div></details>
         <details class="acc"><summary>Shipping</summary><div><p>${INTL ? 'International orders ship at a flat rate, shown at checkout. Duties and taxes may apply in your country.' : `Complimentary shipping on orders over ${money(FREE_SHIP)}.`} Ships within 10 business days, then 7 to 14 business days to arrive. <a class="link" href="#/shipping">Shipping</a></p></div></details>
         <details class="acc"><summary>Returns</summary><div><p>${p.id === MASK ? '100 days' : '30 days'} from delivery to return it unused, in its original packaging. <a class="link" href="#/returns">Returns & refunds</a></p></div></details>
       </div>
