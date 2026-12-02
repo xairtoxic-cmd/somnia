@@ -643,6 +643,15 @@ a.notice:hover u { text-decoration-thickness: 2px; }
 .santa .santa-kicker { margin: 0 0 8px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--wine); }
 @media (max-width: 700px) { .santa .grid.three { grid-template-columns: repeat(2, 1fr); } }
 
+/* ---------- phones: name over price, and short rows of cards swipe sideways ---------- */
+.grid.five .card-info { flex-direction: column; gap: 2px; }
+@media (max-width: 700px) {
+  .card-info { flex-direction: column; gap: 2px; }
+  .grid.rail, .santa .grid.rail { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); scroll-padding-inline: var(--pad); }
+  .grid.rail::-webkit-scrollbar { display: none; }
+  .grid.rail > * { flex: 0 0 64%; scroll-snap-align: start; }
+}
+
 
 /* pages Shopify writes itself (policies), shown in the same dress */
 .plain-head { display: flex; justify-content: center; padding: 22px 20px; border-bottom: 1px solid var(--line); }

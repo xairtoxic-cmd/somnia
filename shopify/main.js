@@ -313,7 +313,7 @@ const views = {
 
     <section class="sec santa">
       <div class="sec-head"><div><p class="santa-kicker">New campaign</p><h2>Heard Santa's in town.</h2><p>Three new knit sets for December, in a soft cashmere blend.</p></div><a class="link" href="#/shop/santa">Shop the campaign</a></div>
-      <div class="grid three">${P.filter(p => p.santa).map(card).join('')}</div>
+      <div class="grid three rail" role="group" aria-label="The campaign sets">${P.filter(p => p.santa).map(card).join('')}</div>
     </section>
 
     <section class="sec">
@@ -324,7 +324,7 @@ const views = {
     <section class="sec">
       <div class="sec-head"><h2>Bestsellers</h2><a class="link" href="#/shop">Shop all</a></div>
       <div class="tabs" role="tablist" aria-label="Bestsellers by fabric">${[['best', 'Bestsellers'], ['silk', 'Silk'], ['cotton', 'Cotton']].map(([k, t], i) => `<button class="${i ? '' : 'on'}" role="tab" aria-selected="${!i}" data-besttab="${k}">${t}</button>`).join('')}</div>
-      <div class="grid five" id="best-grid">${bestGrid('best')}</div>
+      <div class="grid five rail" id="best-grid" role="group" aria-label="Bestsellers">${bestGrid('best')}</div>
     </section>
 
     ${tryonHTML()}
@@ -401,7 +401,7 @@ const views = {
       </div>
     </section>
 
-    <section class="sec"><div class="sec-head"><h2>You may also like</h2><a class="link" href="#/shop">Shop all</a></div><div class="grid three">${others.map(card).join('')}</div></section>
+    <section class="sec"><div class="sec-head"><h2>You may also like</h2><a class="link" href="#/shop">Shop all</a></div><div class="grid three rail" role="group" aria-label="You may also like">${others.map(card).join('')}</div></section>
 
     <div class="buybar" id="buybar"><span><b>${p.name}</b>${money(p.price)}</span><button class="btn" data-buybar>Add to bag</button></div>`;
   },
