@@ -631,6 +631,10 @@ a.notice:hover u { text-decoration-thickness: 2px; }
 .chat-form button { width: 52px; font-size: 20px; color: var(--ink); }
 @media (max-width: 1000px) { .chat { right: 12px; bottom: 12px; } body:has(.buybar) .chat { bottom: 76px; } }
 
+/* two fabric tiles: silk and cotton */
+.tiles.two { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 1001px) { .tiles.two img { aspect-ratio: 16 / 10; object-position: center 22%; } }
+
 
 /* pages Shopify writes itself (policies), shown in the same dress */
 .plain-head { display: flex; justify-content: center; padding: 22px 20px; border-bottom: 1px solid var(--line); }

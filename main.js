@@ -5,85 +5,80 @@ const SIZES = ['XS', 'S', 'M', 'L', 'XL'];
 
 const FABRICS = {
   silk: {
-    name: 'Washable Silk', kicker: 'Coolest to the touch',
+    name: '100% silk', kicker: 'Coolest to the touch',
     line: 'Fluid mulberry silk with a low, even sheen. It moves heat away from the body and goes in the machine on a cold delicate cycle.',
     feel: 'Fluid, cool', warmth: 2, care: 'Machine wash cold, in a bag',
   },
   cotton: {
-    name: 'Cotton Poplin', kicker: 'Crisp and airy',
+    name: '100% cotton', kicker: 'Crisp and airy',
     line: 'Tightly woven cotton that feels like a good shirt on day one and softens with every wash. Breathes easily on warm nights.',
     feel: 'Crisp, dry', warmth: 3, care: 'Machine wash warm',
-  },
-  jersey: {
-    name: 'Modal Jersey', kicker: 'Softest and stretchiest',
-    line: 'A fine knit with a little give in every direction. The one to reach for when the heating is off and the duvet is on.',
-    feel: 'Soft, stretchy', warmth: 4, care: 'Machine wash cold',
   },
 };
 
 const P = [
-  { id: 'feather-satin-set', name: 'Feather Trim Silk Satin Pajama Set', fabric: 'silk', fabricName: 'Silk satin with feather trim', cat: 'silk', price: 314, was: 524, colour: 'Cream', hex: '#f1e6cf', img: 'p-feather-front',
+  { id: 'feather-satin-set', name: 'Feather Trim Silk Satin Pajama Set', fabric: 'silk', fabricName: '100% silk satin with feather trim', cat: 'silk', price: 314, was: 524, colour: 'Cream', hex: '#f1e6cf', img: 'p-feather-front',
     video: 'feather-set-walk', gallery: ['p-feather-side', 'p-feather-arms'],
     colours: [
       { name: 'Cream', hex: '#f1e6cf', img: 'p-feather-front', video: 'feather-set-walk', gallery: ['l-feather-bath', 'p-feather-side', 'p-feather-arms'] },
       { name: 'Black', hex: '#17161a', img: 'p-feather-black-front', fit: 1, video: 'feather-set-walk-black', filmBg: '#c7bdb5', gallery: ['p-feather-black-side', 'p-feather-black-arms', 'p-feather-black-pockets'] },
       { name: 'Burgundy', hex: '#5a1426', img: 'p-feather-burgundy-front', video: 'feather-set-walk-burgundy', filmBg: '#b2a8a0', gallery: ['p-feather-burgundy-side', 'p-feather-burgundy-arms', 'p-feather-burgundy-pocket'] },
     ],
-    fab: { name: 'Silk satin', line: 'A fluid silk satin with a soft, even sheen, finished with a full feather trim at each cuff and trouser hem.', care: 'Hand wash cold, keep the feathers dry' },
+    fab: { name: '100% silk satin', line: 'A fluid silk satin with a soft, even sheen, finished with a full feather trim at each cuff and trouser hem.', care: 'Hand wash cold, keep the feathers dry' },
     careLong: 'Hand wash cold or dry clean. Keep the feather trim out of water where you can, shake it out and let it air dry, and never tumble dry or iron over the feathers.',
     lede: 'The one for getting ready, staying in and being photographed. An oversized satin shirt and wide-leg trouser in cream, with feather cuffs and feather hems that move when you do.',
     details: ['Oversized shirt with notch lapel collar and covered buttons', 'Dropped shoulder and wide sleeve with feather cuffs', 'Wide-leg trouser with elastic waist and feather hems', 'Model wears size S'] },
-  { id: 'forest-check-set', name: 'Brushed Cotton Check Pajama Set', fabric: 'cotton', fabricName: 'Brushed cotton', cat: 'cotton', price: 236, was: 295, colour: 'Forest', hex: '#4a4a3c', img: 'p-check-front', word: 'check', video: 'forest-check-set-walk',
+  { id: 'forest-check-set', name: 'Brushed Cotton Check Pajama Set', fabric: 'cotton', fabricName: '100% brushed cotton', cat: 'cotton', price: 236, was: 295, colour: 'Forest', hex: '#4a4a3c', img: 'p-check-front', word: 'check', video: 'forest-check-set-walk',
     gallery: ['p-check-side', 'p-check-arms', 'p-check-pockets'],
     colours: [
       { name: 'Forest', hex: '#4a4a3c', img: 'p-check-front', video: 'forest-check-set-walk', gallery: ['l-check-bed', 'p-check-side', 'p-check-arms', 'p-check-pockets'] },
       { name: 'Cloud', hex: '#e9e7e2', img: 'p-check-cloud-front', video: 'check-set-walk-cloud', gallery: ['p-check-cloud-side', 'p-check-cloud-arms', 'p-check-cloud-pockets'] },
     ],
-    fab: { name: 'Brushed cotton', line: 'A soft cotton brushed on the surface so it feels warm the moment you put it on, woven in a fine check.', care: 'Machine wash cold', feel: 'Soft, brushed, warm', warmth: 4 },
+    fab: { name: '100% brushed cotton', line: 'A soft cotton brushed on the surface so it feels warm the moment you put it on, woven in a fine check.', care: 'Machine wash cold', feel: 'Soft, brushed, warm', warmth: 4 },
     pitch: 'for cold nights and slow mornings.',
     lede: 'A long-sleeve shirt and wide-leg trouser in brushed cotton check, with contrast piping and Somnia stitched on the chest. In dark forest green or pale cloud grey.',
     details: ['Oversized shirt with notch collar and contrast piping', 'Wide-leg trouser with pockets', 'Somnia embroidered on the chest and at the waist', 'Model wears size S'] },
-  { id: 'leopard-shirt-set', name: 'Leopard Print Silk Shirt & Shorts Pajama Set', fabric: 'silk', fabricName: 'Printed silk satin', cat: 'silk', price: 246, was: 289, colour: 'Leopard', hex: '#a9773f', img: 'p-leopard-shirt-front', word: 'leopard', video: 'leopard-shirt-set-walk', filmBg: '#bbb6ae',
+  { id: 'leopard-shirt-set', name: 'Leopard Print Silk Shirt & Shorts Pajama Set', fabric: 'silk', fabricName: '100% silk satin', cat: 'silk', price: 246, was: 289, colour: 'Leopard', hex: '#a9773f', img: 'p-leopard-shirt-front', word: 'leopard', video: 'leopard-shirt-set-walk', filmBg: '#bbb6ae',
     gallery: ['p-leopard-shirt-side', 'p-leopard-shirt-arms', 'p-leopard-shirt-hip'],
-    fab: { name: 'Printed silk satin', line: 'A fluid silk satin with a soft sheen, printed all over in a small golden leopard spot.', care: 'Machine wash cold, in a bag' },
+    fab: { name: '100% silk satin', line: 'A fluid silk satin with a soft sheen, printed all over in a small golden leopard spot.', care: 'Machine wash cold, in a bag' },
     pitch: 'a little bit wild. a lot of sleep.',
     lede: 'An oversized long-sleeve shirt with a matching short in small-spot leopard. Buttoned up for bed, thrown over a tee for breakfast.',
     details: ['Oversized long-sleeve shirt with notch collar', 'Matching short with a curved hem', 'Elastic waist', 'Model wears size S'] },
-  { id: 'leopard-cami-set', name: 'Leopard Print Modal Cami & Shorts Pajama Set', fabric: 'jersey', fabricName: 'Stretch modal', cat: 'modal', price: 196, was: 230, colour: 'Leopard', hex: '#c9a57f', img: 'p-leopard-cami-front', word: 'cami', video: 'leopard-cami-set-walk', filmBg: '#b4ab9f',
+  { id: 'leopard-cami-set', name: 'Leopard Print Silk Cami & Shorts Pajama Set', fabric: 'silk', fabricName: '100% silk', cat: 'silk', price: 196, was: 230, colour: 'Leopard', hex: '#c9a57f', img: 'p-leopard-cami-front', word: 'cami', video: 'leopard-cami-set-walk', filmBg: '#b4ab9f',
     gallery: ['l-cami-sofa', 'p-leopard-cami-side', 'l-cami-door-2', 'p-leopard-cami-arms', 'l-cami-pillows', 'p-leopard-cami-hip', 'l-cami-door-1', 'p-leopard-cami-back-hands'],
-    fab: { name: 'Modal jersey', line: 'A fine, soft modal jersey with stretch in every direction, printed in a large leopard spot and trimmed in blush pink.', care: 'Machine wash cold', warmth: 2, feel: 'Soft, stretchy, light' },
+    fab: { name: '100% silk', line: 'A fine, light silk with a soft sheen, printed in a large leopard spot and trimmed in blush pink.', care: 'Machine wash cold, in a bag', warmth: 2, feel: 'Light, smooth, cool' },
     pitch: 'the least you can wear to bed. the most fun.',
-    lede: 'A scoop-neck cami and a low-rise short in big-spot leopard, with thin straps and a blush pink trim. Made for warm nights and warm sleepers.',
+    lede: 'A scoop-neck cami and a low-rise short in 100% silk, in big-spot leopard, with thin straps and a blush pink trim. Made for warm nights and warm sleepers.',
     details: ['Scoop-neck cami with thin straps', 'Low-rise short', 'Blush pink trim at the neckline and waist', 'Model wears size S'] },
-  { id: 'leopard-prowl-set', name: 'Prowling Leopard Lyocell Pajama Set', fabric: 'silk', fabricName: 'Printed lyocell', cat: 'lyocell', price: 299, was: 398, colour: 'Ivory', hex: '#efe6d8', img: 'p-prowl-front', video: 'leopard-prowl-set-walk',
+  { id: 'leopard-prowl-set', name: 'Prowling Leopard Cotton Pajama Set', fabric: 'cotton', fabricName: '100% cotton', cat: 'cotton', price: 299, was: 398, colour: 'Ivory', hex: '#efe6d8', img: 'p-prowl-front', video: 'leopard-prowl-set-walk',
     gallery: ['p-prowl-side', 'p-prowl-arms', 'p-prowl-hip'],
-    fab: { name: 'Lyocell', line: 'A fluid ivory lyocell with a soft matte sheen, printed with large hand-drawn leopards and finished with dark piping.', care: 'Machine wash cold, in a bag' },
-    lede: 'A long-sleeve shirt and wide-leg trouser in ivory lyocell, with big prowling leopards drawn across it and dark piping at every edge. The grown-up leopard.',
+    fab: { name: '100% cotton', line: 'A smooth ivory cotton with a soft matte finish, printed with large hand-drawn leopards and finished with dark piping.', care: 'Machine wash cold' },
+    lede: 'A long-sleeve shirt and wide-leg trouser in ivory 100% cotton, with big prowling leopards drawn across it and dark piping at every edge. The grown-up leopard.',
     details: ['Shirt with notch collar, chest pocket and dark piping', 'Wide-leg trouser with elastic waist', 'Large prowling leopard print', 'Model wears size S'] },
-  { id: 'big-cat-cami-set', name: 'Big Cat Print Lyocell Cami & Trouser Pajama Set', fabric: 'silk', fabricName: 'Printed lyocell', cat: 'lyocell', price: 315, was: 420, colour: 'Ivory', hex: '#f1e8dc', img: 'p-bigcat-front', video: 'big-cat-cami-set-walk',
+  { id: 'big-cat-cami-set', name: 'Big Cat Print Cotton Cami & Trouser Pajama Set', fabric: 'cotton', fabricName: '100% cotton', cat: 'cotton', price: 315, was: 420, colour: 'Ivory', hex: '#f1e8dc', img: 'p-bigcat-front', video: 'big-cat-cami-set-walk',
     gallery: ['l-bigcat-sofa', 'p-bigcat-side', 'p-bigcat-arms', 'p-bigcat-hands-back'],
-    fab: { name: 'Lyocell', line: 'A fluid ivory lyocell with a soft matte sheen, printed with oversized hand-painted leopards in black with flecks of cobalt blue.', care: 'Machine wash cold, in a bag' },
-    lede: 'A loose cami with thin straps and a wide-leg trouser with a deep turned-up cuff, in ivory lyocell with oversized painted leopards and a few cobalt-blue spots.',
+    fab: { name: '100% cotton', line: 'A smooth ivory cotton with a soft matte finish, printed with oversized hand-painted leopards in black with flecks of cobalt blue.', care: 'Machine wash cold' },
+    lede: 'A loose cami with thin straps and a wide-leg trouser with a deep turned-up cuff, in ivory 100% cotton with oversized painted leopards and a few cobalt-blue spots.',
     details: ['V-neck cami with thin straps', 'Wide-leg trouser with elastic waist and turned-up cuff', 'Oversized leopard print with cobalt-blue spots', 'Model wears size S'] },
-  { id: 'cake-satin-set', name: 'Cake Print Silk Satin Pajama Set', fabric: 'silk', fabricName: 'Printed silk satin', cat: 'silk', price: 250, was: 312, colour: 'Butter', hex: '#f5ecc0', img: 'p-cake-front', video: 'cake-set-walk',
+  { id: 'cake-satin-set', name: 'Cake Print Silk Satin Pajama Set', fabric: 'silk', fabricName: '100% silk satin', cat: 'silk', price: 250, was: 312, colour: 'Butter', hex: '#f5ecc0', img: 'p-cake-front', video: 'cake-set-walk',
     gallery: ['p-cake-side', 'p-cake-arms'],
-    fab: { name: 'Printed silk satin', line: 'A fluid silk satin with a soft sheen in pale butter yellow, printed all over with little vintage cakes.', care: 'Machine wash cold, in a bag' },
+    fab: { name: '100% silk satin', line: 'A fluid silk satin with a soft sheen in pale butter yellow, printed all over with little vintage cakes.', care: 'Machine wash cold, in a bag' },
     lede: 'A long-sleeve shirt and wide-leg trouser in butter-yellow satin, covered in heart cakes, cherry cakes and tiered cakes. Pajamas for birthdays, and for every night that should feel like one.',
     details: ['Relaxed shirt with notch collar, piping and cuffed sleeves', 'Wide-leg trouser with elastic waist', 'All-over cake print', 'Model wears size S'] },
-  { id: 'toile-lace-robe', name: 'Toile Print Silk Satin Robe with Lace Trim', fabric: 'silk', fabricName: 'Printed silk satin with lace', cat: 'silk', price: 268, was: 335, colour: 'Rose', hex: '#e56a9c', img: 'p-toile-front', video: 'toile-robe-walk', robe: 1,
+  { id: 'toile-lace-robe', name: 'Toile Print Silk Satin Robe with Lace Trim', fabric: 'silk', fabricName: '100% silk satin with lace trim', cat: 'silk', price: 268, was: 335, colour: 'Rose', hex: '#e56a9c', img: 'p-toile-front', video: 'toile-robe-walk', robe: 1,
     gallery: ['p-toile-side', 'p-toile-arms', 'p-toile-hands-back'],
-    fab: { name: 'Printed silk satin with lace', line: 'A fluid silk satin with a soft sheen in pale pink, printed with a raspberry toile of trees and deer and finished with scalloped lace.', care: 'Hand wash cold or dry clean' },
+    fab: { name: '100% silk satin with lace trim', line: 'A fluid silk satin with a soft sheen in pale pink, printed with a raspberry toile of trees and deer and finished with scalloped lace.', care: 'Hand wash cold or dry clean' },
     careLong: 'Hand wash cold or dry clean. Wash it on its own the first time, keep the lace away from zips and hooks, skip the bleach and fabric softener, and dry flat out of direct sun.',
     lede: 'A mid-calf wrap robe in pale pink satin, printed with a raspberry toile of trees and deer. Lace runs down the front and opens into wide bell cuffs, and the belt ties in a bow.',
     details: ['Wrap front with a lace-trimmed neckline and front edge', 'Wide bell cuffs in scalloped lace', 'Matching printed belt', 'Falls to mid-calf', 'Model wears size S'] },
-  { id: 'gingerbread-set', name: 'Gingerbread Brushed Cotton Holiday Pajama Set', fabric: 'cotton', fabricName: 'Brushed cotton', cat: 'cotton', price: 238, was: 340, colour: 'Cream', hex: '#efe2cf', img: 'p-ginger-front', video: 'gingerbread-set-walk',
+  { id: 'gingerbread-set', name: 'Gingerbread Brushed Cotton Holiday Pajama Set', fabric: 'cotton', fabricName: '100% brushed cotton', cat: 'cotton', price: 238, was: 340, colour: 'Cream', hex: '#efe2cf', img: 'p-ginger-front', video: 'gingerbread-set-walk',
     gallery: ['p-ginger-side', 'p-ginger-arms', 'p-ginger-pockets'],
-    fab: { name: 'Brushed cotton', line: 'A soft cotton brushed on the surface so it feels warm the moment you put it on, in cream with a knit-style holiday pattern.', care: 'Machine wash cold', feel: 'Soft, brushed, warm', warmth: 4 },
+    fab: { name: '100% brushed cotton', line: 'A soft cotton brushed on the surface so it feels warm the moment you put it on, in cream with a knit-style holiday pattern.', care: 'Machine wash cold', feel: 'Soft, brushed, warm', warmth: 4 },
     lede: 'A long-sleeve shirt and wide-leg trouser in brushed cream cotton, banded with gingerbread figures, little green trees and red stitching. For December mornings and matching photos.',
     details: ['Shirt with notch collar and chest pocket', 'Wide-leg trouser with elastic waist and pockets', 'Banded gingerbread and tree pattern', 'Model wears size S'] },
-  { id: 'watercolour-set', name: 'Watercolour Print Cotton Pajama Set', fabric: 'cotton', fabricName: 'Printed cotton poplin', cat: 'cotton', price: 292, was: 365, colour: 'Watercolour', hex: '#b9c4e6', img: 'p-water-front', video: 'watercolour-set-walk',
+  { id: 'watercolour-set', name: 'Watercolour Print Cotton Pajama Set', fabric: 'cotton', fabricName: '100% cotton poplin', cat: 'cotton', price: 292, was: 365, colour: 'Watercolour', hex: '#b9c4e6', img: 'p-water-front', video: 'watercolour-set-walk',
     gallery: ['p-water-side', 'p-water-arms'],
-    fab: { name: 'Cotton poplin', line: 'A crisp, smooth cotton poplin printed with soft washes of blue, green, orange and pink that run into each other like wet paint.', care: 'Machine wash cold' },
+    fab: { name: '100% cotton poplin', line: 'A crisp, smooth cotton poplin printed with soft washes of blue, green, orange and pink that run into each other like wet paint.', care: 'Machine wash cold' },
     lede: 'A long-sleeve shirt and wide-leg trouser in crisp cotton, printed like a watercolour: periwinkle, leaf green, orange and pink bleeding into each other. No two panels look the same.',
     details: ['Shirt with notch collar, contrast trim and a chest pocket', 'Wide-leg trouser with elastic waist and a piped cuff', 'All-over watercolour print', 'Model wears size S'] },
   { id: 'stripe-couples-set', name: 'His & Hers Striped Cotton Pajama Set', fabric: 'cotton', fabricName: '100% cotton', cat: 'cotton', price: 215, pair: 1, colour: 'Blush & Sand', hex: '#e6cfc0', img: 'p-stripe-front', video: 'stripe-couples-set-walk',
@@ -91,8 +86,8 @@ const P = [
     fab: { name: '100% cotton', line: 'Pure cotton with a woven stripe: soft, breathable and easy to wash, and it gets softer every time.', care: 'Machine wash cold' },
     lede: 'Two matching sets in one: hers in cream with a fine blush stripe, his in sand with a brown stripe. Long-sleeve shirts and straight trousers in 100% cotton, sold together as a pair. Pick a size for each of you.',
     details: ['Two full sets: a shirt and trouser for her, a shirt and trouser for him', 'Notch collar and button front on both shirts', 'Elastic-waist trousers with pockets', '100% cotton', 'Choose her size and his size separately'] },
-  { id: 'silk-eye-mask', name: 'Five More Minutes Silk Sleep Mask', fabric: 'silk', fabricName: 'Silk', cat: 'silk', price: 58, was: 68, colour: 'Cream', hex: '#efe3cc', img: 'p-eye-mask', oneSize: 1,
-    fab: { name: 'Silk', line: 'Smooth silk with a soft sheen, cool against the skin and gentle on lashes and hair.', care: 'Hand wash cold' },
+  { id: 'silk-eye-mask', name: 'Five More Minutes Silk Sleep Mask', fabric: 'silk', fabricName: '100% silk', cat: 'silk', price: 58, was: 68, colour: 'Cream', hex: '#efe3cc', img: 'p-eye-mask', oneSize: 1,
+    fab: { name: '100% silk', line: 'Smooth silk with a soft sheen, cool against the skin and gentle on lashes and hair.', care: 'Hand wash cold' },
     careLong: 'Hand wash cold with a mild detergent, press the water out in a towel and dry flat out of direct sun. Do not wring, bleach or tumble dry.',
     lede: 'A cream silk eye mask with a ruffled edge and "Five more minutes" embroidered across the front in soft grey. For lie-ins, naps and long flights.',
     details: ['Ruffled silk edge', '"Five more minutes" embroidered in grey', 'Silk-covered elastic strap', 'One size'] },
@@ -100,15 +95,13 @@ const P = [
 
 const CATS = {
   all: { title: 'Shop All', text: 'Everything from Somnia in one place.' },
-  silk: { title: 'Silk', text: 'Silk satin sets with a soft sheen, and the silk eye mask.' },
-  cotton: { title: 'Cotton', text: 'Brushed cotton sets that feel warm the moment they are on.' },
-  modal: { title: 'Modal', text: 'Soft stretch modal for warm nights.' },
-  lyocell: { title: 'Lyocell', text: 'Fluid lyocell with a matte finish.' },
+  silk: { title: 'Silk', text: '100% silk sets with a soft sheen, the robe and the silk eye mask.' },
+  cotton: { title: 'Cotton', text: '100% cotton sets: brushed for cold nights, crisp for warm ones.' },
   sale: { title: 'Sale', text: 'Pajama sets up to 40% off, while it lasts.' },
 };
 
 const FIND = [
-  { q: 'The Starfish', sub: 'Runs warm. Takes the whole bed.', c: '#f6e27a', pick: 'leopard-cami-set', why: 'A cami and a short in light stretch jersey: as little as possible between you and the cool side of the bed.',
+  { q: 'The Starfish', sub: 'Runs warm. Takes the whole bed.', c: '#f6e27a', pick: 'leopard-cami-set', why: 'A cami and a short in light silk: as little as possible between you and the cool side of the bed.',
     icon: '<path d="M24 5l5.600 12.400 13.400 1.600-9.900 9.300 2.600 13.400L24 35l-11.700 6.700 2.600-13.400L5 19l13.400-1.600z"/>' },
   { q: 'The Burrito', sub: 'Always cold. Fully wrapped.', c: '#cfe3d2', pick: 'forest-check-set', why: 'Brushed cotton, long sleeves and a wide leg. Warm the moment it is on.',
     icon: '<rect x="5" y="15" width="38" height="18" rx="9"/><path d="M15 15v18M33 15v18M21 24h6"/>' },
@@ -263,7 +256,7 @@ function setupReel() {
 }
 
 /* ---------- bestsellers: one set from each fabric, and a tab per fabric ---------- */
-const BEST = ['feather-satin-set', 'forest-check-set', 'leopard-cami-set', 'leopard-prowl-set', 'stripe-couples-set'];   // silk, cotton, modal, lyocell
+const BEST = ['feather-satin-set', 'forest-check-set', 'leopard-cami-set', 'leopard-prowl-set', 'stripe-couples-set'];   // silk, cotton, silk, cotton, cotton
 const linenCard = () => `<article class="card">
     <div class="card-media"><a class="card-img" href="#/bedding">${img('l-linen', 'A bed dressed in Somnia linen')}</a></div>
     <div class="card-info"><h3><a href="#/bedding">Linen Bedding</a></h3><span class="card-price">from ${money(BED[2].prices.Twin)}</span></div>
@@ -277,7 +270,7 @@ function bestGrid(tab) {
 /* ---------- views ---------- */
 const FILMS = [['feather-satin-set', 'feather-set-walk'], ['leopard-shirt-set', 'leopard-shirt-set-walk'], ['forest-check-set', 'check-set-walk-cloud'], ['feather-satin-set', 'feather-set-walk-burgundy']];
 const tileNote = k => { if (k === 'linen') return '9 linens'; const n = P.filter(o => o.cat === k && !o.oneSize).length; return n === 1 ? '1 set' : n + ' sets'; };
-const TILES = [['silk', 'l-feather-bath'], ['cotton', 'l-check-bed'], ['modal', 'l-cami-pillows'], ['lyocell', 'l-bigcat-sofa']];
+const TILES = [['silk', 'l-feather-bath'], ['cotton', 'l-check-bed']];
 const HERO = [['feather-satin-set', 'p-feather-front'], ['leopard-shirt-set', 'p-leopard-shirt-front'], ['forest-check-set', 'p-check-front'], ['leopard-cami-set', 'p-leopard-cami-front']];
 
 const views = {
@@ -287,18 +280,18 @@ const views = {
     <section class="banner">
       <div class="banner-films">${FILMS.slice(0, matchMedia('(max-width: 1000px)').matches ? 1 : 4).map(([id, v], i) => `<a href="#/p/${id}" aria-label="${byId(id).name}"><video data-start="${i * 1.5}" src="assets/video/${v}.mp4" poster="assets/video/${v}.jpg" ${matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : 'autoplay'} muted loop playsinline preload="metadata"></video></a>`).join('')}</div>
       <div class="banner-copy"><p class="banner-kicker">The first collection</p><h1>Pajamas for<br>sleeping in.</h1>
-        <p>Pajama sets in silk, cotton, modal and lyocell.</p>
+        <p>100% silk and 100% cotton. Natural fibres only.</p>
         <a class="btn light" href="#/shop">Shop all pajamas</a></div>
     </section>
 
     <section class="sec">
       <div class="sec-head"><h2>Shop by fabric</h2></div>
-      <div class="tiles">${TILES.map(([k, pic]) => `<a href="#/shop/${k}">${img(pic, CATS[k].title)}<span><b>${CATS[k].title}</b><i>${tileNote(k)}</i></span></a>`).join('')}</div>
+      <div class="tiles two">${TILES.map(([k, pic]) => `<a href="#/shop/${k}">${img(pic, CATS[k].title)}<span><b>${CATS[k].title}</b><i>${tileNote(k)}</i></span></a>`).join('')}</div>
     </section>
 
     <section class="sec">
       <div class="sec-head"><h2>Bestsellers</h2><a class="link" href="#/shop">Shop all</a></div>
-      <div class="tabs" role="tablist" aria-label="Bestsellers by fabric">${[['best', 'One of each'], ['silk', 'Silk'], ['cotton', 'Cotton'], ['modal', 'Modal'], ['lyocell', 'Lyocell']].map(([k, t], i) => `<button class="${i ? '' : 'on'}" role="tab" aria-selected="${!i}" data-besttab="${k}">${t}</button>`).join('')}</div>
+      <div class="tabs" role="tablist" aria-label="Bestsellers by fabric">${[['best', 'Bestsellers'], ['silk', 'Silk'], ['cotton', 'Cotton']].map(([k, t], i) => `<button class="${i ? '' : 'on'}" role="tab" aria-selected="${!i}" data-besttab="${k}">${t}</button>`).join('')}</div>
       <div class="grid five" id="best-grid">${bestGrid('best')}</div>
     </section>
 
@@ -402,7 +395,9 @@ const views = {
         <div class="feature-pic">${img('l-hotel-lobby', 'Two friends in Somnia pajamas wheeling a luggage cart across a checkered lobby floor')}</div>
         <div class="feature-copy"><h2>A small range, on purpose</h2>
           <p>Right now Somnia is ten sets: satin with feather trim in three colours, leopard four ways, a brushed check in two colours, a butter-yellow cake print, a watercolour print, a striped his-and-hers set and a gingerbread set for the holidays, plus a pink toile-print robe with lace cuffs.</p>
+          <p>Everything we sell is 100% premium silk or 100% premium cotton. Natural fibres only: no polyester, no plastic.</p>
           <p>Each one is cut loose enough to sleep in and put together enough to answer the door in.</p>
+          <p>See them worn on Instagram at <a class="link" href="https://www.instagram.com/somniaafterhours/" target="_blank" rel="noopener">@somniaafterhours</a>.</p>
           <a class="btn" href="#/shop">Shop all pajamas</a></div>
       </section>
       <section class="sec"><div class="rules">
@@ -722,7 +717,8 @@ document.addEventListener('submit', e => {
     [/\b(pay|payment|currency|card|paypal|klarna|afterpay|shop pay|apple pay)\b/i, () => 'Prices and checkout are shown in your own currency. The payment options available for your country are listed at checkout before you pay.'],
     [/\b(discount|code|promo|coupon|sale|offer|free mask|gift set)\b/i, () => 'Most sets are on sale right now, up to 40% off. Add the silk sleep mask to any set and the mask is $20 less, and it is free when the rest of your bag reaches $450.' + btn('#/shop/sale', 'Shop the sale')],
     [/\b(wash|care|iron|dry|shrink)/i, () => 'As a rule: cold wash with like colours, no bleach or softener, and dry out of direct sun. Each set has its own care note on its product page.' + btn('#/care', 'Care guide')],
-    [/\b(fabric|material|silk|cotton|modal|lyocell|made (of|from))\b/i, () => 'It depends on the set: silk satin, cotton, stretch modal or lyocell. The exact fabric is listed on every product page, and you can shop by fabric from the menu.' + btn('#/shop', 'Shop all pajamas')],
+    [/\b(instagram|insta|ig|social)\b/i, () => 'We are on Instagram at @somniaafterhours.' + btn('https://www.instagram.com/somniaafterhours/', 'Open Instagram', 1)],
+    [/\b(fabric|material|silk|cotton|modal|lyocell|polyester|natural|made (of|from))\b/i, () => 'Everything we sell is 100% silk or 100% cotton. Natural fibres only, no polyester. The exact fabric is listed on every product page, and you can shop by fabric from the menu.' + btn('#/shop', 'Shop all pajamas')],
     [/^(hi|hello|hey|hiya|good (morning|afternoon|evening))\b/i, () => 'Hello. I can track an order, explain returns, or answer questions about shipping, sizing and care. What do you need?'],
     [/\b(thanks|thank you|thx|great|perfect)\b/i, () => 'You are welcome. Anything else?'],
   ];
