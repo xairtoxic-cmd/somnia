@@ -94,10 +94,10 @@ const P = [
 ];
 
 const CATS = {
-  all: { title: 'Shop All', text: 'Everything from Somnia in one place.' },
-  silk: { title: 'Silk', text: '100% silk sets with a soft sheen, the robe and the silk eye mask.' },
-  cotton: { title: 'Cotton', text: '100% cotton sets: brushed for cold nights, crisp for warm ones.' },
-  sale: { title: 'Sale', text: 'Pajama sets up to 40% off, while it lasts.' },
+  all: { title: 'Shop All', h1: "Women's pajama sets", text: 'Everything from Somnia in one place.' },
+  silk: { title: 'Silk', h1: '100% silk pajamas', text: '100% silk sets with a soft sheen, the robe and the silk eye mask.' },
+  cotton: { title: 'Cotton', h1: '100% cotton pajamas', text: '100% cotton sets: brushed for cold nights, crisp for warm ones.' },
+  sale: { title: 'Sale', h1: 'Pajama sale', text: 'Pajama sets up to 40% off, while it lasts.' },
 };
 
 const FIND = [
@@ -321,7 +321,7 @@ const views = {
     if (!CATS[cat]) cat = 'all';
     const c = CATS[cat];
     return `
-    <section class="page-head"><h1>${c.title}</h1><p>${c.text}</p></section>
+    <section class="page-head"><h1>${c.h1 || c.title}</h1><p>${c.text}</p></section>
     <section class="shop">
       <div class="shop-top">
         <nav class="filters" aria-label="Categories">${Object.entries(CATS).map(([k, v]) => `<a class="${k === cat ? 'on' : ''}" href="#/shop${k === 'all' ? '' : '/' + k}">${k === 'all' ? 'All' : v.title}</a>`).join('')}</nav>
@@ -545,7 +545,7 @@ function setup() {
 }
 
 function route() {
-  let [name = '', arg] = (location.hash || '#/' + (window.SOMNIA_ROUTE || '')).replace(/^#\/?/, '').split('/');
+  let [name = '', arg] = (location.hash.startsWith('#/') ? location.hash : '#/' + somniaHere()).replace(/^#\/?/, '').split('/');
   if (name === 'p' && arg && !byId(arg)) {   // a colour's own listing, e.g. feather-satin-set-black, opens its set on that colour
     const par = P.find(x => x.colours && arg.startsWith(x.id + '-')), i = par ? par.colours.findIndex(c => c.name.toLowerCase() === arg.slice(par.id.length + 1)) : -1;
     if (i > 0) { arg = par.id; colourAt = i; }
@@ -557,6 +557,7 @@ function route() {
   closeDrawers(true);
   window.scrollTo({ top: 0, behavior: 'instant' });
   setup();
+  somniaLinks(document);
   if (name === 'quiz') $('#quiz')?.scrollIntoView({ block: 'start' });
 }
 
@@ -667,6 +668,7 @@ window.addEventListener('hashchange', () => { size = null; colourAt = 0; route()
 
 $('#lights').setAttribute('aria-pressed', document.documentElement.classList.contains('night'));
 drawBag();
+somniaStart();
 route();
 
 
@@ -821,3 +823,47 @@ document.addEventListener('submit', e => {
     });
   }, 250);
 })();
+
+
+/* ================= real addresses =================
+   A view that has a Shopify URL is linked by it (/products/…, /collections/…, /pages/…), and moving between them
+   changes the address without loading a new page. Views with no URL of their own (wishlist, tracking) stay on #/. */
+function somniaPages() { return { about: 'about', faq: 'faq', care: 'pajama-care', shipping: 'shipping', returns: 'returns' }; }
+function somniaUrl(r) {
+  const [n = '', a] = r.split('/'), pg = somniaPages();
+  if (n === '') return '/';
+  if (n === 'p' && a) return '/products/' + a;
+  if (n === 'shop') return '/collections/' + (a && a !== 'all' && CATS[a] ? a : 'pajamas');
+  if (pg[n] && !a) return '/pages/' + pg[n];
+  return null;
+}
+function somniaRouteOf(path) {
+  const pg = somniaPages();
+  let x;
+  if (path === '/') return '';
+  if ((x = path.match(/^\/(?:collections\/[^/]+\/)?products\/([^/]+)\/?$/))) return 'p/' + x[1];
+  if ((x = path.match(/^\/collections(?:\/([^/]+))?\/?$/))) return x[1] && x[1] !== 'all' && CATS[x[1]] ? 'shop/' + x[1] : 'shop';
+  if ((x = path.match(/^\/pages\/([^/]+)\/?$/))) { const k = Object.keys(pg).find(k => pg[k] === x[1]); if (k) return k; }
+  return null;
+}
+function somniaHere() { const r = somniaRouteOf(location.pathname); return r === null ? (window.SOMNIA_ROUTE || '') : r; }
+function somniaLinks(root) {
+  root.querySelectorAll('a[href^="#/"]').forEach(a => { const u = somniaUrl(a.getAttribute('href').slice(2)); if (u) a.setAttribute('href', u); });
+}
+function somniaStart() {
+  if (location.hash.startsWith('#/')) { const u = somniaUrl(location.hash.slice(2)); if (u) { history.replaceState(null, '', u); window.SOMNIA_FIRST = 1; } }   // an old #/ link opens at its real address
+  somniaLinks(document);
+  document.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a[href]');
+    if (!a || a.target === '_blank') return;
+    const h = a.getAttribute('href');
+    const url = h.startsWith('#/') ? somniaUrl(h.slice(2)) : h.startsWith('/') && !h.startsWith('//') && somniaRouteOf(h.split(/[?#]/)[0]) !== null ? h.split(/[?#]/)[0] : null;
+    if (!url) return;
+    e.preventDefault();
+    if (url !== location.pathname || location.hash) history.pushState(null, '', url);
+    const c = document.querySelector('link[rel=canonical]'); if (c) c.href = location.origin + url;
+    size = null; colourAt = 0; route();
+  });
+  window.addEventListener('popstate', () => { size = null; colourAt = 0; route(); });
+}

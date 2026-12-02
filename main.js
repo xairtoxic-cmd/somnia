@@ -94,10 +94,10 @@ const P = [
 ];
 
 const CATS = {
-  all: { title: 'Shop All', text: 'Everything from Somnia in one place.' },
-  silk: { title: 'Silk', text: '100% silk sets with a soft sheen, the robe and the silk eye mask.' },
-  cotton: { title: 'Cotton', text: '100% cotton sets: brushed for cold nights, crisp for warm ones.' },
-  sale: { title: 'Sale', text: 'Pajama sets up to 40% off, while it lasts.' },
+  all: { title: 'Shop All', h1: "Women's pajama sets", text: 'Everything from Somnia in one place.' },
+  silk: { title: 'Silk', h1: '100% silk pajamas', text: '100% silk sets with a soft sheen, the robe and the silk eye mask.' },
+  cotton: { title: 'Cotton', h1: '100% cotton pajamas', text: '100% cotton sets: brushed for cold nights, crisp for warm ones.' },
+  sale: { title: 'Sale', h1: 'Pajama sale', text: 'Pajama sets up to 40% off, while it lasts.' },
 };
 
 const FIND = [
@@ -317,7 +317,7 @@ const views = {
     if (!CATS[cat]) cat = 'all';
     const c = CATS[cat];
     return `
-    <section class="page-head"><h1>${c.title}</h1><p>${c.text}</p></section>
+    <section class="page-head"><h1>${c.h1 || c.title}</h1><p>${c.text}</p></section>
     <section class="shop">
       <div class="shop-top">
         <nav class="filters" aria-label="Categories">${Object.entries(CATS).map(([k, v]) => `<a class="${k === cat ? 'on' : ''}" href="#/shop${k === 'all' ? '' : '/' + k}">${k === 'all' ? 'All' : v.title}</a>`).join('')}</nav>
