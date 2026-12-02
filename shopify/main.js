@@ -367,7 +367,7 @@ const views = {
         <p class="crumb"><a href="#/shop">Shop</a> / <a href="#/shop/${p.cat}">${CATS[p.cat].title}</a></p>
         <h1>${p.name}</h1>
         <p class="price">${priceHTML(p)}${p.was ? ` <em class="off">${offOf(p)}% off</em>` : ''}</p>
-        <p class="lede">${p.lede}</p>
+        <p class="lede">${p.colours ? p.lede.replace(' in cream,', ` in ${shade(p).name.toLowerCase()},`) : p.lede}</p>
 
         <div class="label">Colour <span id="colour-said">${shade(p).name}</span></div>
         <div class="sw-row">${(p.colours || [shade(p)]).map((c, i) => `<button class="${i === colourAt ? 'on' : ''}" data-colour="${i}" style="background:${c.hex}" aria-label="${c.name}" aria-pressed="${i === colourAt}" title="${c.name}"></button>`).join('')}</div>
