@@ -540,7 +540,11 @@ function setup() {
 }
 
 function route() {
-  const [name = '', arg] = location.hash.replace(/^#\/?/, '').split('/');
+  let [name = '', arg] = location.hash.replace(/^#\/?/, '').split('/');
+  if (name === 'p' && arg && !byId(arg)) {   // a colour's own listing, e.g. feather-satin-set-black, opens its set on that colour
+    const par = P.find(x => x.colours && arg.startsWith(x.id + '-')), i = par ? par.colours.findIndex(c => c.name.toLowerCase() === arg.slice(par.id.length + 1)) : -1;
+    if (i > 0) { arg = par.id; colourAt = i; }
+  }
   const view = name === '' || name === 'quiz' ? views.home : views[name] && name !== 'home' && name !== 'missing' ? views[name] : views.missing;
   $('#app').innerHTML = view(arg);
   const titles = { '': 'Pajamas for sleeping in', quiz: 'Sleeper quiz', shop: (CATS[arg] || CATS.all).title, p: byId(arg)?.name, about: 'Our story', track: 'Track your order', care: 'Care', wishlist: 'Wishlist', bedding: 'Shop all', returns: 'Returns & refunds', shipping: 'Shipping', terms: 'Terms of service', privacy: 'Privacy', faq: 'FAQ' };
