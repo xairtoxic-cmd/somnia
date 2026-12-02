@@ -665,3 +665,106 @@ window.addEventListener('hashchange', () => { size = null; colourAt = 0; route()
 $('#lights').setAttribute('aria-pressed', document.documentElement.classList.contains('night'));
 drawBag();
 route();
+
+
+/* ================= tracking by number, and the help chat =================
+   The chat answers from the same facts as the policy pages. It is a scripted assistant, not a live model:
+   when it cannot help, or when someone asks for a person, it hands over to WhatsApp (or email until a number is set). */
+const trackUrl = n => 'https://t.17track.net/en#nums=' + encodeURIComponent(n);
+const cleanTrack = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+const isOrderNo = s => /^#?\s*\d{4,6}$/.test(String(s || '').trim());
+const isTrackNo = s => { const c = cleanTrack(s); return c.length >= 9 && c.length <= 35 && /\d{4}/.test(c); };
+
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'track-form') return;
+  e.preventDefault();
+  const raw = $('#track-no').value, hint = $('#track-hint');
+  if (isOrderNo(raw)) { hint.innerHTML = 'That looks like an order number. Tracking numbers are longer and come in your shipping email. To look up an order by email instead, <a class="link" href="https://somniawear.com/account">sign in here</a>.'; return; }
+  if (!isTrackNo(raw)) { hint.textContent = 'That does not look like a tracking number. Copy it from the shipping email, letters and numbers only.'; return; }
+  hint.textContent = 'Opening live tracking in a new tab.';
+  window.open(trackUrl(cleanTrack(raw)), '_blank', 'noopener');
+});
+
+(function helpChat() {
+  const HOURS = 'Monday to Friday, 10am to 6pm Eastern';
+  const open = () => {
+    try {
+      const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', hour12: false }).formatToParts(new Date());
+      const d = p.find(x => x.type === 'weekday').value, h = +p.find(x => x.type === 'hour').value % 24;
+      return !/Sat|Sun/.test(d) && h >= 10 && h < 18;
+    } catch (e) { return false; }
+  };
+  const wa = typeof WHATSAPP === 'string' ? WHATSAPP.replace(/\D/g, '') : '';
+  const btn = (href, label, ext) => `<a class="chat-btn" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`;
+  const person = (lead = 'Of course.') => {
+    const when = open() ? 'We are online right now.' : `We are offline right now. Our hours are ${HOURS}, and we answer first thing when we are back.`;
+    const busy = 'In busy holiday weeks we are often on at weekends too.';
+    return wa
+      ? `${lead} Message us on WhatsApp and a person on our team will pick it up. ${when} ${busy}${btn('https://wa.me/' + wa + '?text=' + encodeURIComponent('Hi Somnia, I need help with '), 'Chat on WhatsApp', 1)}`
+      : `${lead} Write to us and a person on our team will answer. ${when} ${busy}${btn('mailto:' + SUPPORT, 'Email ' + SUPPORT)}`;
+  };
+  const trackAsk = 'Paste your tracking number here and I will open live tracking for it. It is in the shipping email we send when your order leaves us.<br><br>No shipping email yet? Orders ship within 10 business days. You can also see every order by signing in with your email.' + btn('https://somniawear.com/account', 'See my orders');
+  const INTENTS = [
+    [/\b(human|person|agent|someone|somebody|representative|whats\s?app|real (person|human)|talk to|speak (to|with)|call you|phone)\b/i, person],
+    [/\b(track|tracking|where('?s| is) my|order status|status of|hasn'?t (arrived|come)|not (arrived|received)|didn'?t (arrive|receive)|late|missing|lost)\b/i, () => trackAsk],
+    [/\b(damaged|faulty|broken|defect|wrong item|torn|stain)/i, () => `Sorry about that. Tell us within 14 days of delivery, with your order number and photos, and we will replace or refund it. The return is on us.${btn('mailto:' + SUPPORT, 'Email ' + SUPPORT)}`],
+    [/\b(exchange|swap|wrong size|different size|too (big|small)|doesn'?t fit)\b/i, () => 'You can ask for an exchange within 14 days of delivery. We do not swap item for item: once we have inspected the return, we email you store credit to order the size or colour you want.' + btn('#/returns', 'Returns policy')],
+    [/\b(return|refund|send (it|them|this) back|money back)/i, () => `You have 30 days from delivery to return pajamas, and 100 days for silk eye masks. Items need to be unused, unwashed and in their original packaging.<br><br>To start, write to ${SUPPORT} with your order number and the reason before you send anything. We reply with a return label and instructions. Refunds go to your original payment method once we have inspected the parcel, usually within 5 to 7 days of it arriving.${btn('#/returns', 'Returns policy')}${btn('mailto:' + SUPPORT + '?subject=Return%20request', 'Start a return')}`],
+    [/\b(cancel|change (my |the )?(order|address)|edit (my )?order|wrong address)\b/i, () => 'We can change or cancel an order within 12 hours of it being placed, and only before it ships. After that it cannot be changed, but you can return it when it arrives.<br><br>' + person('If you are inside the 12 hours, reach us straight away.')],
+    [/\b(dut(y|ies)|customs|import|vat|tariff)/i, () => 'We ship worldwide. Your country may charge import duties, taxes or customs fees. Where they apply they are set and collected by your country or the carrier, they are paid by the customer, and they are not included in our prices unless checkout shows them.' + btn('#/shipping', 'Shipping details')],
+    [/\b(ship|shipping|deliver|delivery|how long|arrive|postage|dispatch)/i, () => 'Orders ship within 10 business days, then take another 7 to 14 business days to arrive. Standard shipping is free on orders over $55 USD (about CA$80), worldwide. Under that, the rate for your address is shown at checkout.' + btn('#/shipping', 'Shipping details')],
+    [/\b(size|sizing|fit|measure|measurement)/i, () => 'Our sets are cut relaxed, so take your usual size, or one down for a closer fit. Every product page has a size guide and a size finder next to the size buttons. The His & Hers set lets you pick a size for each of you.'],
+    [/\b(hours|open|closed|working time|weekend|when are you)\b/i, () => `Our team is here ${HOURS}. ${open() ? 'We are online right now.' : 'We are offline right now.'} In busy holiday weeks we are often on at weekends too. I am here any time for tracking, returns and general questions.`],
+    [/\b(pay|payment|currency|card|paypal|klarna|afterpay|shop pay|apple pay)\b/i, () => 'Prices and checkout are shown in your own currency. The payment options available for your country are listed at checkout before you pay.'],
+    [/\b(discount|code|promo|coupon|sale|offer|free mask|gift set)\b/i, () => 'Most sets are on sale right now, up to 40% off. Add the silk sleep mask to any set and the mask is $20 less, and it is free when the rest of your bag reaches $450.' + btn('#/shop/sale', 'Shop the sale')],
+    [/\b(wash|care|iron|dry|shrink)/i, () => 'As a rule: cold wash with like colours, no bleach or softener, and dry out of direct sun. Each set has its own care note on its product page.' + btn('#/care', 'Care guide')],
+    [/\b(fabric|material|silk|cotton|modal|lyocell|made (of|from))\b/i, () => 'It depends on the set: silk satin, cotton, stretch modal or lyocell. The exact fabric is listed on every product page, and you can shop by fabric from the menu.' + btn('#/shop', 'Shop all pajamas')],
+    [/^(hi|hello|hey|hiya|good (morning|afternoon|evening))\b/i, () => 'Hello. I can track an order, explain returns, or answer questions about shipping, sizing and care. What do you need?'],
+    [/\b(thanks|thank you|thx|great|perfect)\b/i, () => 'You are welcome. Anything else?'],
+  ];
+  const STOP = new Set('what your with that this have from does much many when where which there their about would could should will they them then than some here been were into only also very just like want need know tell please'.split(' '));
+  const words = s => s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 3 && !STOP.has(w));
+  const faq = q => {
+    const qs = new Set(words(q)); let best = null, top = 0;
+    for (const [, items] of FAQS) for (const [h, a] of items) { const n = words(h).filter(w => qs.has(w)).length; if (n > top) { top = n; best = a; } }
+    return top >= 2 ? best : null;
+  };
+  let misses = 0;
+  const answer = q => {
+    if (isOrderNo(q) || /\border (number|no\.?|#)|#\s?\d{4,6}\b/i.test(q)) return 'That looks like an order number. To see that order, sign in with the email you ordered with. If you have a tracking number from the shipping email, paste it here and I will track it.' + btn('https://somniawear.com/account', 'See my orders');
+    const t = (q.match(/[A-Za-z0-9][A-Za-z0-9 -]{8,40}/g) || []).map(cleanTrack).find(c => isTrackNo(c) && /\d{6}/.test(c));
+    if (t) return `Here is live tracking for <b>${t}</b>. Tracking can take a day or two to show movement after the shipping email.${btn(trackUrl(t), 'Track ' + t, 1)}`;
+    for (const [re, f] of INTENTS) if (re.test(q)) { misses = 0; return f(); }
+    const a = faq(q); if (a) { misses = 0; return a; }
+    return ++misses > 1 ? person('I do not want to guess at that one, so here is how to reach a person.') : 'I am not sure I have that one. You can ask me about tracking, returns, shipping, sizing or care, or I can put you in touch with a person on our team.';
+  };
+
+  const root = document.createElement('div');
+  root.className = 'chat';
+  root.innerHTML = `<button class="chat-fab" aria-label="Open help chat" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></button>
+    <section class="chat-panel" hidden aria-label="Somnia help">
+      <header><div><b>Somnia help</b><span class="chat-status"></span></div><button class="chat-x" aria-label="Close help chat">×</button></header>
+      <div class="chat-log" aria-live="polite"></div>
+      <div class="chat-chips">${[['Track my order', 'Track my order'], ['Returns', 'How do I return something?'], ['Shipping', 'How long does shipping take?'], ['Sizing', 'How do I pick a size?'], ['Talk to a person', 'I would like to talk to a person']].map(([l, q]) => `<button data-q="${q}">${l}</button>`).join('')}</div>
+      <form class="chat-form"><input aria-label="Type your question" placeholder="Ask a question or paste a tracking number" autocomplete="off" maxlength="300"><button aria-label="Send">→</button></form>
+    </section>`;
+  document.body.appendChild(root);
+  const fab = root.querySelector('.chat-fab'), panel = root.querySelector('.chat-panel'), log = root.querySelector('.chat-log'), input = root.querySelector('input');
+  const say = (html, who) => { const m = document.createElement('div'); m.className = 'chat-msg ' + who; if (who === 'me') m.textContent = html; else m.innerHTML = html; log.appendChild(m); log.scrollTop = log.scrollHeight; };
+  const ask = q => { q = q.trim(); if (!q) return; say(q, 'me'); setTimeout(() => say(answer(q), 'bot'), 350); };
+  const toggle = on => {
+    panel.hidden = !on; fab.setAttribute('aria-expanded', on); root.classList.toggle('open', on);
+    if (on) {
+      root.querySelector('.chat-status').textContent = open() ? 'Team online now · Mon–Fri 10am–6pm ET' : 'Team offline · Mon–Fri 10am–6pm ET';
+      if (!log.children.length) say('Hello, and welcome to Somnia. I can track an order, help with a return, or answer questions about shipping, sizing and care. If you would rather talk to a person, just say so.', 'bot');
+      if (matchMedia('(min-width: 700px)').matches) input.focus();
+    }
+  };
+  fab.addEventListener('click', () => toggle(panel.hidden));
+  root.querySelector('.chat-x').addEventListener('click', () => toggle(false));
+  root.querySelector('.chat-chips').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b) ask(b.dataset.q); });
+  root.querySelector('.chat-form').addEventListener('submit', e => { e.preventDefault(); ask(input.value); input.value = ''; });
+  log.addEventListener('click', e => { if (e.target.closest('a[href^="#/"]') && matchMedia('(max-width: 700px)').matches) toggle(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) toggle(false); });
+  document.addEventListener('click', e => { if (e.target.closest('[data-openchat]')) { e.preventDefault(); toggle(true); } });
+})();

@@ -4,15 +4,22 @@
    SUPPORT is the address customers write to. Leave it empty until there is a real one. */
 
 const SUPPORT = 'hello@somniawear.com';
+/* WhatsApp support number, digits only with the country code (e.g. '14155550123'). Empty = the chat hands over by email. */
+const WHATSAPP = '';
 const reach = () => SUPPORT ? `<a class="link" href="mailto:${SUPPORT}">${SUPPORT}</a>` : 'our support team (address coming soon)';
 
 const POLICIES = {
   track: {
     title: 'Track your order',
-    intro: 'See where your order is, any time. <a class="btn" style="margin-top:22px;display:inline-flex" href="https://somniawear.com/account">Track my order</a>',
+    intro: 'Enter your tracking number to see where your parcel is right now.',
+    extra: `<section class="sec tight trackbox"><div class="narrow">
+      <form id="track-form" class="track-form"><label for="track-no">Tracking number</label>
+        <div class="track-row"><input id="track-no" autocomplete="off" spellcheck="false" placeholder="From your shipping email" required><button class="btn">Track</button></div>
+        <p class="fine" id="track-hint">Your tracking number is in the shipping email we send when your order leaves us.</p></form>
+      <p class="fine">No tracking number yet? <a class="link" href="https://somniawear.com/account">Sign in with your email</a> to see every order and its status, or <a class="link" href="#" data-openchat>ask in the chat</a>.</p></div></section>`,
     sections: [
-      ['How it works', ['Tap Track my order and enter the email address you ordered with.', 'We email you a six-digit code. There is no password to remember.', 'You will see every order you have placed, its status and its tracking link.']],
-      ['From your emails', ['Your order confirmation email has a View your order button that opens the same page.', 'When your order ships you get a second email with the tracking number and a link to the carrier.']],
+      ['Where to find your tracking number', ['When your order ships we email you the tracking number and a link to the carrier.', 'Paste the number in the box above and live tracking opens in a new tab.', 'Your order confirmation email also has a View your order button that shows the status.']],
+      ['Without a tracking number', ['Sign in with the email address you ordered with. We email you a six-digit code, so there is no password to remember.', 'You will see every order you have placed, its status and its tracking link.']],
       ['When to expect it', ['Orders ship within 10 business days, then take another 7 to 14 business days to arrive.', 'Tracking can take a day or two to show movement after you get the shipping email.', 'International parcels can pause at customs. That time is outside our control.']],
       ['Something looks wrong?', [`If tracking has not moved for 7 days, or shows delivered and you cannot find the parcel, write to ${reach()} with your order number.`]],
     ],
@@ -22,7 +29,7 @@ const POLICIES = {
     intro: 'If something is not right, you have 30 days from delivery to send it back. Silk eye masks get 100 days.',
     sections: [
       ['How long you have', ['<b>30 days</b> from the day your order is delivered, for pajamas.', '<b>100 days</b> from delivery for silk eye masks.']],
-      ['What we can take back', ['Items must be unused, unwashed and complete, in their original condition and packaging.', 'We may decline items that show wear, damage or missing parts.', 'Gift sets and whole-bed bundles are returned as a whole. We cannot take back one piece of a set bought at a set price.', 'A free gift goes back with the order it came with.']],
+      ['What we can take back', ['Items must be unused, unwashed and complete, in their original condition and packaging.', 'We may decline items that show wear, damage or missing parts.', 'Gift sets are returned as a whole. We cannot take back one piece of a set bought at a set price.', 'A free gift goes back with the order it came with.']],
       ['How to start a return', [`Write to ${reach()} with your order number and the reason, before you send anything.`, 'We reply with a return label and instructions. Parcels sent back without a request cannot be accepted.', 'Once your parcel arrives we inspect it within 5 to 7 days and email you the outcome.']],
       ['Refunds', ['Approved refunds go back to your original payment method.', 'Your bank or card provider may take a few more days to show it.', 'Original shipping fees are not refunded.']],
       ['Return shipping', ['Return shipping is paid by the customer.', 'If we sent the wrong item, or it arrived damaged or faulty, we cover the return.', 'A return we have to decline is sent back to you at your cost.']],
@@ -86,12 +93,16 @@ const FAQS = [
     ['How do I return something?', `Write to ${reach()} first. We send you a return label and instructions. Items sent back without a request are not accepted.`],
     ['When will I be refunded?', 'We inspect returns within 5 to 7 days of receiving them. Approved refunds go to your original payment method, and your bank may take a few more days.'],
     ['Can I exchange for another size?', 'Yes, within 14 days of delivery. We issue store credit once the return is inspected, and you place a new order in the size you want.'],
-    ['Can I return part of a gift set or a whole-bed bundle?', 'No. Sets bought at a set price are returned as a whole.'],
+    ['Can I return part of a gift set?', 'No. Sets bought at a set price are returned as a whole.'],
   ]],
   ['Offers', [
     ['How does the sale work?', 'Most sets are on sale, up to 40% off. The old price is shown crossed out and the saving is on the badge. You can see them all on the Sale page.'],
     ['How do I get the free eye mask?', 'When the rest of your bag reaches $450, the Five More Minutes Eye Mask is free. The bar at the top of your bag shows how close you are.'],
     ['What is a gift set?', 'Add the eye mask with any pajama set and the mask is $20 less.'],
+  ]],
+  ['Help', [
+    ['How do I reach you?', `Use the chat in the corner of any page, or write to ${reach()}. If you ask the chat for a person, it puts you through to our team.`],
+    ['When is your team available?', 'Monday to Friday, 10am to 6pm Eastern. In busy holiday weeks we are often on at weekends too. The chat can track orders and answer questions at any time.'],
   ]],
   ['Care', [
     ['How do I wash my set?', 'Each set has its own care note under Care on its product page, and they are all listed on the Care page. As a rule: cold wash, like colours, no bleach or softener, and dry out of direct sun.'],
@@ -101,7 +112,7 @@ const FAQS = [
 
 function policyView(key) {
   const p = POLICIES[key];
-  return `<section class="page-head"><h1>${p.title}</h1><p>${p.intro}</p></section>
+  return `<section class="page-head"><h1>${p.title}</h1><p>${p.intro}</p></section>${p.extra || ''}
     <section class="sec tight"><div class="narrow policy">${p.sections.map(([h, items]) => `<h2>${h}</h2><ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>`).join('')}
       <p class="fine">Questions? Write to ${reach()}. See also <a class="link" href="#/faq">FAQ</a>.</p></div></section>`;
 }
