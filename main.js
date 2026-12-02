@@ -186,7 +186,7 @@ function card(p) {
 const ledeOf = p => p.colours ? p.lede.replace(' in cream,', ` in ${shade(p).name.toLowerCase()},`) : p.lede;
 function galleryHTML(p) {
   const c = shade(p), more = c.gallery || [], dim = n => n.startsWith('p-feather-black') ? ' width="900" height="1600"' : ' width="1200" height="1600"';
-  return `${c.video ? `<figure class="film"><video src="assets/video/${c.video}.mp4" poster="assets/video/${c.video}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="${p.name} worn by a model who walks in, poses and walks out"></video>
+  return `${c.video ? `<figure class="film"><video src="assets/video/${c.video}.mp4" poster="assets/video/${c.video}.jpg" autoplay muted loop playsinline preload="metadata" width="720" height="1280" aria-label="${p.name} worn by a model who walks in, poses and walks out"></video>
       <button class="film-btn" data-film aria-label="Pause the film" aria-pressed="false">Pause</button></figure>` : ''}
     <figure data-zoom="${c.img}">${img(c.img, `${p.name} in ${c.name}`, 1, dim(c.img))}</figure>
     ${more.map(g => `<figure data-zoom="${g}">${img(g, `${p.name} in ${c.name}, another view`, 0, dim(g))}</figure>`).join('')}`;
@@ -213,7 +213,7 @@ function reelHTML() {
       <div class="reel-nav"><button data-reelgo="-1" aria-label="Previous film">←</button><span id="reel-count">1 / ${list.length}</span><button data-reelgo="1" aria-label="Next film">→</button></div></div>
     <div class="reel-rail" id="reel">${list.map((p, i) => { const c = shade(p, 0); return `<article class="reel card" data-card="${p.id}" data-at="0" data-i="${i}">
       <button class="reel-film" data-reel aria-label="Play the ${p.name} film">
-        <video src="assets/video/${c.video}.mp4" poster="assets/video/${c.video}.jpg" muted loop playsinline preload="none"></video>
+        <video src="assets/video/${c.video}.mp4" poster="assets/video/${c.video}.jpg" muted loop playsinline preload="none" loading="lazy" width="720" height="1280"></video>
         <span class="reel-no">${String(i + 1).padStart(2, '0')}</span><span class="reel-bar"><i></i></span></button>
       <div class="reel-info">
         <a class="reel-name" href="#/p/${p.id}">${img(c.img, '')}<span><b>${p.name}</b><i>${priceHTML(p)}</i></span></a>
@@ -230,7 +230,7 @@ function tryonHTML() {
       <a class="link" href="#/shop">Shop all pajamas</a></div>
     <div class="tryon-row">${TRYONS.map(([id, v]) => { const p = byId(id), c = shade(p, 0); return `<article class="reel live card" data-card="${id}" data-at="0">
       <button class="reel-film" data-tryon aria-label="Play or pause the ${p.name} try-on">
-        <video src="assets/video/${v}.mp4" poster="assets/video/${v}.jpg" muted loop playsinline preload="none"></video><span class="reel-bar"><i></i></span></button>
+        <video src="assets/video/${v}.mp4" poster="assets/video/${v}.jpg" muted loop playsinline preload="none" loading="lazy" width="720" height="1280"></video><span class="reel-bar"><i></i></span></button>
       <div class="reel-info">
         <a class="reel-name" href="#/p/${p.id}">${img(c.img, '')}<span><b>${p.name}</b><i>${priceHTML(p)}</i></span></a>
         <div class="reel-sizes">${SIZES.map(z => `<button data-quick="${z}" aria-label="Add size ${z} to bag">${z}</button>`).join('')}</div>
