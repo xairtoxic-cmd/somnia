@@ -139,7 +139,10 @@ const money = n => SOMNIA_FMT ? SOMNIA_FMT.format(n).replace(/[.,]00$/, '') : '$
 window.SOMNIA_T = { ship: 55, gift: 450, setOff: 20 };
 if (window.somniaLocalize) somniaLocalize(v => { SOMNIA_T = v; FREE_SHIP = v.ship; });
 document.querySelectorAll('[data-gift-at]').forEach(e => e.textContent = money(SOMNIA_T.gift));
-const img = (n, alt = '', eager, extra = '') => `<img src="${AB}${n}.webp" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}${extra}>`;
+// product and lifestyle photos come in two widths; the browser picks by how wide the photo is drawn
+const wOf = n => n.startsWith('p-feather-black') ? 900 : /^p-feather-(arms|front|side)$/.test(n) ? 768 : 1200;
+const CARD = '(max-width: 700px) 80vw, 33vw', WIDE = '(max-width: 1000px) 100vw, 50vw';
+const img = (n, alt = '', eager, extra = '', sizes = CARD) => `<img src="${AB}${n}.webp"${/^[pl]-/.test(n) ? ` srcset="${AB}${n}-600.webp 600w, ${AB}${n}.webp ${wOf(n)}w" sizes="${sizes}"` : ''} alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}${extra}>`;
 const byId = id => P.find(p => p.id === id) || BED.find(p => p.id === id);
 const priceOf = (p, size) => p.prices?.[size] ?? p.price;
 const offOf = p => p.was ? Math.round((1 - p.price / p.was) * 100) : 0;
@@ -192,8 +195,8 @@ function galleryHTML(p) {
   const c = shade(p), more = c.gallery || [], dim = n => n.startsWith('p-feather-black') ? ' width="900" height="1600"' : ' width="1200" height="1600"';
   return `${c.video ? `<figure class="film"><video src="${VB}${c.video}.mp4" poster="${VB}${c.video}.jpg" autoplay muted loop playsinline preload="metadata" width="720" height="1280" aria-label="${p.name} worn by a model who walks in, poses and walks out"></video>
       <button class="film-btn" data-film aria-label="Pause the film" aria-pressed="false">Pause</button></figure>` : ''}
-    <figure data-zoom="${c.img}">${img(c.img, `${p.name} in ${c.name}`, 1, dim(c.img))}</figure>
-    ${more.map(g => `<figure data-zoom="${g}">${img(g, `${p.name} in ${c.name}, another view`, 0, dim(g))}</figure>`).join('')}`;
+    <figure data-zoom="${c.img}">${img(c.img, `${p.name} in ${c.name}`, 1, dim(c.img), WIDE)}</figure>
+    ${more.map(g => `<figure data-zoom="${g}">${img(g, `${p.name} in ${c.name}, another view`, 0, dim(g), WIDE)}</figure>`).join('')}`;
 }
 
 function finderHTML() {
