@@ -762,3 +762,52 @@ document.addEventListener('submit', e => {
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) toggle(false); });
   document.addEventListener('click', e => { if (e.target.closest('[data-openchat]')) { e.preventDefault(); toggle(true); } });
 })();
+
+
+/* ================= sign-up pop-up: Somnia styling inside the Shopify Forms shadow root ================= */
+(function popStyle() {
+  const IMG = new URL(`assets/l-cami-pillows.webp`, document.baseURI).href;
+  const CSS = `
+:host { --forms-accent-color: var(--ink, #151515) !important; --forms-body-font: normal 400 15px var(--font, Arial, sans-serif) !important; --forms-heading-font: normal 600 30px var(--font, Arial, sans-serif) !important; }
+[class*="_overlayBackground_"] { background: rgba(21, 21, 21, .55) !important; }
+[class*="_formContainer_"] { font-family: var(--font, Arial, sans-serif) !important; background: var(--bg, #fff) !important; color: var(--ink, #151515) !important; border-radius: 4px !important; overflow: hidden !important; box-shadow: 0 30px 90px rgba(0, 0, 0, .35) !important; width: min(400px, calc(100vw - 32px)) !important; max-width: none !important; }
+[class*="_gridItemContent_"] { position: relative; padding: 44px 34px 30px !important; text-align: center; }
+[class*="_formHeader_"]::before { content: 'A welcome gift'; display: block; margin-bottom: 14px; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--soft, #6f6f6f); }
+[class*="_textHeading_"] { font: 600 30px/1.08 var(--font, Arial, sans-serif) !important; letter-spacing: -.02em !important; margin: 0 0 12px !important; color: var(--ink, #151515) !important; }
+[class*="_textBody_"], [class*="_textBody_"] p { font: 400 15px/1.5 var(--font, Arial, sans-serif) !important; color: var(--soft, #6f6f6f) !important; }
+[class*="_formHeader_"] { margin-bottom: 22px !important; }
+[class*="_formFieldContainer_"] { border-radius: 2px !important; }
+[class*="_formInputField_"] { border-radius: 2px !important; font-family: var(--font, Arial, sans-serif) !important; font-size: 16px !important; color: var(--ink, #151515) !important; }
+[class*="_formInputFieldLabel_"] { font-family: var(--font, Arial, sans-serif) !important; color: var(--soft, #6f6f6f) !important; }
+[class*="_formSubmitButton_"] { border-radius: 2px !important; background: var(--btn, #151515) !important; color: var(--btn-ink, #fff) !important; font: 600 12px/1 var(--font, Arial, sans-serif) !important; letter-spacing: .16em !important; text-transform: uppercase !important; padding: 19px 16px !important; transition: opacity .2s; }
+[class*="_formSubmitButton_"]:hover { opacity: .82; }
+[class*="_formDisclaimer_"], [class*="_formDisclaimer_"] p { font: 400 11px/1.5 var(--font, Arial, sans-serif) !important; color: var(--soft, #6f6f6f) !important; margin-top: 14px !important; }
+[class*="_formCloseButton_"] { opacity: .7; }
+[class*="_formCloseButton_"]:hover { opacity: 1; }
+@media (min-width: 760px) {
+  [class*="_formContainer_"] { display: grid !important; grid-template-columns: 300px 380px !important; grid-template-areas: none !important; grid-template-rows: auto !important; width: 680px !important; }
+  [class*="_formContainer_"] > [class*="_gridItem_"]:first-child { grid-area: 1 / 1 / 2 / 2 !important; }
+  [class*="_formContainer_"] > [class*="_gridItemContent_"] { grid-area: 1 / 2 / 2 / 3 !important; }
+  [class*="_formContainer_"] > [class*="_gridItem_"]:first-child { display: block !important; width: auto !important; height: auto !important; min-height: 440px; background: var(--tint, #f6f4f1) url("${IMG}") center / cover no-repeat !important; }
+  [class*="_gridItemContent_"] { display: flex !important; flex-direction: column; justify-content: center; padding: 48px 40px 34px !important; }
+}
+`;
+  let n = 0;
+  const t = setInterval(() => {
+    if (++n > 240) return clearInterval(t);
+    document.querySelectorAll('shopify-forms-embed').forEach(e => {
+      const r = e.shadowRoot;
+      if (!r || r.__somnia) return;
+      try {
+        const s = new CSSStyleSheet();
+        s.replaceSync(CSS);
+        r.adoptedStyleSheets = [...r.adoptedStyleSheets, s];
+      } catch (err) {
+        const el = document.createElement('style');
+        el.textContent = CSS;
+        r.appendChild(el);
+      }
+      r.__somnia = 1;
+    });
+  }, 250);
+})();
