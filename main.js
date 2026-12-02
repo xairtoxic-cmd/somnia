@@ -144,8 +144,9 @@ function toast(text) {
 let colourAt = 0;
 const shade = (p, i = colourAt) => p.colours ? p.colours[i] || p.colours[0] : { name: p.colour, hex: p.hex, img: p.img, video: p.video, gallery: p.gallery || [] };
 
+const studio2 = c => (c.gallery || []).find(g => g.startsWith('p-'));
 function card(p) {
-  const c0 = shade(p, 0), second = (c0.gallery || [])[0];
+  const c0 = shade(p, 0), second = studio2(c0);
   const dots = p.colours
     ? p.colours.map((c, i) => `<button class="${i ? '' : 'on'}" data-cardcolour="${i}" style="background:${c.hex}" aria-label="${c.name}" title="${c.name}"></button>`).join('')
     : `<i style="background:${p.hex}" title="${p.colour}"></i>`;
@@ -305,13 +306,6 @@ const views = {
         <a href="#/shop/cotton">${img('l-hotel-cart', 'Two friends in Somnia pajamas riding a brass luggage cart down a hotel corridor')}</a>
         <a href="#/shop/silk">${img('l-hotel-lobby', 'Two friends in Somnia pajamas wheeling a luggage cart across a checkered lobby floor')}</a>
       </div>
-    </section>
-
-    <section class="feature">
-      <a class="feature-pic" href="#/p/leopard-cami-set">${img('l-cami-sofa', 'The Leopard Cami Set, worn lying on a white sofa')}</a>
-      <div class="feature-copy"><p class="eyebrow">The warm-night set</p><h2>The Leopard Cami Set</h2>
-        <p>${byId('leopard-cami-set').lede}</p>
-        <a class="btn" href="#/p/leopard-cami-set">Shop the set · ${money(byId('leopard-cami-set').price)}</a></div>
     </section>
 
     <section class="sec" id="quiz">${finderHTML()}</section>
@@ -580,7 +574,7 @@ document.addEventListener('click', e => {
     cardEl.dataset.at = i;
     $$('[data-cardcolour]', cardEl).forEach(b => b.classList.toggle('on', b === t));
     $('.card-img > img', cardEl).src = `assets/${c.img}.webp`;
-    const alt = $('.card-alt img', cardEl); if (alt && c.gallery[0]) alt.src = `assets/${c.gallery[0]}.webp`;
+    const alt = $('.card-alt img', cardEl); if (alt && studio2(c)) alt.src = `assets/${studio2(c)}.webp`;
     $('.card-said', cardEl).textContent = c.name;
   } else if ('quickopen' in t.dataset) {
     const cardEl = t.closest('.card'), open = !cardEl.classList.contains('open');
