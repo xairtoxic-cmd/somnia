@@ -86,24 +86,24 @@ const P = [
     fab: { name: '100% cotton', line: 'Pure cotton with a woven stripe: soft, breathable and easy to wash, and it gets softer every time.', care: 'Machine wash cold' },
     lede: 'Two matching sets in one: hers in cream with a fine blush stripe, his in sand with a brown stripe. Long-sleeve shirts and straight trousers in 100% cotton, sold together as a pair. Pick a size for each of you.',
     details: ['Two full sets: a shirt and trouser for her, a shirt and trouser for him', 'Notch collar and button front on both shirts', 'Elastic-waist trousers with pockets', '100% cotton', 'Choose her size and his size separately'] },
-  { id: 'santa-knit-set', name: 'Santa Leopard Cotton Knit Holiday Set', fabric: 'cotton', fabricName: '100% cotton knit', cat: 'cotton', santa: 1, price: 278, colour: 'Santa leopard', hex: '#8a5a3a', img: 'p-knit-santa-front', video: 'santa-knit-set-walk',
+  { id: 'santa-knit-set', name: 'Santa Leopard Cashmere Blend Knit Holiday Set', fabric: 'cotton', fabricName: 'Cashmere blend knit', cat: 'santa', santa: 1, price: 278, colour: 'Santa leopard', hex: '#8a5a3a', img: 'p-knit-santa-front', video: 'santa-knit-set-walk',
     gallery: ['p-knit-santa-side', 'p-knit-santa-pockets', 'p-knit-santa-arms'],
-    fab: { name: '100% cotton knit', line: 'A thick, soft cotton knit with the pattern knitted in, not printed: brown leopard spots with a Santa in a red hat tucked between them.', care: 'Machine wash cold, dry flat', feel: 'Soft, thick, warm', warmth: 4 },
-    careLong: 'Machine wash cold on a gentle cycle, inside out. Reshape while damp and dry flat: hanging a wet knit stretches it. Do not bleach or tumble dry.',
-    lede: 'The set the campaign is named after. A cropped crew-neck sweater and wide-leg trouser in a brown leopard knit, with small Santa faces in red hats hiding between the spots. Festive from across the room, funny up close.',
-    details: ['Cropped crew-neck sweater with wide sleeves', 'Wide-leg trouser with a fold-over waistband and drawstring', 'Leopard and Santa pattern knitted in', '100% cotton knit', 'Model wears size S'] },
-  { id: 'leopard-knit-set', name: 'Leopard Cotton Knit Lounge Set', fabric: 'cotton', fabricName: '100% cotton knit', cat: 'cotton', santa: 1, price: 268, colour: 'Leopard', hex: '#b08a5a', img: 'p-knit-leopard-front', video: 'leopard-knit-set-walk',
+    fab: { name: 'Cashmere blend knit', kicker: 'Soft and warm', line: 'A thick, soft cashmere blend knit with the pattern knitted in, not printed: brown leopard spots with a Santa in a red hat tucked between them.', care: 'Hand wash cold or dry clean', feel: 'Soft, thick, warm', warmth: 5 },
+    careLong: 'Hand wash cold with a wool or cashmere detergent, or dry clean. Do not wring: press the water out in a towel, reshape while damp and dry flat, because hanging a wet knit stretches it. Do not bleach or tumble dry.',
+    lede: 'The set the campaign is named after. A cropped crew-neck sweater and wide-leg trouser in a brown leopard cashmere blend knit, with small Santa faces in red hats hiding between the spots. Festive from across the room, funny up close.',
+    details: ['Cropped crew-neck sweater with wide sleeves', 'Wide-leg trouser with a fold-over waistband and drawstring', 'Leopard and Santa pattern knitted in', 'Cashmere blend knit', 'Model wears size S'] },
+  { id: 'leopard-knit-set', name: 'Leopard Cashmere Blend Knit Lounge Set', fabric: 'cotton', fabricName: 'Cashmere blend knit', cat: 'santa', santa: 1, price: 268, colour: 'Leopard', hex: '#b08a5a', img: 'p-knit-leopard-front', video: 'leopard-knit-set-walk',
     gallery: ['p-knit-leopard-side', 'p-knit-leopard-hips', 'p-knit-leopard-arms'],
-    fab: { name: '100% cotton knit', line: 'A thick, soft cotton knit with a large leopard spot knitted in, in tan and dark brown.', care: 'Machine wash cold, dry flat', feel: 'Soft, thick, warm', warmth: 4 },
-    careLong: 'Machine wash cold on a gentle cycle, inside out. Reshape while damp and dry flat: hanging a wet knit stretches it. Do not bleach or tumble dry.',
-    lede: 'A cropped crew-neck sweater and wide-leg trouser in a tan and brown leopard knit. Warm enough for the sofa in December, good enough to answer the door in.',
-    details: ['Cropped crew-neck sweater with wide sleeves', 'Wide-leg trouser with a fold-over waistband and drawstring', 'Large leopard pattern knitted in', '100% cotton knit', 'Model wears size S'] },
-  { id: 'burgundy-knit-set', name: 'Burgundy Cotton Knit Lounge Set', fabric: 'cotton', fabricName: '100% cotton knit', cat: 'cotton', santa: 1, price: 248, colour: 'Burgundy', hex: '#5a1f2a', img: 'p-knit-burgundy-front', video: 'burgundy-knit-set-walk',
+    fab: { name: 'Cashmere blend knit', kicker: 'Soft and warm', line: 'A thick, soft cashmere blend knit with a large leopard spot knitted in, in tan and dark brown.', care: 'Hand wash cold or dry clean', feel: 'Soft, thick, warm', warmth: 5 },
+    careLong: 'Hand wash cold with a wool or cashmere detergent, or dry clean. Do not wring: press the water out in a towel, reshape while damp and dry flat, because hanging a wet knit stretches it. Do not bleach or tumble dry.',
+    lede: 'A cropped crew-neck sweater and wide-leg trouser in a tan and brown leopard cashmere blend knit. Warm enough for the sofa in December, good enough to answer the door in.',
+    details: ['Cropped crew-neck sweater with wide sleeves', 'Wide-leg trouser with a fold-over waistband and drawstring', 'Large leopard pattern knitted in', 'Cashmere blend knit', 'Model wears size S'] },
+  { id: 'burgundy-knit-set', name: 'Burgundy Cashmere Blend Knit Lounge Set', fabric: 'cotton', fabricName: 'Cashmere blend knit', cat: 'santa', santa: 1, price: 248, colour: 'Burgundy', hex: '#5a1f2a', img: 'p-knit-burgundy-front', video: 'burgundy-knit-set-walk',
     gallery: ['p-knit-burgundy-side', 'p-knit-burgundy-hands-back', 'p-knit-burgundy-arms'],
-    fab: { name: '100% cotton knit', line: 'A thick, soft cotton knit in a deep burgundy, plain so the colour does the work.', care: 'Machine wash cold, dry flat', feel: 'Soft, thick, warm', warmth: 4 },
-    careLong: 'Machine wash cold on a gentle cycle, inside out. Reshape while damp and dry flat: hanging a wet knit stretches it. Do not bleach or tumble dry.',
-    lede: 'A cropped crew-neck sweater and wide-leg trouser in deep burgundy knit. The quiet one of the three: one colour, head to ankle, for the days between the parties.',
-    details: ['Cropped crew-neck sweater with wide sleeves', 'Wide-leg trouser with a fold-over waistband and drawstring', 'Solid burgundy knit', '100% cotton knit', 'Model wears size S'] },
+    fab: { name: 'Cashmere blend knit', kicker: 'Soft and warm', line: 'A thick, soft cashmere blend knit in a deep burgundy, plain so the colour does the work.', care: 'Hand wash cold or dry clean', feel: 'Soft, thick, warm', warmth: 5 },
+    careLong: 'Hand wash cold with a wool or cashmere detergent, or dry clean. Do not wring: press the water out in a towel, reshape while damp and dry flat, because hanging a wet knit stretches it. Do not bleach or tumble dry.',
+    lede: 'A cropped crew-neck sweater and wide-leg trouser in deep burgundy cashmere blend knit. The quiet one of the three: one colour, head to ankle, for the days between the parties.',
+    details: ['Cropped crew-neck sweater with wide sleeves', 'Wide-leg trouser with a fold-over waistband and drawstring', 'Solid burgundy knit', 'Cashmere blend knit', 'Model wears size S'] },
   { id: 'silk-eye-mask', name: 'Five More Minutes Silk Sleep Mask', fabric: 'silk', fabricName: '100% silk', cat: 'silk', price: 58, was: 68, colour: 'Cream', hex: '#efe3cc', img: 'p-eye-mask', oneSize: 1,
     fab: { name: '100% silk', line: 'Smooth silk with a soft sheen, cool against the skin and gentle on lashes and hair.', care: 'Hand wash cold' },
     careLong: 'Hand wash cold with a mild detergent, press the water out in a towel and dry flat out of direct sun. Do not wring, bleach or tumble dry.',
@@ -116,7 +116,7 @@ const CATS = {
   silk: { title: 'Silk', h1: '100% silk pajamas', text: '100% silk sets with a soft sheen, the robe and the silk eye mask.' },
   cotton: { title: 'Cotton', h1: '100% cotton pajamas', text: '100% cotton sets: brushed for cold nights, crisp for warm ones.' },
   sale: { title: 'Sale', h1: 'Pajama sale', text: 'Pajama sets up to 40% off, while it lasts.' },
-  santa: { title: "Santa's in Town", h1: "Heard Santa's in town.", text: 'Three new knit sets for December: a Santa leopard, a leopard and a deep burgundy. 100% cotton knit.' },
+  santa: { title: "Santa's in Town", h1: "Heard Santa's in town.", text: 'Three new knit sets for December: a Santa leopard, a leopard and a deep burgundy, in a soft cashmere blend.' },
 };
 
 const FIND = [
@@ -308,7 +308,7 @@ const views = {
     </section>
 
     <section class="sec santa">
-      <div class="sec-head"><div><p class="santa-kicker">New campaign</p><h2>Heard Santa's in town.</h2><p>Three new knit sets for December, in 100% cotton knit.</p></div><a class="link" href="#/shop/santa">Shop the campaign</a></div>
+      <div class="sec-head"><div><p class="santa-kicker">New campaign</p><h2>Heard Santa's in town.</h2><p>Three new knit sets for December, in a soft cashmere blend.</p></div><a class="link" href="#/shop/santa">Shop the campaign</a></div>
       <div class="grid three">${P.filter(p => p.santa).map(card).join('')}</div>
     </section>
 
