@@ -70,6 +70,12 @@ const P = [
     fab: { name: 'Printed silk satin', line: 'A fluid silk satin with a soft sheen in pale butter yellow, printed all over with little vintage cakes.', care: 'Machine wash cold, in a bag' },
     lede: 'A long-sleeve shirt and wide-leg trouser in butter-yellow satin, covered in heart cakes, cherry cakes and tiered cakes. Pajamas for birthdays, and for every night that should feel like one.',
     details: ['Relaxed shirt with notch collar, piping and cuffed sleeves', 'Wide-leg trouser with elastic waist', 'All-over cake print', 'Model wears size S'] },
+  { id: 'toile-lace-robe', name: 'Toile Print Silk Satin Robe with Lace Trim', fabric: 'silk', fabricName: 'Printed silk satin with lace', cat: 'silk', price: 268, was: 335, colour: 'Rose', hex: '#e56a9c', img: 'p-toile-front', video: 'toile-robe-walk', robe: 1,
+    gallery: ['p-toile-side', 'p-toile-arms', 'p-toile-hands-back'],
+    fab: { name: 'Printed silk satin with lace', line: 'A fluid silk satin with a soft sheen in pale pink, printed with a raspberry toile of trees and deer and finished with scalloped lace.', care: 'Hand wash cold or dry clean' },
+    careLong: 'Hand wash cold or dry clean. Wash it on its own the first time, keep the lace away from zips and hooks, skip the bleach and fabric softener, and dry flat out of direct sun.',
+    lede: 'A mid-calf wrap robe in pale pink satin, printed with a raspberry toile of trees and deer. Lace runs down the front and opens into wide bell cuffs, and the belt ties in a bow.',
+    details: ['Wrap front with a lace-trimmed neckline and front edge', 'Wide bell cuffs in scalloped lace', 'Matching printed belt', 'Falls to mid-calf', 'Model wears size S'] },
   { id: 'gingerbread-set', name: 'Gingerbread Brushed Cotton Holiday Pajama Set', fabric: 'cotton', fabricName: 'Brushed cotton', cat: 'cotton', price: 238, was: 340, colour: 'Cream', hex: '#efe2cf', img: 'p-ginger-front', video: 'gingerbread-set-walk',
     gallery: ['p-ginger-side', 'p-ginger-arms', 'p-ginger-pockets'],
     fab: { name: 'Brushed cotton', line: 'A soft cotton brushed on the surface so it feels warm the moment you put it on, in cream with a knit-style holiday pattern.', care: 'Machine wash cold', feel: 'Soft, brushed, warm', warmth: 4 },
@@ -395,7 +401,7 @@ const views = {
       <section class="feature">
         <div class="feature-pic">${img('l-hotel-lobby', 'Two friends in Somnia pajamas wheeling a luggage cart across a checkered lobby floor')}</div>
         <div class="feature-copy"><h2>A small range, on purpose</h2>
-          <p>Right now Somnia is ten sets: satin with feather trim in three colours, leopard four ways, a brushed check in two colours, a butter-yellow cake print, a watercolour print, a striped his-and-hers set and a gingerbread set for the holidays.</p>
+          <p>Right now Somnia is ten sets: satin with feather trim in three colours, leopard four ways, a brushed check in two colours, a butter-yellow cake print, a watercolour print, a striped his-and-hers set and a gingerbread set for the holidays, plus a pink toile-print robe with lace cuffs.</p>
           <p>Each one is cut loose enough to sleep in and put together enough to answer the door in.</p>
           <a class="btn" href="#/shop">Shop all pajamas</a></div>
       </section>
