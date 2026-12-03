@@ -670,3 +670,46 @@ a.notice:hover u { text-decoration-thickness: 2px; }
 .journal li a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); font-size: clamp(16px, 1.6vw, 20px); font-weight: 500; letter-spacing: -.01em; }
 .journal li span { flex: none; font-size: 13px; font-weight: 400; color: var(--soft); letter-spacing: 0; }
 .journal li a:hover span { color: var(--ink); }
+
+/* ---------- v62: warmer look. Cream ground, serif headings, rounded photographs, pill buttons, burgundy footer. ---------- */
+:root { --serif: 'Newsreader', 'Iowan Old Style', Georgia, serif; --r: 16px; }
+:root:not(.night) { --bg: #fbf9f4; --ink: #2a1a1c; --soft: #766967; --line: #e5dfd3; --tint: #f1ede4; --btn: #4f0617; --btn-ink: #fbf9f4; }
+
+h1, h2, .card-info h3, .finder-a h3, .tiles b, .statement p, .journal li a, .foot-cols h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.015em; }
+.hero-copy h1, .banner-copy h1, .page-head h1, .info h1, .tryon-copy h2, .spread-copy h2 { letter-spacing: -.02em; }
+.banner-copy h1 { line-height: 1; }
+.statement p { line-height: 1.2; max-width: 28ch; }
+.tiles b { font-size: 26px; }
+.journal li a { font-size: clamp(18px, 1.8vw, 23px); }
+.card-info h3 { font-size: 18px; line-height: 1.25; }
+.grid.five .card-info h3 { font-size: 17px; }
+
+.notice { background: #4f0617; color: #fbf9f4; }
+
+.btn { min-height: 48px; padding: 0 30px; border-radius: 999px; font-size: 12.5px; letter-spacing: .09em; text-transform: uppercase; }
+.sizes button, .chips button, .tabs button, .quick button, .reel-sizes button, .addon button, .gift-claim, .bed-tools button, .chat-btn, .film-btn, .toast { border-radius: 999px; }
+.buy .wish { border-radius: 50%; }
+.track-row input { border-radius: 999px; padding: 0 22px; }
+.quick { border-radius: 12px; }
+.bed-designs button { border-radius: 10px; }
+.tag.sale { left: 10px; top: 10px; padding: 4px 11px; border-radius: 999px; }
+
+.card-media, .card-img, .tiles a, .spread-pics a, .reel-film, .finder-a, .hero-strip a { border-radius: var(--r); }
+.feature { border-radius: var(--r); overflow: hidden; margin-left: var(--pad); margin-right: var(--pad); }
+
+.banner { margin: 10px 10px 0; border-radius: 22px; }
+.banner-copy { text-align: center; }
+.banner::after { inset: 28% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.62)); }
+.banner-copy h1 + p { margin-left: auto; margin-right: auto; }
+
+.foot { --bg: #4f0617; --ink: #fbf5ea; --soft: #dcc3c6; --line: rgba(255,255,255,.24); --logo: #fbf5ea; background: var(--bg); color: var(--ink); border-top: 0; }
+.foot-news h2 { font-size: 28px; }
+.foot-cols h3 { font-size: 19px; text-transform: none; color: var(--ink); }
+.foot-news form button { font-size: 12px; letter-spacing: .09em; text-transform: uppercase; }
+
+@media (max-width: 700px) {
+  .banner { margin: 8px 8px 0; border-radius: 18px; }
+  .card-info h3, .grid.five .card-info h3 { font-size: 16px; }
+  :root { --r: 12px; }
+}
+.chat-fab { box-shadow: 0 0 0 1px rgba(255,255,255,.4), 0 8px 28px rgba(0,0,0,.22); }
