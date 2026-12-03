@@ -740,3 +740,13 @@ h1, h2, .card-info h3, .finder-a h3, .tiles b, .statement p, .journal li a, .foo
   .chat-fab span { display: none; }
   .chat-panel { border-radius: 22px; }
 }
+
+/* ---------- v64: customer reviews (Judge.me) under the product, and the rating line under the product name ---------- */
+.reviews { padding: 56px var(--pad) 64px; border-top: 1px solid var(--line); font-family: var(--font); color: var(--ink); }
+.reviews[hidden] { display: none; }
+.reviews > div { max-width: 1100px; margin: 0 auto; }
+.reviews .jdgm-rev-widg__title { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3vw, 34px); letter-spacing: -.015em; }
+.reviews .jdgm-star { color: #4f0617 !important; }
+.night .reviews .jdgm-star { color: #e9c9a8 !important; }
+.rev-badge { display: block; margin-top: 8px; font-size: 13.5px; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; }
+.rev-badge:hover { color: var(--ink); }

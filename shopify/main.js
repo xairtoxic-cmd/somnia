@@ -864,6 +864,43 @@ document.addEventListener('submit', e => {
   }, 250);
 })();
 
+/* ================= customer reviews (Judge.me) =================
+   Shopify draws the Judge.me widget for the product the page was opened on; the layout hands it over in #somnia-reviews.
+   It is shown under the product only when there is at least one review. Moving to another product without a reload
+   fetches that product's widget from its own page. */
+(function reviews() {
+  const box = document.getElementById('somnia-reviews'), app = document.getElementById('app');
+  if (!box || !app) return;
+  app.after(box);
+  const here = () => (location.pathname.match(/^\/products\/([^/?#]+)/) || [])[1];
+  const paint = () => {
+    const h = here(), mine = !!h && box.dataset.handle === h, w = box.querySelector('.jdgm-rev-widg'), has = !!box.querySelector('.jdgm-rev');
+    box.hidden = !(mine && has);
+    document.querySelectorAll('.rev-badge').forEach(n => n.remove());
+    const n = w ? +w.dataset.numberOfReviews : 0, avg = w ? parseFloat(w.dataset.averageRating) : 0, t = document.querySelector('.info h1');
+    if (mine && has && n && avg && t) {
+      const b = document.createElement('button');
+      b.className = 'rev-badge'; b.type = 'button';
+      b.textContent = `★ ${avg.toFixed(1)} · ${n} review${n > 1 ? 's' : ''}`;
+      b.addEventListener('click', () => box.scrollIntoView({ behavior: 'smooth' }));
+      t.after(b);
+    }
+  };
+  const load = async h => {
+    try {
+      const d = new DOMParser().parseFromString(await (await fetch('/products/' + h)).text(), 'text/html'), nb = d.getElementById('somnia-reviews');
+      if (!nb || here() !== h) return;
+      box.innerHTML = nb.innerHTML; box.dataset.handle = h;
+      if (window.jdgm && typeof jdgm.customWidgetRecheck === 'function') jdgm.customWidgetRecheck();
+      paint();
+    } catch (e) {}
+  };
+  const sync = () => { paint(); const h = here(); if (h && box.dataset.handle !== h) load(h); };
+  new MutationObserver(paint).observe(box, { childList: true, subtree: true });
+  new MutationObserver(sync).observe(app, { childList: true });
+  sync();
+})();
+
 
 /* ================= real addresses =================
    A view that has a Shopify URL is linked by it (/products/…, /collections/…, /pages/…), and moving between them
