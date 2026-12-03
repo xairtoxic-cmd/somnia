@@ -713,3 +713,30 @@ h1, h2, .card-info h3, .finder-a h3, .tiles b, .statement p, .journal li a, .foo
   :root { --r: 12px; }
 }
 .chat-fab { box-shadow: 0 0 0 1px rgba(255,255,255,.4), 0 8px 28px rgba(0,0,0,.22); }
+
+/* ---------- v63: help desk panel. Burgundy rounded panel, centred title, white message pill, labelled launcher. ---------- */
+.chat-fab { display: inline-flex; align-items: center; justify-content: center; gap: 9px; width: auto; height: 52px; padding: 0 22px 0 18px; border-radius: 999px; background: #4f0617; color: #fbf5ea; font-size: 12.5px; font-weight: 500; letter-spacing: .09em; text-transform: uppercase; }
+.chat-panel { width: min(400px, calc(100vw - 24px)); height: min(640px, calc(100dvh - 40px)); background: linear-gradient(165deg, #6b1429, #4f0617 55%, #3c0411); color: #fbf5ea; border: 0; border-radius: 28px; }
+.chat-panel header { position: relative; justify-content: center; padding: 34px 64px 12px; background: none; color: inherit; text-align: center; }
+.chat-panel header b { font-family: var(--serif); font-size: 27px; font-weight: 400; letter-spacing: -.015em; line-height: 1.1; }
+.chat-status { margin-top: 8px; opacity: .8; }
+.chat-x { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: #4f0617; font-size: 26px; }
+.chat-log { padding: 14px 18px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.35) transparent; }
+.chat-msg.bot { background: rgba(255,255,255,.13); color: #fbf5ea; }
+.chat-msg.me { background: #fbf5ea; color: #4f0617; }
+.chat-msg a.link { color: inherit; }
+.chat-btn { background: #fbf5ea; color: #4f0617; border-color: #fbf5ea; }
+.chat-btn:hover { background: #fff; color: #4f0617; }
+.chat-chips { flex-wrap: wrap; overflow: visible; padding: 4px 18px 14px; }
+.chat-chips button { color: #fbf5ea; border-color: rgba(255,255,255,.45); }
+.chat-chips button:hover { border-color: #fff; background: rgba(255,255,255,.1); }
+.chat-form { margin: 0 16px 16px; background: #fff; border: 0; border-radius: 999px; overflow: hidden; }
+.chat-form:focus-within { box-shadow: 0 0 0 2px #fbf5ea, 0 0 0 4px rgba(79,6,23,.6); }
+.chat-form input { padding: 0 6px 0 22px; color: #2a1a1c; }
+.chat-form input::placeholder { color: #766967; opacity: 1; }
+.chat-form button { color: #4f0617; }
+@media (max-width: 700px) {
+  .chat-fab { width: 52px; padding: 0; }
+  .chat-fab span { display: none; }
+  .chat-panel { border-radius: 22px; }
+}

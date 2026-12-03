@@ -781,12 +781,12 @@ document.addEventListener('submit', e => {
 
   const root = document.createElement('div');
   root.className = 'chat';
-  root.innerHTML = `<button class="chat-fab" aria-label="Open help chat" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></button>
+  root.innerHTML = `<button class="chat-fab" aria-label="Open help chat" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Help</span></button>
     <section class="chat-panel" hidden aria-label="Somnia help">
-      <header><div><b>Somnia help</b><span class="chat-status"></span></div><button class="chat-x" aria-label="Close help chat">×</button></header>
+      <header><div><b>How can we help?</b><span class="chat-status"></span></div><button class="chat-x" aria-label="Close help chat">×</button></header>
       <div class="chat-log" aria-live="polite"></div>
       <div class="chat-chips">${[['Track my order', 'Track my order'], ['Returns', 'How do I return something?'], ['Shipping', 'How long does shipping take?'], ['Sizing', 'How do I pick a size?'], ['Talk to a person', 'I would like to talk to a person']].map(([l, q]) => `<button data-q="${q}">${l}</button>`).join('')}</div>
-      <form class="chat-form"><input aria-label="Type your question" placeholder="Ask a question or paste a tracking number" autocomplete="off" maxlength="300"><button aria-label="Send">→</button></form>
+      <form class="chat-form"><input aria-label="Type your question" placeholder="Send us a message" autocomplete="off" maxlength="300"><button aria-label="Send">→</button></form>
     </section>`;
   document.body.appendChild(root);
   const fab = root.querySelector('.chat-fab'), panel = root.querySelector('.chat-panel'), log = root.querySelector('.chat-log'), input = root.querySelector('input');
