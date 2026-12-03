@@ -745,11 +745,9 @@ h1, h2, .card-info h3, .finder-a h3, .tiles b, .statement p, .journal li a, .foo
 .reviews { padding: 56px var(--pad) 64px; border-top: 1px solid var(--line); font-family: var(--font); color: var(--ink); }
 .reviews[hidden] { display: none; }
 .reviews > div { max-width: 1100px; margin: 0 auto; }
-.reviews .jdgm-rev-widg__title { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3vw, 34px); letter-spacing: -.015em; }
-.reviews .jdgm-star { color: #4f0617 !important; }
-.night .reviews .jdgm-star { color: #e9c9a8 !important; }
-.rev-badge { display: block; margin-top: 8px; font-size: 13.5px; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; }
-.rev-badge:hover { color: var(--ink); }
+.reviews .jm-review-widget { --jm-review-widget-star-and-histogram-color: #4f0617 !important; --jm-review-widget-button-color: #4f0617 !important; --jm-review-widget-form-button-color: #4f0617 !important; --jm-widget-primary-color: #4f0617 !important; --jm-review-widget-text-color: #2a1a1c !important; font-family: var(--font); }
+.reviews .jm-review-widget-minimal-header__title { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3vw, 34px); letter-spacing: -.015em; }
+.reviews .jm-button { border-radius: 999px; }
 
 
 /* pages Shopify writes itself (policies), shown in the same dress */

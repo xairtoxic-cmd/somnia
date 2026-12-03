@@ -868,24 +868,18 @@ document.addEventListener('submit', e => {
   app.after(box);
   const here = () => (location.pathname.match(/^\/products\/([^/?#]+)/) || [])[1];
   const paint = () => {
-    const h = here(), mine = !!h && box.dataset.handle === h, w = box.querySelector('.jdgm-rev-widg'), has = !!box.querySelector('.jdgm-rev');
-    box.hidden = !(mine && has);
-    document.querySelectorAll('.rev-badge').forEach(n => n.remove());
-    const n = w ? +w.dataset.numberOfReviews : 0, avg = w ? parseFloat(w.dataset.averageRating) : 0, t = document.querySelector('.info h1');
-    if (mine && has && n && avg && t) {
-      const b = document.createElement('button');
-      b.className = 'rev-badge'; b.type = 'button';
-      b.textContent = `★ ${avg.toFixed(1)} · ${n} review${n > 1 ? 's' : ''}`;
-      b.addEventListener('click', () => box.scrollIntoView({ behavior: 'smooth' }));
-      t.after(b);
-    }
+    const h = here(), mine = !!h && box.dataset.handle === h;
+    // Judge.me marks a product without reviews with .jm-no-reviews-state once its widget has drawn
+    box.hidden = !(mine && box.querySelector('[data-widget-container]') && !box.querySelector('.jm-no-reviews-state'));
   };
   const load = async h => {
     try {
       const d = new DOMParser().parseFromString(await (await fetch('/products/' + h)).text(), 'text/html'), nb = d.getElementById('somnia-reviews');
       if (!nb || here() !== h) return;
       box.innerHTML = nb.innerHTML; box.dataset.handle = h;
-      if (window.jdgm && typeof jdgm.customWidgetRecheck === 'function') jdgm.customWidgetRecheck();
+      // the widget is drawn by Judge.me's module script, which only runs once per load, so it is loaded again for the new markup
+      const js = document.querySelector('script[src*="review_widget.js"]');
+      if (js) import(js.src.split('?')[0] + '?r=' + Date.now()).catch(() => {});
       paint();
     } catch (e) {}
   };
