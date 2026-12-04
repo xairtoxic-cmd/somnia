@@ -96,7 +96,7 @@ const FAQS = [
     ['Can I return part of a gift set?', 'No. Sets bought at a set price are returned as a whole.'],
   ]],
   ['Offers', [
-    ['How does the sale work?', 'Most sets are on sale, up to 40% off. The old price is shown crossed out and the saving is on the badge. You can see them all on the Sale page.'],
+    ['How does the sale work?', 'Every set is on sale at 30% off. The old price is shown crossed out and the saving is on the badge. You can see them all on the Sale page.'],
     ['How do I get the free eye mask?', 'When the rest of your bag reaches $450, the Five More Minutes Eye Mask is free. The bar at the top of your bag shows how close you are.'],
     ['What is a gift set?', 'Add the eye mask with any pajama set and the mask is $20 less.'],
   ]],
