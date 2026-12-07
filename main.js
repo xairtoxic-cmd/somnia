@@ -52,14 +52,14 @@ const P = [
     lede: 'A cream silk eye mask with a ruffled edge and "Five more minutes" embroidered across the front in soft grey. For lie-ins, naps and long flights.',
     details: ['Ruffled silk edge', '"Five more minutes" embroidered in grey', 'Silk-covered elastic strap', 'One size'] },
   /* catalogue:start (written by redesign/v71/build.py, do not edit by hand) */
-  {"id": "prima-midi-dress", "name": "Prima Feather Midi Dress", "cat": "dresses", "wear": 1, "price": 965, "fabricName": "97% polyester, 3% elastane, natural feather trim", "colour": "Black", "hex": "#17161a", "img": "p-m001-01",
+  {"id": "prima-midi-dress", "name": "Prima Feather Midi Dress", "cat": "dresses", "wear": 1, "price": 450, "fabricName": "97% polyester, 3% elastane, natural feather trim", "colour": "Black", "hex": "#17161a", "img": "p-m001-01",
     colours: [
       {"name": "Black", "hex": "#17161a", "img": "p-m001-01", "gallery": ["p-m001-02", "p-m001-03", "p-m001-04", "p-m001-05", "p-m001-06", "p-m001-07"], "sizes": ["XS", "S", "M", "L"]},
     ],
     fab: {"name": "97% polyester, 3% elastane, natural feather trim", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
     lede: "A fitted off-the-shoulder midi dress with a boa of natural white feathers flecked with black. The feathers are made as separate sleeves that slip over the arms.",
     details: ["Off-the-shoulder neckline", "Fitted shape, midi length", "Separate sleeves in natural white feathers with black flecks"] },
-  {"id": "prima-mini-dress", "name": "Prima Feather Mini Dress", "cat": "dresses", "wear": 1, "price": 860, "fabricName": "97% polyester, 3% elastane, natural feather trim", "colour": "Black", "hex": "#17161a", "img": "p-m002-01",
+  {"id": "prima-mini-dress", "name": "Prima Feather Mini Dress", "cat": "dresses", "wear": 1, "price": 435, "fabricName": "97% polyester, 3% elastane, natural feather trim", "colour": "Black", "hex": "#17161a", "img": "p-m002-01",
     colours: [
       {"name": "Black", "hex": "#17161a", "img": "p-m002-01", "gallery": ["p-m002-02", "p-m002-03", "p-m002-04", "p-m002-05", "p-m002-06", "p-m002-07", "p-m002-08"], "sizes": ["XS", "S", "M", "L"]},
     ],
@@ -80,7 +80,7 @@ const P = [
     fab: {"name": "97% polyester, 3% elastane", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
     lede: "A black halter corset top with a deep plunging neckline.",
     details: ["Halter neck", "Deep plunging neckline", "Corset body"] },
-  {"id": "marina-glow-mini-dress", "name": "Marina Glow Sequin Mini Dress", "cat": "dresses", "wear": 1, "price": 475, "fabricName": "95% polyester, 5% spandex", "colour": "Pink", "hex": "#f3b9c6", "img": "p-m005-01",
+  {"id": "marina-glow-mini-dress", "name": "Marina Glow Sequin Mini Dress", "cat": "dresses", "wear": 1, "price": 445, "fabricName": "95% polyester, 5% spandex", "colour": "Pink", "hex": "#f3b9c6", "img": "p-m005-01",
     colours: [
       {"name": "Pink", "hex": "#f3b9c6", "img": "p-m005-01", "gallery": ["p-m005-02", "p-m005-03", "p-m005-04", "p-m005-05"], "sizes": ["XS", "S", "M", "L"]},
       {"name": "Red", "hex": "#c8102e", "img": "p-m006-01", "gallery": ["p-m006-02", "p-m006-03", "p-m006-04", "p-m006-05", "p-m006-06"], "sizes": ["XS", "S", "M", "L"]},
@@ -92,7 +92,7 @@ const P = [
     fab: {"name": "95% polyester, 5% spandex", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
     lede: "A mini dress in stretch mesh covered in sequins, with a high neck and a scalloped hem. It pulls on with no zip, so if you are between two sizes, think about the fit before you choose.",
     details: ["Stretch mesh with all-over sequins", "High neck, sleeveless", "No zip: it pulls on", "Lightly fitted"] },
-  {"id": "selene-gown", "name": "Selene Sequin Gown", "cat": "dresses", "wear": 1, "price": 1000, "fabricName": "95% polyester, 5% spandex", "colour": "Pink", "hex": "#f3b9c6", "img": "p-m011-01",
+  {"id": "selene-gown", "name": "Selene Sequin Gown", "cat": "dresses", "wear": 1, "price": 450, "fabricName": "95% polyester, 5% spandex", "colour": "Pink", "hex": "#f3b9c6", "img": "p-m011-01",
     colours: [
       {"name": "Pink", "hex": "#f3b9c6", "img": "p-m011-01", "gallery": ["p-m011-02", "p-m011-03", "p-m011-04"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
       {"name": "Blue", "hex": "#a9cdea", "img": "p-m012-01", "gallery": ["p-m012-02", "p-m012-03", "p-m012-04", "p-m012-05", "p-m012-06"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
@@ -113,7 +113,7 @@ const P = [
     fab: {"name": "95% polyester, 5% spandex", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
     lede: "A cropped cape and a long skirt covered in thousands of large sequins. The cape opens across the shoulders and the skirt follows the body down to the ankle.",
     details: ["Cropped sequin cape", "Long fitted sequin skirt", "Sold together as a two-piece set"] },
-  {"id": "ondina-cutout-gown", "name": "Ondina Cutout Sequin Gown", "cat": "dresses", "wear": 1, "price": 860, "fabricName": "95% polyester, 5% spandex", "colour": "Blue", "hex": "#a9cdea", "img": "p-m018-01",
+  {"id": "ondina-cutout-gown", "name": "Ondina Cutout Sequin Gown", "cat": "dresses", "wear": 1, "price": 440, "fabricName": "95% polyester, 5% spandex", "colour": "Blue", "hex": "#a9cdea", "img": "p-m018-01",
     colours: [
       {"name": "Blue", "hex": "#a9cdea", "img": "p-m018-01", "gallery": ["p-m018-02", "p-m018-03", "p-m018-04", "p-m018-05"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
       {"name": "Pink", "hex": "#f3b9c6", "img": "p-m019-01", "gallery": ["p-m019-02", "p-m019-03", "p-m019-04"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
@@ -175,7 +175,7 @@ const P = [
     fab: {"name": "95% polyester, 5% spandex", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
     lede: "The Lumina halter top and mini skirt sold together. Both are covered in large raised sequins that throw light back like the surface of the water.",
     details: ["Halter top", "Mini skirt", "Large raised sequins", "Sold together as a two-piece set"] },
-  {"id": "savanna-leopard-dress", "name": "Savanna Leopard Print Dress", "cat": "dresses", "wear": 1, "price": 750, "fabricName": "97% polyester, 3% elastane", "colour": "Leopard", "hex": "#b98a52", "img": "p-m038-01",
+  {"id": "savanna-leopard-dress", "name": "Savanna Leopard Print Dress", "cat": "dresses", "wear": 1, "price": 420, "fabricName": "97% polyester, 3% elastane", "colour": "Leopard", "hex": "#b98a52", "img": "p-m038-01",
     colours: [
       {"name": "Leopard", "hex": "#b98a52", "img": "p-m038-01", "gallery": ["p-m038-02", "p-m038-03", "p-m038-04", "p-m038-05", "p-m038-06"], "sizes": ["XS", "S", "M", "L"]},
     ],
@@ -189,7 +189,7 @@ const P = [
     fab: {"name": "97% polyester, 3% elastane", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
     lede: "A two-piece set in sheer organza with raised embroidery, inspired by the coast and by sea shells. Light and airy to wear.",
     details: ["Sheer organza", "Raised floral embroidery", "Top and skirt, sold together"] },
-  {"id": "nerissa-mesh-gown", "name": "Nerissa Shell-Embroidered Mesh Gown", "cat": "dresses", "wear": 1, "price": 865, "fabricName": "97% polyester, 3% elastane, natural shells", "colour": "Ivory", "hex": "#efe9dc", "img": "p-m048-01",
+  {"id": "nerissa-mesh-gown", "name": "Nerissa Shell-Embroidered Mesh Gown", "cat": "dresses", "wear": 1, "price": 445, "fabricName": "97% polyester, 3% elastane, natural shells", "colour": "Ivory", "hex": "#efe9dc", "img": "p-m048-01",
     colours: [
       {"name": "Ivory", "hex": "#efe9dc", "img": "p-m048-01", "gallery": ["p-m048-02", "p-m048-03", "p-m048-04", "p-m048-05", "p-m048-06"], "sizes": ["XS", "S", "M"]},
       {"name": "Brown", "hex": "#5a3626", "img": "p-m049-01", "gallery": ["p-m049-02", "p-m049-03", "p-m049-04", "p-m049-05", "p-m049-06", "p-m049-07", "p-m049-08"], "sizes": ["XS", "S", "M"]},
@@ -218,14 +218,14 @@ const P = [
     fab: {"name": "62% viscose, 32% nylon, 6% spandex, natural shells", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
     lede: "A plain mini skirt covered in natural shells, sewn on by hand in layers so they shift and catch the light as you move.",
     details: ["Mini length", "Layered natural shells, sewn by hand", "Pairs with the Pearl Tide halter top"] },
-  {"id": "marea-dress", "name": "Marea Shell & Sequin Mesh Dress", "cat": "dresses", "wear": 1, "price": 895, "fabricName": "97% polyester, 3% elastane, natural shells", "colour": "Ivory", "hex": "#efe9dc", "img": "p-m053-01",
+  {"id": "marea-dress", "name": "Marea Shell & Sequin Mesh Dress", "cat": "dresses", "wear": 1, "price": 445, "fabricName": "97% polyester, 3% elastane, natural shells", "colour": "Ivory", "hex": "#efe9dc", "img": "p-m053-01",
     colours: [
       {"name": "Ivory", "hex": "#efe9dc", "img": "p-m053-01", "gallery": ["p-m053-02", "p-m053-03", "p-m053-04", "p-m053-05", "p-m053-06"], "sizes": ["XS", "S", "M"]},
     ],
     fab: {"name": "97% polyester, 3% elastane, natural shells", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
     lede: "A dress in sheer mesh with shimmering sequins and a raised cluster of natural shells, with a deep V neckline.",
     details: ["Sheer mesh with sequins", "Natural shell detail", "Deep V neckline"] },
-  {"id": "azzurra-dress", "name": "Azzurra Beaded Sheer Dress", "cat": "dresses", "wear": 1, "price": 860, "fabricName": "97% polyester, 3% elastane", "colour": "Silver", "hex": "#cfd2d6", "img": "p-m054-01",
+  {"id": "azzurra-dress", "name": "Azzurra Beaded Sheer Dress", "cat": "dresses", "wear": 1, "price": 435, "fabricName": "97% polyester, 3% elastane", "colour": "Silver", "hex": "#cfd2d6", "img": "p-m054-01",
     colours: [
       {"name": "Silver", "hex": "#cfd2d6", "img": "p-m054-01", "gallery": ["p-m054-02", "p-m054-03", "p-m054-04"], "sizes": ["One size"]},
     ],
