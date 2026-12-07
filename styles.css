@@ -929,3 +929,10 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -.01em; }
   .perks div:nth-child(-n+2) { border-bottom: var(--hair); }
   .sig { grid-template-columns: 1fr; }
 }
+
+/* v71: fashion catalogue */
+.info.wear .sizer, .info.wear [data-guide] { display: none; }
+.pre { margin: 10px 0 0; padding: 10px 12px; background: var(--blush); color: var(--brand); font-size: 13px; }
+.pre[hidden] { display: none; }
+.cats a:nth-child(-n+4) { border-bottom: var(--hair); }
+.cats a:nth-child(4n) { border-right: 0; }
