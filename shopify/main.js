@@ -524,7 +524,7 @@ const P = [
 
 const MH = {"p-m007-01": 1800, "p-m007-02": 1800, "p-m007-03": 1800, "p-m007-04": 1800, "p-m007-05": 1800, "p-m007-06": 1800, "p-m008-01": 1800, "p-m008-02": 1800, "p-m008-03": 1800, "p-m008-04": 1800, "p-m008-05": 1800, "p-m008-06": 1800, "p-m009-01": 1500, "p-m009-02": 1500, "p-m009-03": 1500, "p-m009-04": 1500, "p-m010-01": 1800, "p-m010-02": 1800, "p-m010-03": 1800, "p-m010-04": 1801, "p-m010-05": 1800, "p-m015-01": 1800, "p-m015-02": 1800, "p-m015-03": 1800, "p-m015-04": 1800, "p-m015-05": 1800, "p-m023-01": 1800, "p-m023-02": 1800, "p-m023-03": 1800, "p-m023-04": 1800, "p-m025-01": 1800, "p-m025-02": 1800, "p-m025-03": 1800, "p-m025-04": 1801, "p-m043-01": 1680, "p-m043-02": 1680, "p-m043-03": 1680, "p-m043-04": 1681, "p-m043-05": 1681, "p-m043-06": 1680, "p-m043-07": 1680, "p-m043-08": 1680, "p-m044-01": 1681, "p-m044-02": 1680, "p-m044-03": 1680, "p-m044-04": 1681, "p-m044-05": 1679, "p-m044-06": 1681, "p-m044-07": 1680, "p-m044-08": 1681, "p-m045-01": 1500, "p-m045-02": 1500, "p-m045-03": 1500, "p-m045-04": 1500, "p-m045-05": 1500, "p-m046-01": 1500, "p-m046-02": 1500, "p-m046-03": 1500, "p-m046-04": 1500, "p-m046-05": 1500, "p-m047-01": 1500, "p-m047-02": 1500, "p-m047-03": 1500, "p-m047-04": 1500, "p-m047-05": 1500, "p-m047-06": 1500, "p-m048-01": 1680, "p-m048-02": 1680, "p-m048-03": 1681, "p-m048-04": 1680, "p-m048-05": 1681, "p-m048-06": 1680, "p-m049-01": 1681, "p-m049-02": 1681, "p-m049-03": 1681, "p-m049-04": 1681, "p-m049-05": 1681, "p-m049-06": 1681, "p-m049-07": 1680, "p-m049-08": 1680, "p-m050-01": 1500, "p-m050-02": 1681, "p-m050-03": 1500, "p-m050-04": 1500, "p-m050-05": 1500, "p-m050-06": 1500, "p-m050-07": 1500, "p-m051-01": 1681, "p-m051-02": 1500, "p-m051-03": 1500, "p-m051-04": 1500, "p-m051-05": 1500, "p-m052-01": 1500, "p-m052-02": 1500, "p-m052-03": 1500, "p-m052-04": 1500, "p-m052-05": 1500, "p-m052-06": 1500, "p-m053-01": 1680, "p-m053-02": 1680, "p-m053-03": 1680, "p-m053-04": 1680, "p-m053-05": 1680, "p-m053-06": 1680, "p-m054-01": 1498, "p-m054-02": 1500, "p-m054-03": 1499, "p-m054-04": 1500, "p-m055-01": 1499, "p-m055-02": 1500, "p-m055-03": 1499, "p-m055-04": 1499, "p-m055-05": 1499, "p-m056-01": 1499, "p-m056-02": 1499, "p-m056-03": 1499, "p-m056-04": 1497, "p-m060-01": 1500, "p-m060-02": 1500, "p-m060-03": 1500, "p-m060-04": 1500, "p-m060-05": 1500, "p-m060-06": 1500, "p-m061-01": 1500, "p-m061-02": 1500, "p-m061-03": 1500, "p-m061-04": 1500, "p-m061-05": 1500, "p-m061-06": 1500, "p-m062-01": 1500, "p-m062-02": 1500, "p-m062-03": 1500, "p-m062-04": 1500, "p-m062-05": 1500, "p-m062-06": 1500, "p-m063-01": 1500, "p-m063-02": 1500, "p-m063-03": 1500, "p-m063-04": 1500, "p-m063-05": 1500, "p-m063-06": 1500, "p-m066-02": 1605, "p-m066-05": 1629, "p-m066-07": 1568, "p-m066-08": 1560, "p-m088-02": 1800, "p-m088-03": 1800, "p-m088-04": 1800, "p-m088-05": 1800, "p-m088-06": 1800, "p-m100-02": 1607, "p-m100-03": 1607, "p-m100-04": 1607, "p-m100-05": 1607, "p-m100-06": 1607};   // photo heights at 1200 wide, where they are not 1600
 const CATS = {
-  all: { title: 'Shop All', h1: 'Shop all', text: 'Everything from Somnia in one place.' },
+  all: { title: 'Shop All', h1: 'Shop all', text: 'Everything from Somnia in one place: clothing, sleepwear and knits.' },
   dresses: { title: 'Dresses', h1: 'Dresses', text: 'Mini dresses, midi dresses and gowns, in sequins, shells, satin and lace.' },
   sets: { title: 'Matching Sets', h1: 'Matching sets', text: 'Tops and bottoms made to be worn together and sold as one.' },
   tops: { title: 'Tops', h1: 'Tops', text: 'Halter tops, corsets, capes, shirts and plain layers.' },
@@ -534,7 +534,7 @@ const CATS = {
   swim: { title: 'Swim', h1: 'Swim', text: 'A bikini trimmed with natural shells, top and briefs sold separately.' },
   silk: { title: 'Silk', h1: '100% silk pajamas', text: '100% silk sets with a soft sheen, the robe and the silk eye mask.' },
   cotton: { title: 'Cotton', h1: '100% cotton pajamas', text: '100% cotton sets: brushed for cold nights, crisp for warm ones.' },
-  sale: { title: 'Sale', h1: 'Pajama sale', text: 'Every pajama set is 30% off, while it lasts.' },
+  sale: { title: 'Sale', h1: 'Sale', text: 'Every pajama set and knit set is 30% off, while it lasts.' },
   santa: { title: 'New in', h1: "New in: Santa's in Town", text: 'Three new knit sets for December: a Santa leopard, a leopard and a deep burgundy, in a soft cashmere blend.' },
 };
 
@@ -656,7 +656,7 @@ function tryonHTML() {
   return `<section class="sec tryon">
     <div class="tryon-copy"><p class="eyebrow">Tried on at home</p><h2>See them on</h2>
       <p>Each set, filmed at home on a phone. Pick your size right under the video.</p>
-      <a class="link" href="#/shop">Shop all pajamas</a></div>
+      <a class="link" href="#/shop">Shop all</a></div>
     <div class="tryon-row">${TRYONS.map(([id, v]) => { const p = byId(id), c = shade(p, 0); return `<article class="reel live card" data-card="${id}" data-at="0">
       <button class="reel-film" data-tryon aria-label="Play or pause the ${p.name} try-on">
         <video src="${VB}${v}.mp4" poster="${VB}${v}.jpg" muted loop playsinline preload="none" loading="lazy" width="720" height="1280"></video><span class="reel-bar"><i></i></span></button>
@@ -784,7 +784,7 @@ const views = {
     </section>
 
     <section class="statement"><h2>About Somnia</h2>
-      <p>Somnia is a women's fashion label named after the Latin word for dreams. Our first drop is sleepwear and loungewear: feather-trim satin, leopard prints, brushed cotton checks and soft knit sets for winter. More drops are on the way, and every set is 30% off right now.</p>
+      <p>Somnia is a women's fashion label named after the Latin word for dreams. We started with sleepwear and loungewear, and the range now runs to dresses, matching sets, tops, skirts, jeans, jackets and swim. Sleepwear and knit sets are 30% off right now.</p>
       <a class="link" href="#/about">Our story</a></section>`;
   },
 
@@ -860,20 +860,20 @@ const views = {
   wishlist() {
     const items = P.filter(p => wish.includes(p.id));
     return `<section class="page-head"><h1>Wishlist</h1><p>${items.length ? 'Saved on this device.' : 'Nothing saved yet. Tap the heart on anything you like.'}</p></section>
-      <section class="sec tight">${items.length ? `<div class="grid">${items.map(card).join('')}</div>` : `<a class="btn" href="#/shop">Shop all pajamas</a>`}</section>`;
+      <section class="sec tight">${items.length ? `<div class="grid">${items.map(card).join('')}</div>` : `<a class="btn" href="#/shop">Shop all</a>`}</section>`;
   },
 
   about() {
     return `<section class="page-head"><h1>Our story</h1>
-        <p>Somnia is the Latin word for dreams. We are a women's fashion label based in California. Our first drop is sleepwear and loungewear, made around one idea: what you wear in should feel as considered as what you wear out.</p></section>
+        <p>Somnia is the Latin word for dreams. We are a women's fashion label based in California. We started with sleepwear and loungewear, made around one idea: what you wear in should feel as considered as what you wear out. Now we make the going-out half as well.</p></section>
       <section class="feature">
         <div class="feature-pic">${img('l-hotel-lobby', 'Two friends in Somnia pajamas wheeling a luggage cart across a checkered lobby floor')}</div>
-        <div class="feature-copy"><h2>A small range, on purpose</h2>
-          <p>Right now Somnia is ten sets: satin with feather trim in three colours, leopard four ways, a brushed check in two colours, a butter-yellow cake print, a watercolour print, a striped his-and-hers set and a gingerbread set for the holidays, plus a pink toile-print robe with lace cuffs.</p>
-          <p>Our pajamas are 100% premium silk or 100% premium cotton, with no polyester. Our winter knits are a soft cashmere blend.</p>
-          <p>Each one is cut loose enough to sleep in and put together enough to answer the door in.</p>
+        <div class="feature-copy"><h2>What we sell</h2>
+          <p>Sleepwear came first. There are ten pajama sets: satin with feather trim in three colours, leopard four ways, a brushed check in two colours, a butter-yellow cake print, a watercolour print, a striped his-and-hers set and a gingerbread set for the holidays, plus a pink toile-print robe with lace cuffs and three knit sets for winter.</p>
+          <p>Then came clothing: sequin dresses and gowns, pieces trimmed with natural shells and feathers, satin and lace dresses, matching sets, glossy leather-look jackets and skirts, jeans and a shell bikini.</p>
+          <p>Our pajamas are 100% premium silk or 100% premium cotton, and our winter knits are a soft cashmere blend. Our clothing comes in other fabrics, including polyester blends, viscose and cotton denim, and some pieces are trimmed with natural feathers or shells. The exact composition is listed under Fabric on every product page.</p>
           <p>See them worn on Instagram at <a class="link" href="https://www.instagram.com/somniaafterhours/" target="_blank" rel="noopener">@somniaafterhours</a>.</p>
-          <a class="btn" href="#/shop">Shop all pajamas</a></div>
+          <a class="btn" href="#/shop">Shop all</a></div>
       </section>
       <section class="sec"><div class="rules">
         <div><b>01</b><h3>Cut to move</h3><p>Room through the shoulder and the leg, because nobody sleeps standing still.</p></div>
@@ -889,7 +889,7 @@ const views = {
   },
 
   missing() {
-    return `<section class="page-head"><h1>We could not find that page</h1><p>It may have moved.</p></section><section class="sec tight"><a class="btn" href="#/shop">Shop all pajamas</a></section>`;
+    return `<section class="page-head"><h1>We could not find that page</h1><p>It may have moved.</p></section><section class="sec tight"><a class="btn" href="#/shop">Shop all</a></section>`;
   },
 };
 
@@ -967,7 +967,7 @@ function drawBag() {
   if (n && !m.hasMask && !m.free && m.sets) $('#bag-lines').insertAdjacentHTML('beforeend', `<div class="bag-add">${addonHTML()}</div>`);
   $('#bag-foot').innerHTML = n ? `${saving ? `<div class="bag-save"><span>Whole bed, 15% off</span><span>−${money(saving)}</span></div>` : ''}${m.giftOff ? `<div class="bag-save"><span>Free gift: eye mask</span><span>−${money(m.giftOff)}</span></div>` : ''}${m.setOff ? `<div class="bag-save"><span>Gift set saving</span><span>−${money(m.setOff)}</span></div>` : ''}<div class="sum"><span>Subtotal</span><span>${money(total)}</span></div>
     <p>${toShip <= 0 ? 'Shipping is free. Taxes are worked out at checkout.' : 'Taxes and shipping are worked out at checkout.'} <span class="nb">30-day returns.</span></p><button class="btn wide" id="checkout">Checkout</button>`
-    : `<a class="btn wide" href="#/shop">Shop all pajamas</a>`;
+    : `<a class="btn wide" href="#/shop">Shop all</a>`;
 }
 
 /* ---------- drawers ---------- */
@@ -1198,10 +1198,10 @@ document.addEventListener('submit', e => {
     [/\b(size|sizing|fit|measure|measurement)/i, () => 'Our sets are cut relaxed, so take your usual size, or one down for a closer fit. Every product page has a size guide and a size finder next to the size buttons. The His & Hers set lets you pick a size for each of you.'],
     [/\b(hours|open|closed|working time|weekend|when are you)\b/i, () => `Our team is here ${HOURS}. ${open() ? 'We are online right now.' : 'We are offline right now.'} In busy holiday weeks we are often on at weekends too. I am here any time for tracking, returns and general questions.`],
     [/\b(pay|payment|currency|card|paypal|klarna|afterpay|shop pay|apple pay)\b/i, () => 'Prices and checkout are shown in your own currency. The payment options available for your country are listed at checkout before you pay.'],
-    [/\b(discount|code|promo|coupon|sale|offer|free mask|gift set)\b/i, () => 'Every set is 30% off right now. Add the silk sleep mask to any set and the mask is $20 less, and it is free when the rest of your bag reaches $450.' + btn('#/shop/sale', 'Shop the sale')],
+    [/\b(discount|code|promo|coupon|sale|offer|free mask|gift set)\b/i, () => 'Every pajama set and knit set is 30% off right now. Add the silk sleep mask to any pajama set and the mask is $20 less, and it is free when the rest of your bag reaches $450.' + btn('#/shop/sale', 'Shop the sale')],
     [/\b(wash|care|iron|dry|shrink)/i, () => 'As a rule: cold wash with like colours, no bleach or softener, and dry out of direct sun. Each set has its own care note on its product page.' + btn('#/care', 'Care guide')],
     [/\b(instagram|insta|ig|social)\b/i, () => 'We are on Instagram at @somniaafterhours.' + btn('https://www.instagram.com/somniaafterhours/', 'Open Instagram', 1)],
-    [/\b(fabric|material|silk|cotton|modal|lyocell|polyester|natural|cashmere|knit|made (of|from))\b/i, () => 'Our pajama sets are 100% silk or 100% cotton, with no polyester, and our winter knit sets are a cashmere blend. The exact fabric is listed on every product page, and you can shop by fabric from the menu.' + btn('#/shop', 'Shop all pajamas')],
+    [/\b(fabric|material|silk|cotton|modal|lyocell|polyester|natural|cashmere|knit|made (of|from))\b/i, () => 'Our pajama sets are 100% silk or 100% cotton, and our winter knit sets are a cashmere blend. Our clothing comes in other fabrics, including polyester blends, viscose and cotton denim, and some pieces are trimmed with natural feathers or shells. The exact fabric is listed on every product page.' + btn('#/shop', 'Shop all')],
     [/^(hi|hello|hey|hiya|good (morning|afternoon|evening))\b/i, () => 'Hello. I can track an order, explain returns, or answer questions about shipping, sizing and care. What do you need?'],
     [/\b(thanks|thank you|thx|great|perfect)\b/i, () => 'You are welcome. Anything else?'],
   ];
@@ -1346,7 +1346,7 @@ function hoursLine() {
   return `It's ${t}. We're still up`;
 }
 function tickerHTML() {
-  const items = [hoursLine(), 'Somnia after hours', '30% off every set', 'New drops for nights in'];
+  const items = [hoursLine(), 'Somnia after hours', '30% off sleepwear and knits', 'New drops for nights in'];
   const run = items.map(x => `<span>${x}</span>`).join('');
   return `<div class="ticker"><p class="sr">${items[0]}</p><div aria-hidden="true">${run.repeat(6)}</div></div>`;
 }
@@ -1356,7 +1356,7 @@ function tickerHTML() {
 (function () {
   const bar = $('.notice'); if (!bar || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const list = () => [
-    ['#/shop/sale', '30% off every set <span>No code needed</span>'],
+    ['#/shop/sale', '30% off sleepwear and knits <span>No code needed</span>'],
     ['#/shipping', `Free shipping over ${money(FREE_SHIP)} <span>30-day returns</span>`],
     ['#/shipping', 'Arrives in 17 to 24 business days'],
     ['#/p/silk-eye-mask', `Free silk eye mask over ${money(GIFT_AT)}`],
