@@ -313,18 +313,34 @@ const views = {
       <div class="banner-copy"><p class="banner-script">After Hours</p><h1>New drops for nights in</h1></div>
       <a class="boxlink" href="#/shop/santa">Shop new in</a>
     </section>
+    ${tickerHTML()}
+    <nav class="cats" aria-label="Categories">${[['santa', 'New in', 'p-knit-santa-front'], ['silk', 'Silk', 'p-feather-front'], ['cotton', 'Cotton', 'p-check-front'], ['sale', 'Sale', 'p-leopard-cami-front']].map(([k, t, pic]) => `<a href="#/shop/${k}">${img(pic, '')}<b>${t}</b></a>`).join('')}</nav>
 
     <section class="sec">
-      <div class="sec-head"><h2>Shop by category</h2></div>
+      <div class="sec-head"><h2>Shop the drop</h2></div>
       <div class="tabs" role="tablist" aria-label="Shop by category">${[['best', 'Best sellers'], ['santa', 'New in'], ['silk', 'Silk'], ['cotton', 'Cotton']].map(([k, t], i) => `<button class="${i ? '' : 'on'}" role="tab" aria-selected="${!i}" data-besttab="${k}">${t}</button>`).join('')}</div>
       <div class="grid" id="best-grid" role="group" aria-label="Shop by category">${bestGrid('best')}</div>
       <div class="sec-more"><a class="pill" href="#/shop">Shop all</a></div>
     </section>
 
+    <div class="perks">
+      <div><b>Free shipping</b><span>On orders over ${money(FREE_SHIP)}</span></div>
+      <div><b>30-day returns</b><span>From the day it arrives</span></div>
+      <div><b>17 to 24 business days</b><span>Delivery time, with tracking</span></div>
+      <div><b>Free silk eye mask</b><span>On orders over ${money(GIFT_AT)}</span></div>
+    </div>
+
     <a class="strip" href="#/shop/santa">${img('p-knit-santa-front', 'The Santa leopard knit set')}<div><b>Santa's in Town</b><span>shop the knit sets ›</span></div></a>
 
     <section class="sec">
       <div class="tiles two">${TILES.map(([k, pic]) => `<a href="#/shop/${k}">${img(pic, CATS[k].title, 0, '', WIDE)}<span><em class="boxlink">${CATS[k].title} sets</em></span></a>`).join('')}</div>
+    </section>
+
+    <section class="sig">
+      <a href="#/p/feather-satin-set">${img('p-feather-front', byId('feather-satin-set').name, 0, '', WIDE)}</a>
+      <div><p class="sig-k">The signature</p><h2>The Feather Set</h2>
+        <p>${byId('feather-satin-set').lede}</p>
+        <a class="boxlink" href="#/p/feather-satin-set">Shop the Feather Set</a></div>
     </section>
 
     ${tryonHTML()}
@@ -397,7 +413,7 @@ const views = {
           <button class="wish ${wish.includes(p.id) ? 'on' : ''}" data-wish="${p.id}" aria-label="Save ${p.name}" aria-pressed="${wish.includes(p.id)}">${HEART}</button></div>
         <p class="hint" id="hint" role="alert"></p>
         ${p.oneSize ? '' : addonHTML()}
-        <p class="trust">${INTL ? 'Flat-rate international shipping' : `Complimentary shipping over ${money(FREE_SHIP)}`} · ${p.id === MASK ? '100' : '30'}-day returns${wears ? ` · ${wears}` : ''}</p>
+        <p class="trust">${INTL ? 'Flat-rate international shipping' : `Complimentary shipping over ${money(FREE_SHIP)}`} · ${p.id === MASK ? '100' : '30'}-day returns · Arrives in 17 to 24 business days${wears ? ` · ${wears}` : ''}</p>
 
         <details class="acc" open><summary>Details</summary><div><ul>${p.details.map(d => `<li>${d}</li>`).join('')}</ul></div></details>
         <details class="acc"><summary>Fabric</summary><div><p>${f.name}. ${f.line}</p></div></details>
@@ -895,6 +911,42 @@ document.addEventListener('submit', e => {
 /* ================= v67 ================= */
 document.documentElement.classList.remove('night');   // the night look went with the old brand
 document.addEventListener('click', e => { if (e.target.closest('[data-help]')) { e.stopPropagation(); document.querySelector('.chat-fab')?.click(); } });
+
+/* ================= v69: the After Hours ticker =================
+   The first line tells the visitor the time where they are, with a remark that changes through the day. */
+function hoursLine() {
+  const d = new Date(), h = d.getHours(), t = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  if (h >= 5 && h < 12) return `It's ${t}. Still in your pajamas?`;
+  if (h >= 12 && h < 18) return `It's ${t}. Tonight's plans: none`;
+  if (h >= 18 && h < 22) return `It's ${t}. Time to get changed`;
+  return `It's ${t}. We're still up`;
+}
+function tickerHTML() {
+  const items = [hoursLine(), 'Somnia after hours', '30% off every set', 'New drops for nights in'];
+  const run = items.map(x => `<span>${x}</span>`).join('');
+  return `<div class="ticker"><p class="sr">${items[0]}</p><div aria-hidden="true">${run.repeat(6)}</div></div>`;
+}
+
+/* ================= v70: the announcement bar takes turns =================
+   Four short messages, five seconds each. It waits while the pointer or the keyboard is on it, and stays on the first for reduced motion. */
+(function () {
+  const bar = $('.notice'); if (!bar || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const list = () => [
+    ['#/shop/sale', '30% off every set <span>No code needed</span>'],
+    ['#/shipping', `Free shipping over ${money(FREE_SHIP)} <span>30-day returns</span>`],
+    ['#/shipping', 'Arrives in 17 to 24 business days'],
+    ['#/p/silk-eye-mask', `Free silk eye mask over ${money(GIFT_AT)}`],
+  ];
+  let i = 0, hold = false;
+  ['mouseenter', 'focus'].forEach(e => bar.addEventListener(e, () => hold = true));
+  ['mouseleave', 'blur'].forEach(e => bar.addEventListener(e, () => hold = false));
+  setInterval(() => {
+    if (hold || document.hidden) return;
+    const l = list(); i = (i + 1) % l.length;
+    bar.classList.add('swap');
+    setTimeout(() => { bar.setAttribute('href', l[i][0]); bar.innerHTML = l[i][1]; bar.classList.remove('swap'); }, 260);
+  }, 5000);
+})();
 
 
 /* ================= real addresses =================
