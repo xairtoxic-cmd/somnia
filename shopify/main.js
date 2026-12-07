@@ -112,11 +112,11 @@ const P = [
 ];
 
 const CATS = {
-  all: { title: 'Shop All', h1: "Women's pajama sets", text: 'Everything from Somnia in one place.' },
+  all: { title: 'Shop All', h1: 'Shop all', text: 'Everything from Somnia in one place.' },
   silk: { title: 'Silk', h1: '100% silk pajamas', text: '100% silk sets with a soft sheen, the robe and the silk eye mask.' },
   cotton: { title: 'Cotton', h1: '100% cotton pajamas', text: '100% cotton sets: brushed for cold nights, crisp for warm ones.' },
   sale: { title: 'Sale', h1: 'Pajama sale', text: 'Every pajama set is 30% off, while it lasts.' },
-  santa: { title: "Santa's in Town", h1: "Heard Santa's in town.", text: 'Three new knit sets for December: a Santa leopard, a leopard and a deep burgundy, in a soft cashmere blend.' },
+  santa: { title: 'New in', h1: "New in: Santa's in Town", text: 'Three new knit sets for December: a Santa leopard, a leopard and a deep burgundy, in a soft cashmere blend.' },
 };
 
 const FIND = [
@@ -178,13 +178,14 @@ function card(p) {
   return `<article class="card" data-card="${p.id}" data-at="0">
     <div class="card-media">
       <a class="card-img" href="#/p/${p.id}">${img(c0.img, `${p.name} in ${c0.name}`)}${second ? `<span class="card-alt">${img(second, '')}</span>` : ''}</a>
-      <button class="wish ${wish.includes(p.id) ? 'on' : ''}" data-wish="${p.id}" aria-label="Save ${p.name}" aria-pressed="${wish.includes(p.id)}">${HEART}</button>
-      ${p.was ? `<span class="tag sale">Save ${offOf(p)}%</span>` : ''}
+      <span class="tags">${p.santa ? '<span class="tag new">New</span>' : ''}${p.was ? `<span class="tag sale">${offOf(p)}% off</span>` : ''}</span>
       ${p.pair ? '' : `<button class="quick-open" data-quickopen aria-label="Quick add ${p.name}" aria-expanded="false">+</button>
       <div class="quick"><span>${p.oneSize ? 'Quick add' : 'Quick add · choose a size'}</span>
         <div>${(p.oneSize ? ['One size'] : SIZES).map(z => `<button data-quick="${z}">${p.oneSize ? 'Add to bag' : z}</button>`).join('')}</div></div>`}
     </div>
-    <div class="card-info"><h3><a href="#/p/${p.id}">${p.name}</a></h3><span class="card-price">${priceHTML(p)}</span></div>
+    <div class="card-info"><h3><a href="#/p/${p.id}">${p.name}</a></h3>
+      <button class="wish ${wish.includes(p.id) ? 'on' : ''}" data-wish="${p.id}" aria-label="Save ${p.name}" aria-pressed="${wish.includes(p.id)}">${HEART}</button></div>
+    <span class="card-price">${priceHTML(p)}</span>
     <p class="card-sub"><span class="dots">${dots}</span><span class="card-said">${p.colours ? c0.name : p.fabricName}</span></p>
   </article>`;
 }
@@ -283,7 +284,7 @@ function setupReel() {
 }
 
 /* ---------- bestsellers: one set from each fabric, and a tab per fabric ---------- */
-const BEST = ['feather-satin-set', 'forest-check-set', 'leopard-cami-set', 'leopard-prowl-set', 'stripe-couples-set'];   // silk, cotton, silk, silk, cotton
+const BEST = ['feather-satin-set', 'forest-check-set', 'leopard-cami-set', 'leopard-prowl-set', 'stripe-couples-set', 'santa-knit-set'];   // silk, cotton, silk, silk, cotton
 const linenCard = () => `<article class="card">
     <div class="card-media"><a class="card-img" href="#/bedding">${img('l-linen', 'A bed dressed in Somnia linen')}</a></div>
     <div class="card-info"><h3><a href="#/bedding">Linen Bedding</a></h3><span class="card-price">from ${money(BED[2].prices.Twin)}</span></div>
@@ -306,51 +307,47 @@ const HERO = [['feather-satin-set', 'p-feather-front'], ['leopard-shirt-set', 'p
 
 const views = {
   home() {
-    const feather = byId('feather-satin-set');
     return `
     <section class="banner">
       <div class="banner-films">${FILMS.slice(0, matchMedia('(max-width: 1000px)').matches ? 1 : 4).map(([id, v], i) => `<a href="#/p/${id}" aria-label="${byId(id).name}"><video data-start="${i * 1.5}" src="${VB}${filmFile(v)}.mp4" poster="${VB}${v}.jpg" ${matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : 'autoplay'} muted loop playsinline preload="metadata"></video></a>`).join('')}</div>
-      <div class="banner-copy"><p class="banner-kicker">The first collection</p><h1>Pajamas for<br>sleeping in.</h1>
-        <p>100% silk and 100% cotton pajamas, and cashmere blend knits for winter.</p>
-        <a class="btn light" href="#/shop">Shop all pajamas</a></div>
-    </section>
-
-    <section class="sec santa">
-      <div class="sec-head"><div><p class="santa-kicker">New campaign</p><h2>Heard Santa's in town.</h2><p>Three new knit sets for December, in a soft cashmere blend.</p></div><a class="link" href="#/shop/santa">Shop the campaign</a></div>
-      <div class="grid three rail" role="group" aria-label="The campaign sets">${P.filter(p => p.santa).map(card).join('')}</div>
+      <div class="banner-copy"><p class="banner-script">After Hours</p><h1>New drops for nights in</h1></div>
+      <a class="boxlink" href="#/shop/santa">Shop new in</a>
     </section>
 
     <section class="sec">
-      <div class="sec-head"><h2>Shop by fabric</h2></div>
-      <div class="tiles two">${TILES.map(([k, pic]) => `<a href="#/shop/${k}">${img(pic, CATS[k].title)}<span><b>${CATS[k].title}</b><i>${tileNote(k)}</i></span></a>`).join('')}</div>
+      <div class="sec-head"><h2>Shop by category</h2></div>
+      <div class="tabs" role="tablist" aria-label="Shop by category">${[['best', 'Best sellers'], ['santa', 'New in'], ['silk', 'Silk'], ['cotton', 'Cotton']].map(([k, t], i) => `<button class="${i ? '' : 'on'}" role="tab" aria-selected="${!i}" data-besttab="${k}">${t}</button>`).join('')}</div>
+      <div class="grid" id="best-grid" role="group" aria-label="Shop by category">${bestGrid('best')}</div>
+      <div class="sec-more"><a class="pill" href="#/shop">Shop all</a></div>
     </section>
 
+    <a class="strip" href="#/shop/santa">${img('p-knit-santa-front', 'The Santa leopard knit set')}<div><b>Santa's in Town</b><span>shop the knit sets ›</span></div></a>
+
     <section class="sec">
-      <div class="sec-head"><h2>Bestsellers</h2><a class="link" href="#/shop">Shop all</a></div>
-      <div class="tabs" role="tablist" aria-label="Bestsellers by fabric">${[['best', 'Bestsellers'], ['silk', 'Silk'], ['cotton', 'Cotton']].map(([k, t], i) => `<button class="${i ? '' : 'on'}" role="tab" aria-selected="${!i}" data-besttab="${k}">${t}</button>`).join('')}</div>
-      <div class="grid five rail" id="best-grid" role="group" aria-label="Bestsellers">${bestGrid('best')}</div>
+      <div class="tiles two">${TILES.map(([k, pic]) => `<a href="#/shop/${k}">${img(pic, CATS[k].title, 0, '', WIDE)}<span><em class="boxlink">${CATS[k].title} sets</em></span></a>`).join('')}</div>
     </section>
 
     ${tryonHTML()}
 
     <section class="sec spread">
-      <div class="spread-copy"><p class="eyebrow">Checked in</p><h2>Pajamas that leave the room</h2>
-        <p>Sets made to be slept in, and good enough to wear down the corridor and across the lobby.</p>
-        <a class="link" href="#/shop">Shop all pajamas</a></div>
+      <div class="spread-copy"><h2>Pajamas that leave the room</h2>
+        <p>Made to be slept in, and good enough to wear down the corridor and across the lobby.</p></div>
       <div class="spread-pics">
-        <a href="#/shop/cotton">${img('l-hotel-cart', 'Two friends in Somnia pajamas riding a brass luggage cart down a hotel corridor')}</a>
-        <a href="#/shop/silk">${img('l-hotel-lobby', 'Two friends in Somnia pajamas wheeling a luggage cart across a checkered lobby floor')}</a>
+        <a href="#/shop/cotton">${img('l-hotel-cart', 'Two friends in Somnia pajamas riding a brass luggage cart down a hotel corridor', 0, '', WIDE)}<em class="boxlink">Shop cotton</em></a>
+        <a href="#/shop/silk">${img('l-hotel-lobby', 'Two friends in Somnia pajamas wheeling a luggage cart across a checkered lobby floor', 0, '', WIDE)}<em class="boxlink">Shop silk</em></a>
       </div>
     </section>
 
     <section class="sec" id="quiz">${finderHTML()}</section>
 
     <section class="sec journal">
-      <div class="sec-head"><h2>From the journal</h2><a class="link" href="${JOURNAL}">All guides</a></div>
+      <div class="sec-head"><h2>From the journal</h2></div>
       <ul>${[['bridal-pajamas-wedding-morning', 'Bridal pajamas: what to wear on the wedding morning'], ['how-to-choose-pajamas-as-a-gift', 'How to choose pajamas as a gift'], ['silk-vs-cotton-pajamas', 'Silk vs cotton pajamas'], ['how-to-care-for-feather-trim-pajamas', 'How to care for feather trim pajamas']].map(([h, t]) => `<li><a href="${JOURNAL}/${h}">${t}<span aria-hidden="true">Read</span></a></li>`).join('')}</ul>
+      <div class="sec-more"><a class="pill" href="${JOURNAL}">All guides</a></div>
     </section>
 
-    <section class="statement"><p>Somnia is the Latin word for dreams. We make the things you wear to get there, cut to be slept in and good enough to be seen in.</p>
+    <section class="statement"><h2>About Somnia</h2>
+      <p>Somnia is a women's fashion label named after the Latin word for dreams. Our first drop is sleepwear and loungewear: feather-trim satin, leopard prints, brushed cotton checks and soft knit sets for winter. More drops are on the way, and every set is 30% off right now.</p>
       <a class="link" href="#/about">Our story</a></section>`;
   },
 
@@ -410,7 +407,7 @@ const views = {
       </div>
     </section>
 
-    <section class="sec"><div class="sec-head"><h2>You may also like</h2><a class="link" href="#/shop">Shop all</a></div><div class="grid three rail" role="group" aria-label="You may also like">${others.map(card).join('')}</div></section>
+    <section class="sec"><div class="sec-head"><h2>You'll also love</h2></div><div class="grid three rail" role="group" aria-label="You may also like">${others.map(card).join('')}</div></section>
 
     <div class="buybar" id="buybar"><span><b>${p.name}</b>${money(p.price)}</span><button class="btn" data-buybar>Add to bag</button></div>`;
   },
@@ -431,7 +428,7 @@ const views = {
 
   about() {
     return `<section class="page-head"><h1>Our story</h1>
-        <p>Somnia is the Latin word for dreams. We make pajamas around one idea: what you wear to bed should feel as considered as what you wear out. We are based in California.</p></section>
+        <p>Somnia is the Latin word for dreams. We are a women's fashion label based in California. Our first drop is sleepwear and loungewear, made around one idea: what you wear in should feel as considered as what you wear out.</p></section>
       <section class="feature">
         <div class="feature-pic">${img('l-hotel-lobby', 'Two friends in Somnia pajamas wheeling a luggage cart across a checkered lobby floor')}</div>
         <div class="feature-copy"><h2>A small range, on purpose</h2>
@@ -591,7 +588,7 @@ function route() {
   }
   const view = name === '' || name === 'quiz' ? views.home : views[name] && name !== 'home' && name !== 'missing' ? views[name] : views.missing;
   $('#app').innerHTML = view(arg);
-  const titles = { '': 'Pajamas for sleeping in', quiz: 'Sleeper quiz', shop: (CATS[arg] || CATS.all).title, p: byId(arg)?.name, about: 'Our story', track: 'Track your order', care: 'Care', wishlist: 'Wishlist', bedding: 'Shop all', returns: 'Returns & refunds', shipping: 'Shipping', terms: 'Terms of service', privacy: 'Privacy', faq: 'FAQ', blog: window.SOMNIA_TITLE };
+  const titles = { '': "Women's fashion", quiz: 'Sleeper quiz', shop: (CATS[arg] || CATS.all).title, p: byId(arg)?.name, about: 'Our story', track: 'Track your order', care: 'Care', wishlist: 'Wishlist', bedding: 'Shop all', returns: 'Returns & refunds', shipping: 'Shipping', terms: 'Terms of service', privacy: 'Privacy', faq: 'FAQ', blog: window.SOMNIA_TITLE };
   if (window.SOMNIA_FIRST === undefined) window.SOMNIA_FIRST = 1; else document.title = `${titles[name] || 'Not found'} | Somnia`;
   closeDrawers(true);
   window.scrollTo({ top: 0, behavior: 'instant' });
@@ -894,6 +891,10 @@ document.addEventListener('submit', e => {
   new MutationObserver(sync).observe(app, { childList: true });
   sync();
 })();
+
+/* ================= v67 ================= */
+document.documentElement.classList.remove('night');   // the night look went with the old brand
+document.addEventListener('click', e => { if (e.target.closest('[data-help]')) { e.stopPropagation(); document.querySelector('.chat-fab')?.click(); } });
 
 
 /* ================= real addresses =================
