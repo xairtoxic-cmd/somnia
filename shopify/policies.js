@@ -77,7 +77,7 @@ const POLICIES = {
 
 const FAQS = [
   ['Products', [
-    ['What are your clothes made from?', 'Our pajama sets are 100% silk or 100% cotton. Silk for the Feather, Leopard Shirt, Leopard Cami, Prowling Leopard, Big Cat, Watercolour and Cake sets and the Toile robe; cotton for the Check, Gingerbread and Striped sets. The three knit lounge sets in the Santa campaign are a cashmere blend. Our clothing comes in other fabrics, including polyester blends, viscose and cotton denim, and some pieces are trimmed with natural feathers or shells. The exact fabric is listed under Fabric on every product page.'],
+    ['What are your clothes made from?', 'Our sleepwear is 100% silk: the Feather, Leopard Shirt and Leopard Cami sets and the Toile robe. Our clothing comes in other fabrics, including polyester blends, viscose and nylon, and some pieces are trimmed with natural feathers or shells. The exact fabric is listed under Fabric on every product page.'],
     ['What is the eye mask made from?', 'Silk, with a ruffled silk edge and a silk-covered elastic strap.'],
     ['How do I pick a size?', 'Our sets are cut relaxed, so take your usual size, or one down for a closer fit. There is a size guide and a size finder next to the size buttons on every pajama page. Clothing sizes vary by piece and by colour, and each product page shows the sizes that colour comes in. Some sequin pieces are made to order and need 5 extra working days, which the product page tells you.'],
   ]],
@@ -96,16 +96,16 @@ const FAQS = [
     ['Can I return part of a gift set?', 'No. Sets bought at a set price are returned as a whole.'],
   ]],
   ['Offers', [
-    ['How does the sale work?', 'Every pajama set and knit set is on sale at 30% off. Clothing is at full price. The old price is shown crossed out and the saving is on the badge. You can see them all on the Sale page.'],
+    ['How does the sale work?', 'Silk sleepwear is on sale at 30% off. Clothing is at full price. The old price is shown crossed out and the saving is on the badge. You can see them all on the Sale page.'],
     ['How do I get the free eye mask?', 'When the rest of your bag reaches $450, the Five More Minutes Eye Mask is free. The bar at the top of your bag shows how close you are.'],
-    ['What is a gift set?', 'Add the eye mask with any pajama set and the mask is $20 less.'],
+    ['What is a gift set?', 'Add the eye mask with any sleepwear set and the mask is $20 less.'],
   ]],
   ['Help', [
     ['How do I reach you?', `Use the chat in the corner of any page, or write to ${reach()}. If you ask the chat for a person, it puts you through to our team.`],
     ['When is your team available?', 'Monday to Friday, 10am to 6pm Eastern. In busy holiday weeks we are often on at weekends too. The chat can track orders and answer questions at any time.'],
   ]],
   ['Care', [
-    ['How do I wash my set?', 'Each pajama and knit set has its own care note under Care on its product page, and they are all listed on the Care page. As a rule: cold wash, like colours, no bleach or softener, and dry out of direct sun. For clothing, follow the care label sewn inside the garment.'],
+    ['How do I wash my set?', 'Each sleepwear set has its own care note under Care on its product page, and they are all listed on the Care page. As a rule: cold wash, like colours, no bleach or softener, and dry out of direct sun. For clothing, follow the care label sewn inside the garment.'],
     ['How do I wash the silk eye mask?', 'By hand in cold water with a mild detergent. Press the water out in a towel and dry it flat. Do not wring or tumble dry.'],
   ]],
 ];

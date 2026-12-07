@@ -28,16 +28,6 @@ const P = [
     careLong: 'Hand wash cold or dry clean. Keep the feather trim out of water where you can, shake it out and let it air dry, and never tumble dry or iron over the feathers.',
     lede: 'The one for getting ready, staying in and being photographed. An oversized satin shirt and wide-leg trouser in cream, with feather cuffs and feather hems that move when you do.',
     details: ['Oversized shirt with notch lapel collar and covered buttons', 'Dropped shoulder and wide sleeve with feather cuffs', 'Wide-leg trouser with elastic waist and feather hems', 'Model wears size S'] },
-  { id: 'forest-check-set', name: 'Brushed Cotton Check Pajama Set', fabric: 'cotton', fabricName: '100% brushed cotton', cat: 'cotton', price: 140, was: 200, colour: 'Forest', hex: '#4a4a3c', img: 'p-check-front', word: 'check', video: 'forest-check-set-walk',
-    gallery: ['p-check-side', 'p-check-arms', 'p-check-pockets'],
-    colours: [
-      { name: 'Forest', hex: '#4a4a3c', img: 'p-check-front', video: 'forest-check-set-walk', gallery: ['l-check-bed', 'p-check-side', 'p-check-arms', 'p-check-pockets'] },
-      { name: 'Cloud', hex: '#e9e7e2', img: 'p-check-cloud-front', video: 'check-set-walk-cloud', gallery: ['p-check-cloud-side', 'p-check-cloud-arms', 'p-check-cloud-pockets'] },
-    ],
-    fab: { name: '100% brushed cotton', line: 'A soft cotton brushed on the surface so it feels warm the moment you put it on, woven in a fine check.', care: 'Machine wash cold', feel: 'Soft, brushed, warm', warmth: 4 },
-    pitch: 'for cold nights and slow mornings.',
-    lede: 'A long-sleeve shirt and wide-leg trouser in brushed cotton check, with contrast piping and Somnia stitched on the chest. In dark forest green or pale cloud grey.',
-    details: ['Oversized shirt with notch collar and contrast piping', 'Wide-leg trouser with pockets', 'Somnia embroidered on the chest and at the waist', 'Model wears size S'] },
   { id: 'leopard-shirt-set', name: 'Leopard Print Silk Shirt & Shorts Pajama Set', fabric: 'silk', fabricName: '100% silk satin', cat: 'silk', price: 305, was: 435, colour: 'Leopard', hex: '#a9773f', img: 'p-leopard-shirt-front', word: 'leopard', video: 'leopard-shirt-set-walk', filmBg: '#bbb6ae',
     gallery: ['p-leopard-shirt-side', 'p-leopard-shirt-arms', 'p-leopard-shirt-hip'],
     fab: { name: '100% silk satin', line: 'A fluid silk satin with a soft sheen, printed all over in a small golden leopard spot.', care: 'Machine wash cold, in a bag' },
@@ -50,60 +40,12 @@ const P = [
     pitch: 'the least you can wear to bed. the most fun.',
     lede: 'A scoop-neck cami and a low-rise short in 100% silk, in big-spot leopard, with thin straps and a blush pink trim. Made for warm nights and warm sleepers.',
     details: ['Scoop-neck cami with thin straps', 'Low-rise short', 'Blush pink trim at the neckline and waist', 'Model wears size S'] },
-  { id: 'leopard-prowl-set', name: 'Prowling Leopard Silk Pajama Set', fabric: 'silk', fabricName: '100% silk', cat: 'silk', price: 305, was: 435, colour: 'Ivory', hex: '#efe6d8', img: 'p-prowl-front', video: 'leopard-prowl-set-walk',
-    gallery: ['p-prowl-side', 'p-prowl-arms', 'p-prowl-hip'],
-    fab: { name: '100% silk', line: 'A smooth ivory silk, printed with large hand-drawn leopards and finished with dark piping.', care: 'Machine wash cold, in a bag' },
-    lede: 'A long-sleeve shirt and wide-leg trouser in ivory 100% silk, with big prowling leopards drawn across it and dark piping at every edge. The grown-up leopard.',
-    details: ['Shirt with notch collar, chest pocket and dark piping', 'Wide-leg trouser with elastic waist', 'Large prowling leopard print', 'Model wears size S'] },
-  { id: 'big-cat-cami-set', name: 'Big Cat Print Silk Cami & Trouser Pajama Set', fabric: 'silk', fabricName: '100% silk', cat: 'silk', price: 305, was: 435, colour: 'Ivory', hex: '#f1e8dc', img: 'p-bigcat-front', video: 'big-cat-cami-set-walk',
-    gallery: ['l-bigcat-sofa', 'p-bigcat-side', 'p-bigcat-arms', 'p-bigcat-hands-back'],
-    fab: { name: '100% silk', line: 'A smooth ivory silk, printed with oversized hand-painted leopards in black with flecks of cobalt blue.', care: 'Machine wash cold, in a bag' },
-    lede: 'A loose cami with thin straps and a wide-leg trouser with a deep turned-up cuff, in ivory 100% silk with oversized painted leopards and a few cobalt-blue spots.',
-    details: ['V-neck cami with thin straps', 'Wide-leg trouser with elastic waist and turned-up cuff', 'Oversized leopard print with cobalt-blue spots', 'Model wears size S'] },
-  { id: 'cake-satin-set', name: 'Cake Print Silk Satin Pajama Set', fabric: 'silk', fabricName: '100% silk satin', cat: 'silk', price: 305, was: 435, colour: 'Butter', hex: '#f5ecc0', img: 'p-cake-front', video: 'cake-set-walk',
-    gallery: ['p-cake-side', 'p-cake-arms'],
-    fab: { name: '100% silk satin', line: 'A fluid silk satin with a soft sheen in pale butter yellow, printed all over with little vintage cakes.', care: 'Machine wash cold, in a bag' },
-    lede: 'A long-sleeve shirt and wide-leg trouser in butter-yellow satin, covered in heart cakes, cherry cakes and tiered cakes. Pajamas for birthdays, and for every night that should feel like one.',
-    details: ['Relaxed shirt with notch collar, piping and cuffed sleeves', 'Wide-leg trouser with elastic waist', 'All-over cake print', 'Model wears size S'] },
   { id: 'toile-lace-robe', name: 'Toile Print Silk Satin Robe with Lace Trim', fabric: 'silk', fabricName: '100% silk satin with lace trim', cat: 'silk', price: 305, was: 435, colour: 'Rose', hex: '#e56a9c', img: 'p-toile-front', video: 'toile-robe-walk', robe: 1,
     gallery: ['p-toile-side', 'p-toile-arms', 'p-toile-hands-back'],
     fab: { name: '100% silk satin with lace trim', line: 'A fluid silk satin with a soft sheen in pale pink, printed with a raspberry toile of trees and deer and finished with scalloped lace.', care: 'Hand wash cold or dry clean' },
     careLong: 'Hand wash cold or dry clean. Wash it on its own the first time, keep the lace away from zips and hooks, skip the bleach and fabric softener, and dry flat out of direct sun.',
     lede: 'A mid-calf wrap robe in pale pink satin, printed with a raspberry toile of trees and deer. Lace runs down the front and opens into wide bell cuffs, and the belt ties in a bow.',
     details: ['Wrap front with a lace-trimmed neckline and front edge', 'Wide bell cuffs in scalloped lace', 'Matching printed belt', 'Falls to mid-calf', 'Model wears size S'] },
-  { id: 'gingerbread-set', name: 'Gingerbread Brushed Cotton Holiday Pajama Set', fabric: 'cotton', fabricName: '100% brushed cotton', cat: 'cotton', price: 145, was: 207, colour: 'Cream', hex: '#efe2cf', img: 'p-ginger-front', video: 'gingerbread-set-walk',
-    gallery: ['p-ginger-side', 'p-ginger-arms', 'p-ginger-pockets'],
-    fab: { name: '100% brushed cotton', line: 'A soft cotton brushed on the surface so it feels warm the moment you put it on, in cream with a knit-style holiday pattern.', care: 'Machine wash cold', feel: 'Soft, brushed, warm', warmth: 4 },
-    lede: 'A long-sleeve shirt and wide-leg trouser in brushed cream cotton, banded with gingerbread figures, little green trees and red stitching. For December mornings and matching photos.',
-    details: ['Shirt with notch collar and chest pocket', 'Wide-leg trouser with elastic waist and pockets', 'Banded gingerbread and tree pattern', 'Model wears size S'] },
-  { id: 'watercolour-set', name: 'Watercolour Print Silk Pajama Set', fabric: 'silk', fabricName: '100% silk', cat: 'silk', price: 305, was: 435, colour: 'Watercolour', hex: '#b9c4e6', img: 'p-water-front', video: 'watercolour-set-walk',
-    gallery: ['p-water-side', 'p-water-arms'],
-    fab: { name: '100% silk', line: 'A smooth silk printed with soft washes of blue, green, orange and pink that run into each other like wet paint.', care: 'Machine wash cold, in a bag' },
-    lede: 'A long-sleeve shirt and wide-leg trouser in 100% silk, printed like a watercolour: periwinkle, leaf green, orange and pink bleeding into each other. No two panels look the same.',
-    details: ['Shirt with notch collar, contrast trim and a chest pocket', 'Wide-leg trouser with elastic waist and a piped cuff', 'All-over watercolour print', 'Model wears size S'] },
-  { id: 'stripe-couples-set', name: 'His & Hers Striped Cotton Pajama Set', fabric: 'cotton', fabricName: '100% cotton', cat: 'cotton', price: 160, was: 229, pair: 1, colour: 'Blush & Sand', hex: '#e6cfc0', img: 'p-stripe-front', video: 'stripe-couples-set-walk',
-    gallery: ['p-stripe-lean', 'p-stripe-arms', 'p-stripe-straight'],
-    fab: { name: '100% cotton', line: 'Pure cotton with a woven stripe: soft, breathable and easy to wash, and it gets softer every time.', care: 'Machine wash cold' },
-    lede: 'Two matching sets in one: hers in cream with a fine blush stripe, his in sand with a brown stripe. Long-sleeve shirts and straight trousers in 100% cotton, sold together as a pair. Pick a size for each of you.',
-    details: ['Two full sets: a shirt and trouser for her, a shirt and trouser for him', 'Notch collar and button front on both shirts', 'Elastic-waist trousers with pockets', '100% cotton', 'Choose her size and his size separately'] },
-  { id: 'santa-knit-set', name: 'Santa Leopard Cashmere Blend Knit Holiday Set', fabric: 'cotton', fabricName: 'Cashmere blend knit', cat: 'santa', santa: 1, price: 155, was: 221, colour: 'Santa leopard', hex: '#8a5a3a', img: 'p-knit-santa-front', video: 'santa-knit-set-walk',
-    gallery: ['p-knit-santa-side', 'p-knit-santa-pockets', 'p-knit-santa-arms'],
-    fab: { name: 'Cashmere blend knit', kicker: 'Soft and warm', line: 'A thick, soft cashmere blend knit with the pattern knitted into the fabric: brown leopard spots with a Santa in a red hat tucked between them.', care: 'Hand wash cold or dry clean', feel: 'Soft, thick, warm', warmth: 5 },
-    careLong: 'Hand wash cold with a wool or cashmere detergent, or dry clean. Do not wring: press the water out in a towel, reshape while damp and dry flat, because hanging a wet knit stretches it. Do not bleach or tumble dry.',
-    lede: 'The set the campaign is named after. A cropped crew-neck sweater and wide-leg trouser in a brown leopard cashmere blend knit, with small Santa faces in red hats hiding between the spots. Festive from across the room, funny up close.',
-    details: ['Cropped crew-neck sweater with wide sleeves', 'Wide-leg trouser with a fold-over waistband and drawstring', 'Leopard and Santa pattern knitted in', 'Cashmere blend knit', 'Model wears size S'] },
-  { id: 'leopard-knit-set', name: 'Leopard Cashmere Blend Knit Lounge Set', fabric: 'cotton', fabricName: 'Cashmere blend knit', cat: 'santa', santa: 1, price: 150, was: 214, colour: 'Leopard', hex: '#b08a5a', img: 'p-knit-leopard-front', video: 'leopard-knit-set-walk',
-    gallery: ['p-knit-leopard-side', 'p-knit-leopard-hips', 'p-knit-leopard-arms'],
-    fab: { name: 'Cashmere blend knit', kicker: 'Soft and warm', line: 'A thick, soft cashmere blend knit with a large leopard spot knitted in, in tan and dark brown.', care: 'Hand wash cold or dry clean', feel: 'Soft, thick, warm', warmth: 5 },
-    careLong: 'Hand wash cold with a wool or cashmere detergent, or dry clean. Do not wring: press the water out in a towel, reshape while damp and dry flat, because hanging a wet knit stretches it. Do not bleach or tumble dry.',
-    lede: 'A cropped crew-neck sweater and wide-leg trouser in a tan and brown leopard cashmere blend knit. Warm enough for the sofa in December, good enough to answer the door in.',
-    details: ['Cropped crew-neck sweater with wide sleeves', 'Wide-leg trouser with a fold-over waistband and drawstring', 'Large leopard pattern knitted in', 'Cashmere blend knit', 'Model wears size S'] },
-  { id: 'burgundy-knit-set', name: 'Burgundy Cashmere Blend Knit Lounge Set', fabric: 'cotton', fabricName: 'Cashmere blend knit', cat: 'santa', santa: 1, price: 130, was: 186, colour: 'Burgundy', hex: '#5a1f2a', img: 'p-knit-burgundy-front', video: 'burgundy-knit-set-walk',
-    gallery: ['p-knit-burgundy-side', 'p-knit-burgundy-hands-back', 'p-knit-burgundy-arms'],
-    fab: { name: 'Cashmere blend knit', kicker: 'Soft and warm', line: 'A thick, soft cashmere blend knit in a deep burgundy, plain so the colour does the work.', care: 'Hand wash cold or dry clean', feel: 'Soft, thick, warm', warmth: 5 },
-    careLong: 'Hand wash cold with a wool or cashmere detergent, or dry clean. Do not wring: press the water out in a towel, reshape while damp and dry flat, because hanging a wet knit stretches it. Do not bleach or tumble dry.',
-    lede: 'A cropped crew-neck sweater and wide-leg trouser in deep burgundy cashmere blend knit. The quiet one of the three: one colour, head to ankle, for the days between the parties.',
-    details: ['Cropped crew-neck sweater with wide sleeves', 'Wide-leg trouser with a fold-over waistband and drawstring', 'Solid burgundy knit', 'Cashmere blend knit', 'Model wears size S'] },
   { id: 'silk-eye-mask', name: 'Five More Minutes Silk Sleep Mask', fabric: 'silk', fabricName: '100% silk', cat: 'silk', price: 58, was: 68, colour: 'Cream', hex: '#efe3cc', img: 'p-eye-mask', oneSize: 1,
     fab: { name: '100% silk', line: 'Smooth silk with a soft sheen, cool against the skin and gentle on lashes and hair.', care: 'Hand wash cold' },
     careLong: 'Hand wash cold with a mild detergent, press the water out in a towel and dry flat out of direct sun. Do not wring, bleach or tumble dry.',
@@ -124,7 +66,7 @@ const P = [
     fab: {"name": "97% polyester, 3% elastane, natural feather trim", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
     lede: "A fitted off-the-shoulder mini dress with a boa of natural white feathers and black accents. The feathers are made as separate sleeves that slip over the arms and frame the shoulders.",
     details: ["Off-the-shoulder neckline", "Fitted shape, mini length", "Separate sleeves in natural white feathers with black accents"] },
-  {"id": "mystique-fishtail-skirt", "name": "Mystique Fishtail Skirt", "cat": "skirts", "wear": 1, "price": 360, "fabricName": "97% polyester, 3% elastane", "colour": "Black", "hex": "#17161a", "img": "p-m003-01",
+  {"id": "mystique-fishtail-skirt", "name": "Mystique Fishtail Skirt", "cat": "tops", "wear": 1, "price": 360, "fabricName": "97% polyester, 3% elastane", "colour": "Black", "hex": "#17161a", "img": "p-m003-01",
     colours: [
       {"name": "Black", "hex": "#17161a", "img": "p-m003-01", "gallery": ["p-m003-02", "p-m003-03", "p-m003-04"], "sizes": ["XS", "S", "M", "L"]},
     ],
@@ -181,7 +123,7 @@ const P = [
     fab: {"name": "95% polyester, 5% spandex", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
     lede: "A long gown in large raised sequins that look like drops of water and sea foam, with a halter neck and cutouts at the waist.",
     details: ["Large raised sequins", "Halter neck", "Cutouts at the waist", "Floor length"] },
-  {"id": "luna-cape-midi-skirt", "name": "Luna Cape Sequin Skirt", "cat": "skirts", "wear": 1, "price": 645, "fabricName": "95% polyester, 5% spandex", "colour": "Pink", "hex": "#f3b9c6", "img": "p-m021-01",
+  {"id": "luna-cape-midi-skirt", "name": "Luna Cape Sequin Skirt", "cat": "tops", "wear": 1, "price": 645, "fabricName": "95% polyester, 5% spandex", "colour": "Pink", "hex": "#f3b9c6", "img": "p-m021-01",
     colours: [
       {"name": "Pink", "hex": "#f3b9c6", "img": "p-m021-01", "gallery": ["p-m021-02", "p-m021-03"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
       {"name": "Blue", "hex": "#a9cdea", "img": "p-m022-01", "gallery": ["p-m022-02"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
@@ -213,7 +155,7 @@ const P = [
     fab: {"name": "95% polyester, 5% spandex", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
     lede: "A halter top in mesh covered with large raised sequins, inspired by sunlight on the surface of the sea.",
     details: ["Halter neck", "Large raised sequins on mesh", "Pairs with the Lumina mini skirt"] },
-  {"id": "lumina-mini-skirt", "name": "Lumina Sequin Mini Skirt", "cat": "skirts", "wear": 1, "price": 360, "fabricName": "95% polyester, 5% spandex", "colour": "Red", "hex": "#c8102e", "img": "p-m032-01",
+  {"id": "lumina-mini-skirt", "name": "Lumina Sequin Mini Skirt", "cat": "tops", "wear": 1, "price": 360, "fabricName": "95% polyester, 5% spandex", "colour": "Red", "hex": "#c8102e", "img": "p-m032-01",
     colours: [
       {"name": "Red", "hex": "#c8102e", "img": "p-m032-01", "gallery": ["p-m032-02", "p-m032-03"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
       {"name": "Pink", "hex": "#f3b9c6", "img": "p-m033-01", "gallery": ["p-m033-02", "p-m033-03"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
@@ -269,7 +211,7 @@ const P = [
     fab: {"name": "62% viscose, 32% nylon, 6% spandex, natural shells", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
     lede: "A halter top in soft stretch fabric, finished with natural shells.",
     details: ["Halter neck", "Soft stretch fabric", "Natural shell trim", "Pairs with the Pearl Tide mini skirt"] },
-  {"id": "pearl-tide-mini-skirt", "name": "Pearl Tide Shell Mini Skirt", "cat": "skirts", "wear": 1, "price": 610, "fabricName": "62% viscose, 32% nylon, 6% spandex, natural shells", "colour": "Ivory", "hex": "#efe9dc", "img": "p-m052-01",
+  {"id": "pearl-tide-mini-skirt", "name": "Pearl Tide Shell Mini Skirt", "cat": "tops", "wear": 1, "price": 610, "fabricName": "62% viscose, 32% nylon, 6% spandex, natural shells", "colour": "Ivory", "hex": "#efe9dc", "img": "p-m052-01",
     colours: [
       {"name": "Ivory", "hex": "#efe9dc", "img": "p-m052-01", "gallery": ["p-m052-02", "p-m052-03", "p-m052-04", "p-m052-05", "p-m052-06"], "sizes": ["XS", "S", "M", "L"]},
     ],
@@ -313,64 +255,6 @@ const P = [
     fab: {"name": "97% polyester, 3% elastane", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
     lede: "A cropped top with a full gathered \"cloud\" front and thin straps. The soft stretch fabric has a light sheen, sits close and keeps its shape.",
     details: ["Cropped length", "Gathered front", "Thin straps"] },
-  {"id": "wide-jeans", "name": "Low-Rise Wide Jeans", "cat": "pants", "wear": 1, "price": 280, "fabricName": "100% cotton", "colour": "Blue wash", "hex": "#9db7d1", "img": "p-m060-01",
-    colours: [
-      {"name": "Blue wash", "hex": "#9db7d1", "img": "p-m060-01", "gallery": ["p-m060-02", "p-m060-03", "p-m060-04", "p-m060-05", "p-m060-06"], "sizes": ["28", "29"]},
-    ],
-    fab: {"name": "100% cotton", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "Low-rise jeans with a wide leg and a loose, nineties shape, finished with contrast white details.",
-    details: ["Low rise", "Wide leg", "Contrast white details", "Sizes are waist sizes"] },
-  {"id": "baggy-jeans", "name": "Baggy High-Rise Jeans", "cat": "pants", "wear": 1, "price": 280, "fabricName": "100% cotton", "colour": "Blue wash", "hex": "#9db7d1", "img": "p-m061-01",
-    colours: [
-      {"name": "Blue wash", "hex": "#9db7d1", "img": "p-m061-01", "gallery": ["p-m061-02", "p-m061-03", "p-m061-04", "p-m061-05", "p-m061-06"], "sizes": ["25", "26", "27", "28", "29"]},
-    ],
-    fab: {"name": "100% cotton", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "High-rise baggy jeans with a wide leg and a worn, vintage wash.",
-    details: ["High rise", "Wide leg", "Worn vintage wash", "Sizes are waist sizes"] },
-  {"id": "redflag-jeans", "name": "Redflag Straight Red Jeans", "cat": "pants", "wear": 1, "price": 280, "fabricName": "100% cotton", "colour": "Red", "hex": "#c8102e", "img": "p-m062-01",
-    colours: [
-      {"name": "Red", "hex": "#c8102e", "img": "p-m062-01", "gallery": ["p-m062-02", "p-m062-03", "p-m062-04", "p-m062-05", "p-m062-06"], "sizes": ["26", "27", "28", "29", "30"]},
-    ],
-    fab: {"name": "100% cotton", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "Straight jeans in a strong red, with a high rise. The leg is relaxed and the fit at the waist is clean.",
-    details: ["High rise", "Straight leg", "Sizes are waist sizes"] },
-  {"id": "reverse-jeans", "name": "Reverse Layered-Waist Jeans", "cat": "pants", "wear": 1, "price": 280, "fabricName": "100% cotton", "colour": "Blue wash", "hex": "#9db7d1", "img": "p-m063-01",
-    colours: [
-      {"name": "Blue wash", "hex": "#9db7d1", "img": "p-m063-01", "gallery": ["p-m063-02", "p-m063-03", "p-m063-04", "p-m063-05", "p-m063-06"], "sizes": ["28"]},
-    ],
-    fab: {"name": "100% cotton", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "Loose jeans that sit on the hip, with wide straight legs and a waistband designed to look layered.",
-    details: ["Sits on the hip", "Wide straight leg", "Layered-look waistband", "Sizes are waist sizes"] },
-  {"id": "top-and-harem-pants-set", "name": "Printed Top & Harem Pants Set", "cat": "sets", "wear": 1, "price": 305, "fabricName": "80% Tencel, 20% nylon", "colour": "Floral", "hex": "#e9dfd2", "img": "p-m064-01",
-    colours: [
-      {"name": "Floral", "hex": "#e9dfd2", "img": "p-m064-01", "gallery": ["p-m064-02", "p-m064-03", "p-m064-04", "p-m064-05", "p-m064-06", "p-m064-07", "p-m064-08"], "sizes": ["XS-S", "M-L"]},
-    ],
-    fab: {"name": "80% Tencel, 20% nylon", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A cropped top with full sleeves and a tie at the front, with matching harem trousers. Light, loose and romantic.",
-    details: ["Cropped top with full sleeves and a tie front", "Matching harem trousers", "Sold together as a two-piece set"] },
-  {"id": "viscose-two-piece-set", "name": "Viscose Top & Midi Skirt Set", "cat": "sets", "wear": 1, "price": 290, "fabricName": "95% viscose, 5% Lycra", "colour": "Brown", "hex": "#5a3626", "img": "p-m065-01",
-    colours: [
-      {"name": "Brown", "hex": "#5a3626", "img": "p-m065-01", "gallery": ["p-m065-02", "p-m065-03", "p-m065-04", "p-m065-05"], "sizes": ["XS-S", "M-L"]},
-    ],
-    fab: {"name": "95% viscose, 5% Lycra", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A fitted high-neck top and a gathered midi skirt in soft stretch viscose.",
-    details: ["Fitted top with a high neck", "Gathered midi skirt", "Sold together as a two-piece set"] },
-  {"id": "viscose-three-piece-set", "name": "Viscose Three-Piece Lounge Set", "cat": "sets", "wear": 1, "price": 315, "fabricName": "95% viscose, 5% Lycra", "colour": "Light blue", "hex": "#b7d3ea", "img": "p-m066-01",
-    colours: [
-      {"name": "Light blue", "hex": "#b7d3ea", "img": "p-m066-01", "gallery": ["p-m066-02", "p-m066-03", "p-m066-04", "p-m066-05", "p-m066-06", "p-m066-07", "p-m066-08"], "sizes": ["One size"]},
-      {"name": "Pink", "hex": "#f3b9c6", "img": "p-m067-01", "gallery": ["p-m067-02", "p-m067-03", "p-m067-04", "p-m067-05", "p-m067-06"], "sizes": ["One size", "One size tall"]},
-      {"name": "Brown", "hex": "#5a3626", "img": "p-m068-01", "gallery": ["p-m068-02", "p-m068-03", "p-m068-04", "p-m068-05", "p-m068-06"], "sizes": ["One size", "One size tall"]},
-    ],
-    fab: {"name": "95% viscose, 5% Lycra", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A cardigan, a long-sleeve top and wide-leg trousers in light stretch viscose. Three pieces for warm weather that work together or apart.",
-    details: ["Long cardigan", "Long-sleeve top", "Wide-leg trousers", "One size, with a tall option in some colours"] },
-  {"id": "qipao-jacket", "name": "Qipao Jacket", "cat": "jackets", "wear": 1, "price": 340, "fabricName": "81% polyester, 16% viscose, 3% spandex", "colour": "Light blue", "hex": "#b7d3ea", "img": "p-m069-01",
-    colours: [
-      {"name": "Light blue", "hex": "#b7d3ea", "img": "p-m069-01", "gallery": ["p-m069-02", "p-m069-03", "p-m069-04", "p-m069-05", "p-m069-06", "p-m069-07", "p-m069-08"], "sizes": ["S", "M"]},
-    ],
-    fab: {"name": "81% polyester, 16% viscose, 3% spandex", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A fitted jacket in the qipao style, with a high collar, short sleeves and knot fastenings down the front.",
-    details: ["High collar", "Short sleeves", "Knot fastenings", "Fitted shape"] },
   {"id": "qipao-mini-dress", "name": "Qipao Mini Dress", "cat": "dresses", "wear": 1, "price": 425, "fabricName": "80% polyester, 20% viscose", "colour": "Black", "hex": "#17161a", "img": "p-m070-01",
     colours: [
       {"name": "Black", "hex": "#17161a", "img": "p-m070-01", "gallery": ["p-m070-02", "p-m070-03", "p-m070-04", "p-m070-05", "p-m070-06", "p-m070-07"], "sizes": ["XS"]},
@@ -378,29 +262,6 @@ const P = [
     fab: {"name": "80% polyester, 20% viscose", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
     lede: "A fitted mini dress in the qipao style, with a high collar and knot fastenings.",
     details: ["High collar", "Knot fastenings", "Fitted shape, mini length"] },
-  {"id": "candy-obsession-godet-skirt", "name": "Candy Obsession Godet Midi Skirt", "cat": "skirts", "wear": 1, "price": 250, "fabricName": "80% nylon, 20% spandex", "colour": "Blueberry Mousse", "hex": "#a9cfe6", "img": "p-m071-01",
-    colours: [
-      {"name": "Blueberry Mousse", "hex": "#a9cfe6", "img": "p-m071-01", "gallery": ["p-m071-02", "p-m071-03", "p-m071-04", "p-m071-05", "p-m071-06", "p-m071-07", "p-m071-08"], "sizes": ["XS-S", "M-L"]},
-    ],
-    fab: {"name": "80% nylon, 20% spandex", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A fitted midi skirt in stretch jersey with soft draping, flaring out at the hem.",
-    details: ["Fitted through the hip", "Soft draping", "Flared hem, midi length"] },
-  {"id": "candy-obsession-flare-pants", "name": "Candy Obsession Flare Pants", "cat": "pants", "wear": 1, "price": 245, "fabricName": "80% nylon, 20% spandex", "colour": "Pink Marshmallow", "hex": "#f4c6d3", "img": "p-m072-01",
-    colours: [
-      {"name": "Pink Marshmallow", "hex": "#f4c6d3", "img": "p-m072-01", "gallery": ["p-m072-02", "p-m072-03", "p-m072-04", "p-m072-05"], "sizes": ["XS-S", "M-L"]},
-      {"name": "Lemon Sugar", "hex": "#f6d48a", "img": "p-m073-01", "gallery": ["p-m073-02", "p-m073-03", "p-m073-04", "p-m073-05", "p-m073-06"], "sizes": ["XS-S", "M-L"]},
-    ],
-    fab: {"name": "80% nylon, 20% spandex", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "High-waisted trousers in stretch jersey that flare from the knee and lengthen the leg.",
-    details: ["High waist", "Flare from the knee", "Stretch jersey"] },
-  {"id": "candy-obsession-mock-neck-top", "name": "Candy Obsession Mock-Neck Top", "cat": "tops", "wear": 1, "price": 315, "fabricName": "80% nylon, 20% spandex", "colour": "Pink Marshmallow", "hex": "#f4c6d3", "img": "p-m074-01",
-    colours: [
-      {"name": "Pink Marshmallow", "hex": "#f4c6d3", "img": "p-m074-01", "gallery": ["p-m074-02", "p-m074-03", "p-m074-04", "p-m074-05", "p-m074-06"], "sizes": ["XS-S", "M-L"]},
-      {"name": "Lemon Sugar", "hex": "#f6d48a", "img": "p-m075-01", "gallery": ["p-m075-02", "p-m075-03", "p-m075-04", "p-m075-05", "p-m075-06", "p-m075-07"], "sizes": ["XS-S", "M-L"]},
-    ],
-    fab: {"name": "80% nylon, 20% spandex", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A fitted sleeveless top with a high neck and soft ruching at the sides, in stretch jersey.",
-    details: ["High neck, sleeveless", "Ruched sides", "Stretch jersey"] },
   {"id": "lace-waist-halter-dress", "name": "Lace-Waist Halter Dress", "cat": "dresses", "wear": 1, "price": 430, "fabricName": "97% polyester, 3% elastane", "colour": "Light blue", "hex": "#b7d3ea", "img": "p-m076-01",
     colours: [
       {"name": "Light blue", "hex": "#b7d3ea", "img": "p-m076-01", "gallery": ["p-m076-02", "p-m076-03", "p-m076-04", "p-m076-05", "p-m076-06", "p-m076-07"], "sizes": ["XS-S", "M-L"]},
@@ -430,13 +291,6 @@ const P = [
     fab: {"name": "97% polyester, 3% elastane", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
     lede: "A midi dress with a cowl neckline that drops low at the front and an open back.",
     details: ["Cowl neckline", "Open back", "Midi length"] },
-  {"id": "double-breasted-blazer", "name": "Double-Breasted Blazer", "cat": "jackets", "wear": 1, "price": 345, "fabricName": "80% polyester, 20% viscose", "colour": "Grey", "hex": "#8d8d8f", "img": "p-m087-01",
-    colours: [
-      {"name": "Grey", "hex": "#8d8d8f", "img": "p-m087-01", "gallery": ["p-m087-02", "p-m087-03", "p-m087-04", "p-m087-05", "p-m087-06"], "sizes": ["XS", "S"]},
-    ],
-    fab: {"name": "80% polyester, 20% viscose", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A longer, slightly oversized double-breasted blazer in grey.",
-    details: ["Double-breasted front", "Longer length", "Slightly oversized"] },
   {"id": "knit-mini-dress", "name": "Gold-Button Knit Mini Dress", "cat": "dresses", "wear": 1, "price": 310, "fabricName": "62% viscose, 32% nylon, 6% spandex", "colour": "Black & Gold", "hex": "#17161a", "img": "p-m088-01",
     colours: [
       {"name": "Black & Gold", "hex": "#17161a", "img": "p-m088-01", "gallery": ["p-m088-02", "p-m088-03", "p-m088-04", "p-m088-05", "p-m088-06"], "sizes": ["XS", "S", "M", "L"]},
@@ -444,63 +298,7 @@ const P = [
     fab: {"name": "62% viscose, 32% nylon, 6% spandex", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
     lede: "A fitted long-sleeve mini dress in stretch viscose knit, in black with gold buttons down the front.",
     details: ["Stretch viscose knit", "Long sleeves", "Gold buttons"] },
-  {"id": "tailored-skort", "name": "Tailored Mini Skort", "cat": "skirts", "wear": 1, "price": 215, "fabricName": "80% polyester, 20% viscose", "colour": "Black", "hex": "#17161a", "img": "p-m089-01",
-    colours: [
-      {"name": "Black", "hex": "#17161a", "img": "p-m089-01", "gallery": ["p-m089-02", "p-m089-03", "p-m089-04", "p-m089-05"], "sizes": ["XS", "S", "M"]},
-      {"name": "Grey", "hex": "#8d8d8f", "img": "p-m090-01", "gallery": ["p-m090-02", "p-m090-03", "p-m090-04"], "sizes": ["XS", "S", "M"]},
-    ],
-    fab: {"name": "80% polyester, 20% viscose", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A tailored mini skort: it looks like a skirt and wears like shorts. Made to go with the blazers.",
-    details: ["Skirt front with shorts built in", "Mini length"] },
-  {"id": "long-sleeve-crewneck", "name": "Fitted Long-Sleeve Crewneck Top", "cat": "tops", "wear": 1, "price": 200, "fabricName": "Cotton and acrylic blend", "colour": "Grey", "hex": "#8d8d8f", "img": "p-m091-01",
-    colours: [
-      {"name": "Grey", "hex": "#8d8d8f", "img": "p-m091-01", "gallery": ["p-m091-02", "p-m091-03", "p-m091-04", "p-m091-05", "p-m091-06"], "sizes": ["S", "M", "L", "XL"]},
-      {"name": "Black", "hex": "#17161a", "img": "p-m092-01", "gallery": ["p-m092-02", "p-m092-03", "p-m092-04", "p-m092-05", "p-m092-06"], "sizes": ["XS", "S", "M", "L", "XL"]},
-      {"name": "White", "hex": "#f4f1ea", "img": "p-m093-01", "gallery": ["p-m093-02", "p-m093-03", "p-m093-04", "p-m093-05", "p-m093-06"], "sizes": ["XS", "S", "M", "L", "XL"]},
-    ],
-    fab: {"name": "Cotton and acrylic blend", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A fitted long-sleeve top with a crew neck. A plain layer for everything else, in grey, black and white.",
-    details: ["Crew neck", "Long sleeves", "Fitted shape"] },
-  {"id": "rounded-mini-skort", "name": "Rounded Mini Skort", "cat": "skirts", "wear": 1, "price": 215, "fabricName": "81% polyester, 16% viscose, 3% spandex", "colour": "Black", "hex": "#17161a", "img": "p-m094-01",
-    colours: [
-      {"name": "Black", "hex": "#17161a", "img": "p-m094-01", "gallery": ["p-m094-02", "p-m094-03", "p-m094-04", "p-m094-05", "p-m094-06"], "sizes": ["XS", "S", "M"]},
-    ],
-    fab: {"name": "81% polyester, 16% viscose, 3% spandex", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A mini skort with a rounded shape: it looks like a skirt and wears like shorts.",
-    details: ["Skirt front with shorts built in", "Mini length"] },
-  {"id": "fitted-button-down-shirt", "name": "Fitted Button-Down Shirt", "cat": "tops", "wear": 1, "price": 215, "fabricName": "65% polyester, 35% cotton", "colour": "White", "hex": "#f4f1ea", "img": "p-m095-01",
-    colours: [
-      {"name": "White", "hex": "#f4f1ea", "img": "p-m095-01", "gallery": ["p-m095-02", "p-m095-03", "p-m095-04", "p-m095-05"], "sizes": ["S", "M", "L"]},
-    ],
-    fab: {"name": "65% polyester, 35% cotton", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A fitted white shirt with a clean, classic shape.",
-    details: ["Fitted shape", "Button front", "Classic collar"] },
-  {"id": "fabric-bomber-jacket", "name": "Cropped Bomber Jacket", "cat": "jackets", "wear": 1, "price": 315, "fabricName": "77% polyester, 16% viscose, 7% spandex", "colour": "Beige", "hex": "#cdbfa8", "img": "p-m096-01",
-    colours: [
-      {"name": "Beige", "hex": "#cdbfa8", "img": "p-m096-01", "gallery": ["p-m096-02", "p-m096-03", "p-m096-04", "p-m096-05", "p-m096-06"], "sizes": ["S", "M"]},
-    ],
-    fab: {"name": "77% polyester, 16% viscose, 7% spandex", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A cropped, oversized bomber jacket in beige for spring and autumn.",
-    details: ["Cropped length", "Oversized shape", "Zip front"] },
-  {"id": "leather-look-blazer", "name": "Glossy Leather-Look Blazer", "cat": "jackets", "wear": 1, "price": 315, "fabricName": "50% polyurethane, 25% polyester, 25% cotton", "colour": "Green", "hex": "#3f4d33", "img": "p-m097-01",
-    colours: [
-      {"name": "Green", "hex": "#3f4d33", "img": "p-m097-01", "gallery": ["p-m097-02", "p-m097-03"], "sizes": ["S", "M"]},
-      {"name": "Olive", "hex": "#7d8a3a", "img": "p-m098-01", "gallery": ["p-m098-02", "p-m098-03"], "sizes": ["L"]},
-      {"name": "Burgundy", "hex": "#5a1426", "img": "p-m099-01", "gallery": ["p-m099-02", "p-m099-03"], "sizes": ["S", "M"]},
-      {"name": "Black", "hex": "#17161a", "img": "p-m100-01", "gallery": ["p-m100-02", "p-m100-03", "p-m100-04", "p-m100-05", "p-m100-06"], "sizes": ["L"]},
-      {"name": "Brown", "hex": "#5a3626", "img": "p-m101-01", "gallery": ["p-m101-02", "p-m101-03", "p-m101-04", "p-m101-05", "p-m101-06"], "sizes": ["S", "M", "L"]},
-    ],
-    fab: {"name": "50% polyurethane, 25% polyester, 25% cotton", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A fitted blazer with a glossy leather-look finish, shaped at the waist.",
-    details: ["Glossy leather-look finish", "Shaped waist"] },
-  {"id": "glossy-midi-skirt", "name": "Glossy Leather-Look Midi Skirt", "cat": "skirts", "wear": 1, "price": 250, "fabricName": "50% polyurethane, 25% polyester, 25% cotton", "colour": "Green", "hex": "#3f4d33", "img": "p-m102-01",
-    colours: [
-      {"name": "Green", "hex": "#3f4d33", "img": "p-m102-01", "gallery": ["p-m102-02", "p-m102-03", "p-m102-04", "p-m102-05", "p-m102-06"], "sizes": ["XS"]},
-    ],
-    fab: {"name": "50% polyurethane, 25% polyester, 25% cotton", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A straight, high-waisted midi skirt with a glossy leather-look finish.",
-    details: ["Glossy leather-look finish", "High waist", "Straight cut, midi length"] },
-  {"id": "glossy-mini-skirt", "name": "Glossy Leather-Look Mini Skirt", "cat": "skirts", "wear": 1, "price": 215, "fabricName": "50% polyurethane, 25% polyester, 25% cotton", "colour": "Green", "hex": "#3f4d33", "img": "p-m103-01",
+  {"id": "glossy-mini-skirt", "name": "Glossy Leather-Look Mini Skirt", "cat": "tops", "wear": 1, "price": 215, "fabricName": "50% polyurethane, 25% polyester, 25% cotton", "colour": "Green", "hex": "#3f4d33", "img": "p-m103-01",
     colours: [
       {"name": "Green", "hex": "#3f4d33", "img": "p-m103-01", "gallery": ["p-m103-02", "p-m103-03", "p-m103-04", "p-m103-05", "p-m103-06"], "sizes": ["XS", "L"]},
       {"name": "Burgundy", "hex": "#5a1426", "img": "p-m104-01", "gallery": ["p-m104-02", "p-m104-03", "p-m104-04"], "sizes": ["L"]},
@@ -511,37 +309,24 @@ const P = [
     fab: {"name": "50% polyurethane, 25% polyester, 25% cotton", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
     lede: "A fitted, high-waisted mini skirt with a glossy leather-look finish.",
     details: ["Glossy leather-look finish", "High waist", "Mini length"] },
-  {"id": "leather-look-bomber", "name": "Glossy Leather-Look Bomber Jacket", "cat": "jackets", "wear": 1, "price": 265, "fabricName": "50% polyurethane, 25% polyester, 25% cotton", "colour": "Burgundy", "hex": "#5a1426", "img": "p-m108-01",
-    colours: [
-      {"name": "Burgundy", "hex": "#5a1426", "img": "p-m108-01", "gallery": ["p-m108-02", "p-m108-03", "p-m108-04", "p-m108-05", "p-m108-06"], "sizes": ["S", "M"]},
-      {"name": "Brown", "hex": "#5a3626", "img": "p-m109-01", "gallery": ["p-m109-02", "p-m109-03", "p-m109-04", "p-m109-05", "p-m109-06"], "sizes": ["S", "M"]},
-    ],
-    fab: {"name": "50% polyurethane, 25% polyester, 25% cotton", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "An oversized bomber jacket with a glossy leather-look finish.",
-    details: ["Glossy leather-look finish", "Oversized shape"] },
   /* catalogue:end */
 ];
 
 const MH = {"p-m007-01": 1800, "p-m007-02": 1800, "p-m007-03": 1800, "p-m007-04": 1800, "p-m007-05": 1800, "p-m007-06": 1800, "p-m008-01": 1800, "p-m008-02": 1800, "p-m008-03": 1800, "p-m008-04": 1800, "p-m008-05": 1800, "p-m008-06": 1800, "p-m009-01": 1500, "p-m009-02": 1500, "p-m009-03": 1500, "p-m009-04": 1500, "p-m010-01": 1800, "p-m010-02": 1800, "p-m010-03": 1800, "p-m010-04": 1801, "p-m010-05": 1800, "p-m015-01": 1800, "p-m015-02": 1800, "p-m015-03": 1800, "p-m015-04": 1800, "p-m015-05": 1800, "p-m023-01": 1800, "p-m023-02": 1800, "p-m023-03": 1800, "p-m023-04": 1800, "p-m025-01": 1800, "p-m025-02": 1800, "p-m025-03": 1800, "p-m025-04": 1801, "p-m043-01": 1680, "p-m043-02": 1680, "p-m043-03": 1680, "p-m043-04": 1681, "p-m043-05": 1681, "p-m043-06": 1680, "p-m043-07": 1680, "p-m043-08": 1680, "p-m044-01": 1681, "p-m044-02": 1680, "p-m044-03": 1680, "p-m044-04": 1681, "p-m044-05": 1679, "p-m044-06": 1681, "p-m044-07": 1680, "p-m044-08": 1681, "p-m045-01": 1500, "p-m045-02": 1500, "p-m045-03": 1500, "p-m045-04": 1500, "p-m045-05": 1500, "p-m046-01": 1500, "p-m046-02": 1500, "p-m046-03": 1500, "p-m046-04": 1500, "p-m046-05": 1500, "p-m047-01": 1500, "p-m047-02": 1500, "p-m047-03": 1500, "p-m047-04": 1500, "p-m047-05": 1500, "p-m047-06": 1500, "p-m048-01": 1680, "p-m048-02": 1680, "p-m048-03": 1681, "p-m048-04": 1680, "p-m048-05": 1681, "p-m048-06": 1680, "p-m049-01": 1681, "p-m049-02": 1681, "p-m049-03": 1681, "p-m049-04": 1681, "p-m049-05": 1681, "p-m049-06": 1681, "p-m049-07": 1680, "p-m049-08": 1680, "p-m050-01": 1500, "p-m050-02": 1681, "p-m050-03": 1500, "p-m050-04": 1500, "p-m050-05": 1500, "p-m050-06": 1500, "p-m050-07": 1500, "p-m051-01": 1681, "p-m051-02": 1500, "p-m051-03": 1500, "p-m051-04": 1500, "p-m051-05": 1500, "p-m052-01": 1500, "p-m052-02": 1500, "p-m052-03": 1500, "p-m052-04": 1500, "p-m052-05": 1500, "p-m052-06": 1500, "p-m053-01": 1680, "p-m053-02": 1680, "p-m053-03": 1680, "p-m053-04": 1680, "p-m053-05": 1680, "p-m053-06": 1680, "p-m054-01": 1498, "p-m054-02": 1500, "p-m054-03": 1499, "p-m054-04": 1500, "p-m055-01": 1499, "p-m055-02": 1500, "p-m055-03": 1499, "p-m055-04": 1499, "p-m055-05": 1499, "p-m056-01": 1499, "p-m056-02": 1499, "p-m056-03": 1499, "p-m056-04": 1497, "p-m060-01": 1500, "p-m060-02": 1500, "p-m060-03": 1500, "p-m060-04": 1500, "p-m060-05": 1500, "p-m060-06": 1500, "p-m061-01": 1500, "p-m061-02": 1500, "p-m061-03": 1500, "p-m061-04": 1500, "p-m061-05": 1500, "p-m061-06": 1500, "p-m062-01": 1500, "p-m062-02": 1500, "p-m062-03": 1500, "p-m062-04": 1500, "p-m062-05": 1500, "p-m062-06": 1500, "p-m063-01": 1500, "p-m063-02": 1500, "p-m063-03": 1500, "p-m063-04": 1500, "p-m063-05": 1500, "p-m063-06": 1500, "p-m066-02": 1605, "p-m066-05": 1629, "p-m066-07": 1568, "p-m066-08": 1560, "p-m088-02": 1800, "p-m088-03": 1800, "p-m088-04": 1800, "p-m088-05": 1800, "p-m088-06": 1800, "p-m100-02": 1607, "p-m100-03": 1607, "p-m100-04": 1607, "p-m100-05": 1607, "p-m100-06": 1607};   // photo heights at 1200 wide, where they are not 1600
 const CATS = {
-  all: { title: 'Shop All', h1: 'Shop all', text: 'Everything from Somnia in one place: clothing, sleepwear and knits.' },
+  all: { title: 'Shop All', h1: 'Shop all', text: 'Everything from Somnia in one place.' },
   dresses: { title: 'Dresses', h1: 'Dresses', text: 'Mini dresses, midi dresses and gowns, in sequins, shells, satin and lace.' },
-  sets: { title: 'Matching Sets', h1: 'Matching sets', text: 'Tops and bottoms made to be worn together and sold as one.' },
-  tops: { title: 'Tops', h1: 'Tops', text: 'Halter tops, corsets, capes, shirts and plain layers.' },
-  skirts: { title: 'Skirts', h1: 'Skirts and skorts', text: 'Mini, midi and floor-length skirts, plus two skorts.' },
-  pants: { title: 'Jeans & Pants', h1: 'Jeans and pants', text: 'Wide, baggy and straight jeans, and flares in stretch jersey.' },
-  jackets: { title: 'Jackets', h1: 'Jackets and blazers', text: 'Blazers and bombers, in glossy leather-look finishes and tailored cloth.' },
+  sets: { title: 'Sets', h1: 'Matching sets', text: 'Tops and skirts made to be worn together and sold as one.' },
+  tops: { title: 'Tops & Skirts', h1: 'Tops and skirts', text: 'Halter tops, a corset, a cape and skirts, in sequins, shells and gloss.' },
   swim: { title: 'Swim', h1: 'Swim', text: 'A bikini trimmed with natural shells, top and briefs sold separately.' },
-  silk: { title: 'Silk', h1: '100% silk pajamas', text: '100% silk sets with a soft sheen, the robe and the silk eye mask.' },
-  cotton: { title: 'Cotton', h1: '100% cotton pajamas', text: '100% cotton sets: brushed for cold nights, crisp for warm ones.' },
-  sale: { title: 'Sale', h1: 'Sale', text: 'Every pajama set and knit set is 30% off, while it lasts.' },
-  santa: { title: 'New in', h1: "New in: Santa's in Town", text: 'Three new knit sets for December: a Santa leopard, a leopard and a deep burgundy, in a soft cashmere blend.' },
+  silk: { title: 'Sleepwear', h1: 'Silk sleepwear', text: '100% silk sets with a soft sheen, the lace-trimmed robe and the silk eye mask.' },
+  sale: { title: 'Sale', h1: 'Sale', text: 'Silk sleepwear is 30% off, while it lasts.' },
 };
 
 const FIND = [
   { q: 'The Starfish', sub: 'Runs warm. Takes the whole bed.', c: '#f6e27a', pick: 'leopard-cami-set', why: 'A cami and a short in light silk: as little as possible between you and the cool side of the bed.',
     icon: '<path d="M24 5l5.600 12.400 13.400 1.600-9.900 9.300 2.600 13.400L24 35l-11.700 6.700 2.600-13.400L5 19l13.400-1.600z"/>' },
-  { q: 'The Burrito', sub: 'Always cold. Fully wrapped.', c: '#cfe3d2', pick: 'forest-check-set', why: 'Brushed cotton, long sleeves and a wide leg. Warm the moment it is on.',
+  { q: 'The Burrito', sub: 'Always cold. Fully wrapped.', c: '#cfe3d2', pick: 'toile-lace-robe', why: 'Brushed cotton, long sleeves and a wide leg. Warm the moment it is on.',
     icon: '<rect x="5" y="15" width="38" height="18" rx="9"/><path d="M15 15v18M33 15v18M21 24h6"/>' },
   { q: 'The Flipper', sub: 'Hot, cold, hot. Turns the pillow.', c: '#cfe1f7', pick: 'leopard-shirt-set', why: 'Long sleeves on top, shorts below. Covered where you get cold, free where you get warm.',
     icon: '<path d="M10 20a15 15 0 0 1 27-5M38 28a15 15 0 0 1-27 5"/><path d="M38 7v9h-9M10 41v-9h9"/>' },
@@ -647,7 +432,7 @@ function reelHTML() {
       </div></article>`; }).join('')}</div>
   </section>`;
 }
-const TRYONS = [['leopard-cami-set', 'tryon-leopard-cami'], ['big-cat-cami-set', 'tryon-big-cat'], ['forest-check-set', 'tryon-check']];
+const TRYONS = [['leopard-cami-set', 'tryon-leopard-cami']];
 function tryonHTML() {
   return `<section class="sec tryon">
     <div class="tryon-copy"><p class="eyebrow">Tried on at home</p><h2>See them on</h2>
@@ -701,7 +486,7 @@ function setupReel() {
 }
 
 /* ---------- bestsellers: one set from each fabric, and a tab per fabric ---------- */
-const BEST = ['feather-satin-set', 'forest-check-set', 'leopard-cami-set', 'leopard-prowl-set', 'stripe-couples-set', 'santa-knit-set'];   // silk, cotton, silk, silk, cotton
+const BEST = ['marina-glow-mini-dress', 'ondina-cutout-gown', 'allure-halter-corset', 'pearl-tide-skirt-set', 'leopard-cami-set', 'feather-satin-set'];
 const linenCard = () => `<article class="card">
     <div class="card-media"><a class="card-img" href="#/bedding">${img('l-linen', 'A bed dressed in Somnia linen')}</a></div>
     <div class="card-info"><h3><a href="#/bedding">Linen Bedding</a></h3><span class="card-price">from ${money(BED[2].prices.Twin)}</span></div>
@@ -717,25 +502,25 @@ const filmFile = v => v + (v === 'feather-set-walk' && matchMedia('(max-width: 7
 const JOURNAL = 'https://somniawear.com/blogs/news';
 const GUIDES = { silk: ['how-to-wash-silk-pajamas', 'How to wash silk pajamas'], feather: ['how-to-care-for-feather-trim-pajamas', 'How to care for feather trim pajamas'], knit: ['how-to-wash-a-cashmere-blend-knit', 'How to wash a cashmere blend knit'], cotton: ['silk-vs-cotton-pajamas', 'Silk vs cotton pajamas'], pair: ['matching-pajamas-for-couples', 'Matching pajamas for couples'] };
 const guideOf = p => GUIDES[p.id.startsWith('feather') ? 'feather' : p.santa ? 'knit' : p.pair ? 'pair' : p.fabric];
-const FILMS = [['feather-satin-set', 'feather-set-walk'], ['leopard-shirt-set', 'leopard-shirt-set-walk'], ['forest-check-set', 'check-set-walk-cloud'], ['feather-satin-set', 'feather-set-walk-burgundy']];
+const FILMS = [['feather-satin-set', 'feather-set-walk'], ['leopard-cami-set', 'leopard-cami-set-walk'], ['leopard-shirt-set', 'leopard-shirt-set-walk'], ['feather-satin-set', 'feather-set-walk-burgundy']];
 const tileNote = k => { if (k === 'linen') return '9 linens'; const n = P.filter(o => o.cat === k && !o.oneSize).length; return n === 1 ? '1 set' : n + ' sets'; };
-const TILES = [['silk', 'l-feather-bath'], ['cotton', 'l-check-bed']];
-const HERO = [['feather-satin-set', 'p-feather-front'], ['leopard-shirt-set', 'p-leopard-shirt-front'], ['forest-check-set', 'p-check-front'], ['leopard-cami-set', 'p-leopard-cami-front']];
+const TILES = [['dresses', 'p-m018-01', 'Shop dresses'], ['silk', 'l-feather-bath', 'Shop sleepwear']];
+const HERO = [['feather-satin-set', 'p-feather-front'], ['leopard-shirt-set', 'p-leopard-shirt-front'], ['leopard-cami-set', 'p-leopard-cami-front']];
 
 const views = {
   home() {
     return `
     <section class="banner">
       <div class="banner-films">${FILMS.slice(0, matchMedia('(max-width: 1000px)').matches ? 1 : 4).map(([id, v], i) => `<a href="#/p/${id}" aria-label="${byId(id).name}"><video data-start="${i * 1.5}" src="assets/video/${filmFile(v)}.mp4" poster="assets/video/${v}.jpg" ${matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : 'autoplay'} muted loop playsinline preload="metadata"></video></a>`).join('')}</div>
-      <div class="banner-copy"><p class="banner-script">After Hours</p><h1>New drops for nights in</h1></div>
-      <a class="boxlink" href="#/shop/santa">Shop new in</a>
+      <div class="banner-copy"><p class="banner-script">After Hours</p><h1>Dressed for after dark</h1></div>
+      <a class="boxlink" href="#/shop/dresses">Shop dresses</a>
     </section>
     ${tickerHTML()}
-    <nav class="cats" aria-label="Categories">${[['dresses', 'Dresses', 'p-m006-01'], ['sets', 'Matching sets', 'p-m015-01'], ['tops', 'Tops', 'p-m058-01'], ['skirts', 'Skirts', 'p-m103-01'], ['jackets', 'Jackets', 'p-m097-01'], ['pants', 'Jeans & pants', 'p-m062-01'], ['silk', 'Sleepwear', 'p-feather-front'], ['sale', 'Sale', 'p-leopard-cami-front']].map(([k, t, pic]) => `<a href="#/shop/${k}">${img(pic, '')}<b>${t}</b></a>`).join('')}</nav>
+    <nav class="cats" aria-label="Categories">${[['dresses', 'Dresses', 'p-m006-01'], ['sets', 'Sets', 'p-m015-01'], ['tops', 'Tops & skirts', 'p-m004-01'], ['silk', 'Sleepwear', 'p-leopard-cami-front']].map(([k, t, pic]) => `<a href="#/shop/${k}">${img(pic, '')}<b>${t}</b></a>`).join('')}</nav>
 
     <section class="sec">
       <div class="sec-head"><h2>Shop the drop</h2></div>
-      <div class="tabs" role="tablist" aria-label="Shop by category">${[['best', 'Best sellers'], ['dresses', 'Dresses'], ['sets', 'Matching sets'], ['jackets', 'Jackets'], ['santa', 'Knits'], ['silk', 'Silk'], ['cotton', 'Cotton']].map(([k, t], i) => `<button class="${i ? '' : 'on'}" role="tab" aria-selected="${!i}" data-besttab="${k}">${t}</button>`).join('')}</div>
+      <div class="tabs" role="tablist" aria-label="Shop by category">${[['best', 'Most wanted'], ['dresses', 'Dresses'], ['sets', 'Sets'], ['tops', 'Tops & skirts'], ['swim', 'Swim'], ['silk', 'Sleepwear']].map(([k, t], i) => `<button class="${i ? '' : 'on'}" role="tab" aria-selected="${!i}" data-besttab="${k}">${t}</button>`).join('')}</div>
       <div class="grid" id="best-grid" role="group" aria-label="Shop by category">${bestGrid('best')}</div>
       <div class="sec-more"><a class="pill" href="#/shop">Shop all</a></div>
     </section>
@@ -747,10 +532,11 @@ const views = {
       <div><b>Free silk eye mask</b><span>On orders over ${money(GIFT_AT)}</span></div>
     </div>
 
-    <a class="strip" href="#/shop/santa">${img('p-knit-santa-front', 'The Santa leopard knit set')}<div><b>Santa's in Town</b><span>shop the knit sets ›</span></div></a>
+    <section class="soon"><p class="banner-script">Lingerie</p><h2>Coming soon</h2>
+      <p>The next Somnia drop. Join the list at the bottom of the page and you will hear about it first.</p></section>
 
     <section class="sec">
-      <div class="tiles two">${TILES.map(([k, pic]) => `<a href="#/shop/${k}">${img(pic, CATS[k].title, 0, '', WIDE)}<span><em class="boxlink">${CATS[k].title} sets</em></span></a>`).join('')}</div>
+      <div class="tiles two">${TILES.map(([k, pic, say]) => `<a href="#/shop/${k}">${img(pic, CATS[k].title, 0, '', WIDE)}<span><em class="boxlink">${say}</em></span></a>`).join('')}</div>
     </section>
 
     <section class="sig">
@@ -760,27 +546,8 @@ const views = {
         <a class="boxlink" href="#/p/feather-satin-set">Shop the Feather Set</a></div>
     </section>
 
-    ${tryonHTML()}
-
-    <section class="sec spread">
-      <div class="spread-copy"><h2>Pajamas that leave the room</h2>
-        <p>Made to be slept in, and good enough to wear down the corridor and across the lobby.</p></div>
-      <div class="spread-pics">
-        <a href="#/shop/cotton">${img('l-hotel-cart', 'Two friends in Somnia pajamas riding a brass luggage cart down a hotel corridor', 0, '', WIDE)}<em class="boxlink">Shop cotton</em></a>
-        <a href="#/shop/silk">${img('l-hotel-lobby', 'Two friends in Somnia pajamas wheeling a luggage cart across a checkered lobby floor', 0, '', WIDE)}<em class="boxlink">Shop silk</em></a>
-      </div>
-    </section>
-
-    <section class="sec" id="quiz">${finderHTML()}</section>
-
-    <section class="sec journal">
-      <div class="sec-head"><h2>From the journal</h2></div>
-      <ul>${[['bridal-pajamas-wedding-morning', 'Bridal pajamas: what to wear on the wedding morning'], ['how-to-choose-pajamas-as-a-gift', 'How to choose pajamas as a gift'], ['silk-vs-cotton-pajamas', 'Silk vs cotton pajamas'], ['how-to-care-for-feather-trim-pajamas', 'How to care for feather trim pajamas']].map(([h, t]) => `<li><a href="${JOURNAL}/${h}">${t}<span aria-hidden="true">Read</span></a></li>`).join('')}</ul>
-      <div class="sec-more"><a class="pill" href="${JOURNAL}">All guides</a></div>
-    </section>
-
     <section class="statement"><h2>About Somnia</h2>
-      <p>Somnia is a women's fashion label named after the Latin word for dreams. We started with sleepwear and loungewear, and the range now runs to dresses, matching sets, tops, skirts, jeans, jackets and swim. Sleepwear and knit sets are 30% off right now.</p>
+      <p>Somnia is a women's fashion label named after the Latin word for dreams. We make clothes for after dark: sequins, sheer mesh, shells, satin and lace for going out, and silk for staying in. Lingerie is next.</p>
       <a class="link" href="#/about">Our story</a></section>`;
   },
 
@@ -861,22 +628,17 @@ const views = {
 
   about() {
     return `<section class="page-head"><h1>Our story</h1>
-        <p>Somnia is the Latin word for dreams. We are a women's fashion label based in California. We started with sleepwear and loungewear, made around one idea: what you wear in should feel as considered as what you wear out. Now we make the going-out half as well.</p></section>
+        <p>Somnia is the Latin word for dreams. We are a women's fashion label based in California, and we make clothes for after dark: what you wear out, and what you wear when you get home.</p></section>
       <section class="feature">
-        <div class="feature-pic">${img('l-hotel-lobby', 'Two friends in Somnia pajamas wheeling a luggage cart across a checkered lobby floor')}</div>
+        <div class="feature-pic">${img('p-m018-01', 'The Ondina cutout sequin gown in blue')}</div>
         <div class="feature-copy"><h2>What we sell</h2>
-          <p>Sleepwear came first. There are ten pajama sets: satin with feather trim in three colours, leopard four ways, a brushed check in two colours, a butter-yellow cake print, a watercolour print, a striped his-and-hers set and a gingerbread set for the holidays, plus a pink toile-print robe with lace cuffs and three knit sets for winter.</p>
-          <p>Then came clothing: sequin dresses and gowns, pieces trimmed with natural shells and feathers, satin and lace dresses, matching sets, glossy leather-look jackets and skirts, jeans and a shell bikini.</p>
-          <p>Our pajamas are 100% premium silk or 100% premium cotton, and our winter knits are a soft cashmere blend. Our clothing comes in other fabrics, including polyester blends, viscose and cotton denim, and some pieces are trimmed with natural feathers or shells. The exact composition is listed under Fabric on every product page.</p>
-          <p>See them worn on Instagram at <a class="link" href="https://www.instagram.com/somniaafterhours/" target="_blank" rel="noopener">@somniaafterhours</a>.</p>
+          <p>For going out there are sequin minis and gowns, cutout dresses, pieces sewn with natural shells and feathers, sheer mesh, satin and lace, a corset top and a shell bikini.</p>
+          <p>For staying in there is silk: the feather-trim satin set in three colours, leopard as a cami set or a shirt set, and a pink toile robe with lace cuffs.</p>
+          <p>Our sleepwear is 100% silk. Our clothing comes in other fabrics, including polyester blends, viscose and nylon, and some pieces are trimmed with natural feathers or shells. The exact composition is listed under Fabric on every product page.</p>
+          <p>Lingerie is the next drop.</p>
+          <p>See it worn on Instagram at <a class="link" href="https://www.instagram.com/somniaafterhours/" target="_blank" rel="noopener">@somniaafterhours</a>.</p>
           <a class="btn" href="#/shop">Shop all</a></div>
-      </section>
-      <section class="sec"><div class="rules">
-        <div><b>01</b><h3>Cut to move</h3><p>Room through the shoulder and the leg, because nobody sleeps standing still.</p></div>
-        <div><b>02</b><h3>Dressed up for staying in</h3><p>Feather cuffs and satin for the nights you get ready to go nowhere.</p></div>
-        <div><b>03</b><h3>A little bit wild</h3><p>Leopard as a long shirt with shorts, or as a cami set for warm nights.</p></div>
-        <div><b>04</b><h3>Warm when it counts</h3><p>A brushed check for when the heating is off and the duvet is on.</p></div>
-      </div></section>`;
+      </section>`;
   },
 
   care() {
@@ -981,7 +743,7 @@ function closeDrawers(keep) {
   if (!keep && lastFocus) lastFocus.focus?.();
 }
 
-const barColour = () => document.querySelector('meta[name=theme-color]')?.setAttribute('content', document.documentElement.classList.contains('night') ? '#0f0f10' : '#ffffff');
+const barColour = () => document.querySelector('meta[name=theme-color]')?.setAttribute('content', document.documentElement.classList.contains('night') ? '#0f0f10' : '#0c0507');
 barColour();
 function setLights(on) {
   document.documentElement.classList.toggle('night', on); barColour();
@@ -995,7 +757,7 @@ function setup() {
   const grid = $('#shop-grid');
   if (grid) {
     const draw = () => {
-      let list = grid.dataset.cat === 'all' ? [...P] : grid.dataset.cat === 'sale' ? P.filter(p => p.was) : grid.dataset.cat === 'santa' ? P.filter(p => p.santa) : P.filter(p => p.cat === grid.dataset.cat);
+      let list = grid.dataset.cat === 'all' ? [...P.filter(p => p.wear), ...P.filter(p => !p.wear)] : grid.dataset.cat === 'sale' ? P.filter(p => p.was) : grid.dataset.cat === 'santa' ? P.filter(p => p.santa) : P.filter(p => p.cat === grid.dataset.cat);
       const s = $('#sort').value;
       if (s) list.sort((a, b) => s === 'lo' ? a.price - b.price : b.price - a.price);
       grid.innerHTML = list.map(card).join('');
@@ -1192,10 +954,10 @@ document.addEventListener('submit', e => {
     [/\b(size|sizing|fit|measure|measurement)/i, () => 'Our sets are cut relaxed, so take your usual size, or one down for a closer fit. Every product page has a size guide and a size finder next to the size buttons. The His & Hers set lets you pick a size for each of you.'],
     [/\b(hours|open|closed|working time|weekend|when are you)\b/i, () => `Our team is here ${HOURS}. ${open() ? 'We are online right now.' : 'We are offline right now.'} In busy holiday weeks we are often on at weekends too. I am here any time for tracking, returns and general questions.`],
     [/\b(pay|payment|currency|card|paypal|klarna|afterpay|shop pay|apple pay)\b/i, () => 'Prices and checkout are shown in your own currency. The payment options available for your country are listed at checkout before you pay.'],
-    [/\b(discount|code|promo|coupon|sale|offer|free mask|gift set)\b/i, () => 'Every pajama set and knit set is 30% off right now. Add the silk sleep mask to any pajama set and the mask is $20 less, and it is free when the rest of your bag reaches $450.' + btn('#/shop/sale', 'Shop the sale')],
+    [/\b(discount|code|promo|coupon|sale|offer|free mask|gift set)\b/i, () => 'Silk sleepwear is 30% off right now. Add the silk sleep mask to any sleepwear set and the mask is $20 less, and it is free when the rest of your bag reaches $450.' + btn('#/shop/sale', 'Shop the sale')],
     [/\b(wash|care|iron|dry|shrink)/i, () => 'As a rule: cold wash with like colours, no bleach or softener, and dry out of direct sun. Each set has its own care note on its product page.' + btn('#/care', 'Care guide')],
     [/\b(instagram|insta|ig|social)\b/i, () => 'We are on Instagram at @somniaafterhours.' + btn('https://www.instagram.com/somniaafterhours/', 'Open Instagram', 1)],
-    [/\b(fabric|material|silk|cotton|modal|lyocell|polyester|natural|cashmere|knit|made (of|from))\b/i, () => 'Our pajama sets are 100% silk or 100% cotton, and our winter knit sets are a cashmere blend. Our clothing comes in other fabrics, including polyester blends, viscose and cotton denim, and some pieces are trimmed with natural feathers or shells. The exact fabric is listed on every product page.' + btn('#/shop', 'Shop all')],
+    [/\b(fabric|material|silk|cotton|modal|lyocell|polyester|natural|cashmere|knit|made (of|from))\b/i, () => 'Our sleepwear is 100% silk. Our clothing comes in other fabrics, including polyester blends, viscose and nylon, and some pieces are trimmed with natural feathers or shells. The exact fabric is listed on every product page.' + btn('#/shop', 'Shop all')],
     [/^(hi|hello|hey|hiya|good (morning|afternoon|evening))\b/i, () => 'Hello. I can track an order, explain returns, or answer questions about shipping, sizing and care. What do you need?'],
     [/\b(thanks|thank you|thx|great|perfect)\b/i, () => 'You are welcome. Anything else?'],
   ];
@@ -1340,7 +1102,7 @@ function hoursLine() {
   return `It's ${t}. We're still up`;
 }
 function tickerHTML() {
-  const items = [hoursLine(), 'Somnia after hours', '30% off sleepwear and knits', 'New drops for nights in'];
+  const items = [hoursLine(), 'Somnia after hours', '30% off silk sleepwear', 'Lingerie coming soon'];
   const run = items.map(x => `<span>${x}</span>`).join('');
   return `<div class="ticker"><p class="sr">${items[0]}</p><div aria-hidden="true">${run.repeat(6)}</div></div>`;
 }
@@ -1350,7 +1112,7 @@ function tickerHTML() {
 (function () {
   const bar = $('.notice'); if (!bar || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const list = () => [
-    ['#/shop/sale', '30% off sleepwear and knits <span>No code needed</span>'],
+    ['#/shop/sale', '30% off silk sleepwear <span>No code needed</span>'],
     ['#/shipping', `Free shipping over ${money(FREE_SHIP)} <span>30-day returns</span>`],
     ['#/shipping', 'Arrives in 17 to 24 business days'],
     ['#/p/silk-eye-mask', `Free silk eye mask over ${money(GIFT_AT)}`],
