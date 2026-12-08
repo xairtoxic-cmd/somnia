@@ -77,9 +77,9 @@ const POLICIES = {
 
 const FAQS = [
   ['Products', [
-    ['What are your clothes made from?', 'Our sleepwear is 100% silk: the Feather, Leopard Shirt and Leopard Cami sets. The gown is a sequined fabric. The fabric is listed under Fabric on every product page.'],
+    ['What are your clothes made from?', 'Our sleepwear is 100% silk: the Feather, Leopard Shirt and Leopard Cami sets. The fabric is listed under Fabric on every product page.'],
     ['What is the eye mask made from?', 'Silk, with a ruffled silk edge and a silk-covered elastic strap.'],
-    ['How do I pick a size?', 'Our sets are cut relaxed, so take your usual size, or one down for a closer fit. There is a size guide and a size finder next to the size buttons on every pajama page. The gown comes in XS to L.'],
+    ['How do I pick a size?', 'Our sets are cut relaxed, so take your usual size, or one down for a closer fit. There is a size guide and a size finder next to the size buttons on every pajama page.'],
   ]],
   ['Orders and shipping', [
     ['Where is my order?', 'You get a confirmation email when you order and a tracking email when it ships, which is within 10 business days.'],

@@ -45,19 +45,11 @@ const P = [
     careLong: 'Hand wash cold with a mild detergent, press the water out in a towel and dry flat out of direct sun. Do not wring, bleach or tumble dry.',
     lede: 'A cream silk eye mask with a ruffled edge and "Five more minutes" embroidered across the front in soft grey. For lie-ins, naps and long flights.',
     details: ['Ruffled silk edge', '"Five more minutes" embroidered in grey', 'Silk-covered elastic strap', 'One size'] },
-  {"id": "leopard-sequin-halter-gown", "name": "Leopard Sequin Halter Gown", "cat": "dresses", "wear": 1, "price": 240, "fabricName": "Sequined fabric in a leopard print", "colour": "Leopard", "hex": "#b98a52", "img": "p-leogown-01",
-    colours: [
-      {"name": "Leopard", "hex": "#b98a52", "img": "p-leogown-01", "video": "leopard-sequin-gown-walk", "gallery": ["p-leogown-02"], "sizes": ["XS", "S", "M", "L"]},
-    ],
-    fab: {"name": "Sequined fabric in a leopard print", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A floor-length gown covered in leopard-print sequins. It has a high halter neck, a low V back and a fitted line that opens into a short train at the hem.",
-    details: ["All-over leopard-print sequins", "High halter neck that fastens at the back of the neck", "Low V back", "Fitted through the waist and hip", "Floor length with a short train"] },
 ];
 
 const MH = {"p-m007-01": 1800, "p-m007-02": 1800, "p-m007-03": 1800, "p-m007-04": 1800, "p-m007-05": 1800, "p-m007-06": 1800, "p-m008-01": 1800, "p-m008-02": 1800, "p-m008-03": 1800, "p-m008-04": 1800, "p-m008-05": 1800, "p-m008-06": 1800, "p-m009-01": 1500, "p-m009-02": 1500, "p-m009-03": 1500, "p-m009-04": 1500, "p-m010-01": 1800, "p-m010-02": 1800, "p-m010-03": 1800, "p-m010-04": 1801, "p-m010-05": 1800, "p-m015-01": 1800, "p-m015-02": 1800, "p-m015-03": 1800, "p-m015-04": 1800, "p-m015-05": 1800, "p-m023-01": 1800, "p-m023-02": 1800, "p-m023-03": 1800, "p-m023-04": 1800, "p-m025-01": 1800, "p-m025-02": 1800, "p-m025-03": 1800, "p-m025-04": 1801, "p-m043-01": 1680, "p-m043-02": 1680, "p-m043-03": 1680, "p-m043-04": 1681, "p-m043-05": 1681, "p-m043-06": 1680, "p-m043-07": 1680, "p-m043-08": 1680, "p-m044-01": 1681, "p-m044-02": 1680, "p-m044-03": 1680, "p-m044-04": 1681, "p-m044-05": 1679, "p-m044-06": 1681, "p-m044-07": 1680, "p-m044-08": 1681, "p-m045-01": 1500, "p-m045-02": 1500, "p-m045-03": 1500, "p-m045-04": 1500, "p-m045-05": 1500, "p-m046-01": 1500, "p-m046-02": 1500, "p-m046-03": 1500, "p-m046-04": 1500, "p-m046-05": 1500, "p-m047-01": 1500, "p-m047-02": 1500, "p-m047-03": 1500, "p-m047-04": 1500, "p-m047-05": 1500, "p-m047-06": 1500, "p-m048-01": 1680, "p-m048-02": 1680, "p-m048-03": 1681, "p-m048-04": 1680, "p-m048-05": 1681, "p-m048-06": 1680, "p-m049-01": 1681, "p-m049-02": 1681, "p-m049-03": 1681, "p-m049-04": 1681, "p-m049-05": 1681, "p-m049-06": 1681, "p-m049-07": 1680, "p-m049-08": 1680, "p-m050-01": 1500, "p-m050-02": 1681, "p-m050-03": 1500, "p-m050-04": 1500, "p-m050-05": 1500, "p-m050-06": 1500, "p-m050-07": 1500, "p-m051-01": 1681, "p-m051-02": 1500, "p-m051-03": 1500, "p-m051-04": 1500, "p-m051-05": 1500, "p-m052-01": 1500, "p-m052-02": 1500, "p-m052-03": 1500, "p-m052-04": 1500, "p-m052-05": 1500, "p-m052-06": 1500, "p-m053-01": 1680, "p-m053-02": 1680, "p-m053-03": 1680, "p-m053-04": 1680, "p-m053-05": 1680, "p-m053-06": 1680, "p-m054-01": 1498, "p-m054-02": 1500, "p-m054-03": 1499, "p-m054-04": 1500, "p-m055-01": 1499, "p-m055-02": 1500, "p-m055-03": 1499, "p-m055-04": 1499, "p-m055-05": 1499, "p-m056-01": 1499, "p-m056-02": 1499, "p-m056-03": 1499, "p-m056-04": 1497, "p-m060-01": 1500, "p-m060-02": 1500, "p-m060-03": 1500, "p-m060-04": 1500, "p-m060-05": 1500, "p-m060-06": 1500, "p-m061-01": 1500, "p-m061-02": 1500, "p-m061-03": 1500, "p-m061-04": 1500, "p-m061-05": 1500, "p-m061-06": 1500, "p-m062-01": 1500, "p-m062-02": 1500, "p-m062-03": 1500, "p-m062-04": 1500, "p-m062-05": 1500, "p-m062-06": 1500, "p-m063-01": 1500, "p-m063-02": 1500, "p-m063-03": 1500, "p-m063-04": 1500, "p-m063-05": 1500, "p-m063-06": 1500, "p-m066-02": 1605, "p-m066-05": 1629, "p-m066-07": 1568, "p-m066-08": 1560, "p-m088-02": 1800, "p-m088-03": 1800, "p-m088-04": 1800, "p-m088-05": 1800, "p-m088-06": 1800, "p-m100-02": 1607, "p-m100-03": 1607, "p-m100-04": 1607, "p-m100-05": 1607, "p-m100-06": 1607};   // photo heights at 1200 wide, where they are not 1600
 const CATS = {
   all: { title: 'Shop All', h1: 'Shop all', text: 'Everything from Somnia in one place.' },
-  dresses: { title: 'Dresses', h1: 'Dresses', text: 'A floor-length halter gown in leopard-print sequins.' },
   silk: { title: 'Sleepwear', h1: 'Silk sleepwear', text: '100% silk sets with a soft sheen, and the silk eye mask.' },
   sale: { title: 'Sale', h1: 'Sale', text: 'Silk sleepwear is 30% off, while it lasts.' },
 };
@@ -229,7 +221,7 @@ function setupReel() {
 }
 
 /* ---------- bestsellers: one set from each fabric, and a tab per fabric ---------- */
-const BEST = ['leopard-sequin-halter-gown', 'feather-satin-set', 'leopard-cami-set', 'leopard-shirt-set'];
+const BEST = ['feather-satin-set', 'leopard-cami-set', 'leopard-shirt-set', 'silk-eye-mask'];
 const linenCard = () => `<article class="card">
     <div class="card-media"><a class="card-img" href="#/bedding">${img('l-linen', 'A bed dressed in Somnia linen')}</a></div>
     <div class="card-info"><h3><a href="#/bedding">Linen Bedding</a></h3><span class="card-price">from ${money(BED[2].prices.Twin)}</span></div>
@@ -247,7 +239,7 @@ const GUIDES = { silk: ['how-to-wash-silk-pajamas', 'How to wash silk pajamas'],
 const guideOf = p => GUIDES[p.id.startsWith('feather') ? 'feather' : p.santa ? 'knit' : p.pair ? 'pair' : p.fabric];
 const FILMS = [['feather-satin-set', 'feather-set-walk'], ['leopard-cami-set', 'leopard-cami-set-walk'], ['leopard-shirt-set', 'leopard-shirt-set-walk'], ['feather-satin-set', 'feather-set-walk-burgundy']];
 const tileNote = k => { if (k === 'linen') return '9 linens'; const n = P.filter(o => o.cat === k && !o.oneSize).length; return n === 1 ? '1 set' : n + ' sets'; };
-const TILES = [['dresses', 'p-leogown-01', 'Shop the gown'], ['silk', 'l-feather-bath', 'Shop sleepwear']];
+const TILES = [['silk', 'l-feather-bath', 'Shop sleepwear'], ['sale', 'p-leopard-shirt-front', 'Shop the sale']];
 const HERO = [['feather-satin-set', 'p-feather-front'], ['leopard-shirt-set', 'p-leopard-shirt-front'], ['leopard-cami-set', 'p-leopard-cami-front']];
 
 const views = {
@@ -259,11 +251,10 @@ const views = {
       <a class="boxlink" href="#/shop/silk">Shop sleepwear</a>
     </section>
     ${tickerHTML()}
-    <nav class="cats" aria-label="Categories">${[['#/shop/silk', 'Sleepwear', 'p-leopard-cami-front'], ['#/p/feather-satin-set', 'The Feather Set', 'p-feather-burgundy-front'], ['#/shop/dresses', 'The gown', 'p-leogown-01'], ['#/shop/sale', 'Sale', 'p-leopard-shirt-front']].map(([h, t, pic]) => `<a href="${h}">${img(pic, '')}<b>${t}</b></a>`).join('')}</nav>
+    <nav class="cats" aria-label="Categories">${[['#/shop/silk', 'Sleepwear', 'p-leopard-cami-front'], ['#/p/feather-satin-set', 'The Feather Set', 'p-feather-burgundy-front'], ['#/p/silk-eye-mask', 'The eye mask', 'p-eye-mask'], ['#/shop/sale', 'Sale', 'p-leopard-shirt-front']].map(([h, t, pic]) => `<a href="${h}">${img(pic, '')}<b>${t}</b></a>`).join('')}</nav>
 
     <section class="sec">
       <div class="sec-head"><h2>Shop the drop</h2></div>
-      <div class="tabs" role="tablist" aria-label="Shop by category">${[['best', 'Most wanted'], ['silk', 'Sleepwear'], ['dresses', 'Dresses']].map(([k, t], i) => `<button class="${i ? '' : 'on'}" role="tab" aria-selected="${!i}" data-besttab="${k}">${t}</button>`).join('')}</div>
       <div class="grid" id="best-grid" role="group" aria-label="Shop by category">${bestGrid('best')}</div>
       <div class="sec-more"><a class="pill" href="#/shop">Shop all</a></div>
     </section>
@@ -290,7 +281,7 @@ const views = {
     </section>
 
     <section class="statement"><h2>About Somnia</h2>
-      <p>Somnia is a women's fashion label named after the Latin word for dreams. We make clothes for after dark: silk for staying in and a sequin gown for going out. Lingerie is next.</p>
+      <p>Somnia is a women's fashion label named after the Latin word for dreams. We make silk sleepwear for after dark: satin with feather trim, and leopard prints. Lingerie is next.</p>
       <a class="link" href="#/about">Our story</a></section>`;
   },
 
@@ -371,13 +362,12 @@ const views = {
 
   about() {
     return `<section class="page-head"><h1>Our story</h1>
-        <p>Somnia is the Latin word for dreams. We are a women's fashion label based in California, and we make clothes for after dark: what you wear out, and what you wear when you get home.</p></section>
+        <p>Somnia is the Latin word for dreams. We are a women's fashion label based in California, and we make silk sleepwear for after dark.</p></section>
       <section class="feature">
-        <div class="feature-pic">${img('p-leogown-01', 'The Leopard Sequin Halter Gown')}</div>
+        <div class="feature-pic">${img('p-leopard-shirt-front', 'The Leopard Print Silk Shirt and Shorts Pajama Set')}</div>
         <div class="feature-copy"><h2>What we sell</h2>
-          <p>For going out there is the Leopard Sequin Halter Gown, floor length with a low back.</p>
-          <p>For staying in there is silk: the feather-trim satin set in three colours, and leopard as a cami set or a shirt set.</p>
-          <p>Our sleepwear is 100% silk. The gown is a sequined fabric. The fabric is listed under Fabric on every product page.</p>
+          <p>Everything is silk: the feather-trim satin set in three colours, and leopard as a cami set or a shirt set.</p>
+          <p>Our sleepwear is 100% silk. The fabric is listed under Fabric on every product page.</p>
           <p>Lingerie is the next drop.</p>
           <p>See it worn on Instagram at <a class="link" href="https://www.instagram.com/somniaafterhours/" target="_blank" rel="noopener">@somniaafterhours</a>.</p>
           <a class="btn" href="#/shop">Shop all</a></div>
@@ -702,7 +692,7 @@ document.addEventListener('submit', e => {
     [/\b(discount|code|promo|coupon|sale|offer|free mask|gift set)\b/i, () => 'Silk sleepwear is 30% off right now. Add the silk sleep mask to any sleepwear set and the mask is $20 less, and it is free when the rest of your bag reaches $450.' + btn('#/shop/sale', 'Shop the sale')],
     [/\b(wash|care|iron|dry|shrink)/i, () => 'As a rule: cold wash with like colours, no bleach or softener, and dry out of direct sun. Each set has its own care note on its product page.' + btn('#/care', 'Care guide')],
     [/\b(instagram|insta|ig|social)\b/i, () => 'We are on Instagram at @somniaafterhours.' + btn('https://www.instagram.com/somniaafterhours/', 'Open Instagram', 1)],
-    [/\b(fabric|material|silk|cotton|modal|lyocell|polyester|natural|cashmere|knit|made (of|from))\b/i, () => 'Our sleepwear is 100% silk. The gown is a sequined fabric. The fabric is listed on every product page.' + btn('#/shop', 'Shop all')],
+    [/\b(fabric|material|silk|cotton|modal|lyocell|polyester|natural|cashmere|knit|made (of|from))\b/i, () => 'Our sleepwear is 100% silk. The fabric is listed on every product page.' + btn('#/shop', 'Shop all')],
     [/^(hi|hello|hey|hiya|good (morning|afternoon|evening))\b/i, () => 'Hello. I can track an order, explain returns, or answer questions about shipping, sizing and care. What do you need?'],
     [/\b(thanks|thank you|thx|great|perfect)\b/i, () => 'You are welcome. Anything else?'],
   ];
