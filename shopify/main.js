@@ -281,7 +281,7 @@ const views = {
     </section>
 
     <section class="statement"><h2>About Somnia</h2>
-      <p>Somnia is a women's fashion label named after the Latin word for dreams. We make silk sleepwear for after dark: satin with feather trim, and leopard prints. Lingerie is next.</p>
+      <p>Somnia is a women's fashion label named after the Latin word for dreams. We make silk sleepwear for after dark: satin with feather trim, and leopard prints. Every piece is made by hand, and you can have your initials embroidered on any set. Lingerie is next.</p>
       <a class="link" href="#/about">Our story</a></section>`;
   },
 
@@ -327,11 +327,12 @@ const views = {
             <p class="sizer-say" id="sizer-say" role="status">Pick one of each and we will choose for you.</p>
           </div></details>`}
 
+        ${p.oneSize || p.wear || p.bed ? '' : embHTML()}
         <div class="buy"><button class="btn wide" id="add" data-id="${p.id}">Add to bag · ${money(p.price)}</button>
           <button class="wish ${wish.includes(p.id) ? 'on' : ''}" data-wish="${p.id}" aria-label="Save ${p.name}" aria-pressed="${wish.includes(p.id)}">${HEART}</button></div>
         <p class="hint" id="hint" role="alert"></p>
         ${p.wear ? `<p class="pre" id="pre-note"${shade(p).pre ? '' : ' hidden'}>Made to order in this colour. Allow 5 extra working days before it ships.</p>` : ''}${p.oneSize || p.wear ? '' : addonHTML()}
-        <p class="trust">${INTL ? 'Flat-rate international shipping' : `Complimentary shipping over ${money(FREE_SHIP)}`} · ${p.id === MASK ? '100' : '30'}-day returns · Arrives in 17 to 24 business days${wears ? ` · ${wears}` : ''}</p>
+        <p class="trust">${INTL ? 'Flat-rate international shipping' : `Complimentary shipping over ${money(FREE_SHIP)}`} · ${p.id === MASK ? '100' : '30'}-day returns · Made by hand · Arrives in 17 to 24 business days${wears ? ` · ${wears}` : ''}</p>
 
         <details class="acc" open><summary>Details</summary><div><ul>${p.details.map(d => `<li>${d}</li>`).join('')}</ul></div></details>
         <details class="acc"><summary>Fabric</summary><div><p>${f.name}.${f.line ? ' ' + f.line : ''}</p></div></details>
@@ -368,6 +369,12 @@ const views = {
         <div class="feature-copy"><h2>What we sell</h2>
           <p>Everything is silk: the feather-trim satin set in three colours, and leopard as a cami set or a shirt set.</p>
           <p>Our sleepwear is 100% silk. The fabric is listed under Fabric on every product page.</p>
+          <h2>How it is made</h2>
+          <p>Every Somnia piece is made by hand. We do not use machines.</p>
+          <p>We use only premium silk and cotton, and we do not use cheap materials.</p>
+          <p>The people who make our clothes are paid well. We do not undercut them to bring a price down.</p>
+          <h2>Your initials, by hand</h2>
+          <p>You can add up to three initials to any set for ${money(embPrice())}. Silk is delicate to embroider: it takes a fine, sharp needle and even tension so the fabric does not pucker or snag. We stitch every letter by hand.</p>
           <p>Lingerie is the next drop.</p>
           <p>See it worn on Instagram at <a class="link" href="https://www.instagram.com/somniaafterhours/" target="_blank" rel="noopener">@somniaafterhours</a>.</p>
           <a class="btn" href="#/shop">Shop all</a></div>
@@ -387,10 +394,19 @@ const views = {
 /* ---------- add-on, size guide, larger photos ---------- */
 const MASK = 'silk-eye-mask';
 const GIFT_AT = SOMNIA_T.gift, GIFT_SET_OFF = SOMNIA_T.setOff;   // spend this much and the eye mask is free; with any set it is this much less
+const EMB = 'hand-embroidered-initials';   // the Shopify product that carries the embroidery charge
+const embPrice = () => { const L = window.SOMNIA_LOCAL, v = L && L.currency !== 'USD' && L.prices && L.prices[EMB + '|Default Title|']; return v && v[0] || 40; };
+const cleanIni = s => String(s || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3);
+const lineEach = l => priceOf(byId(l.id), l.size) + (l.ini ? embPrice() : 0);
+function embHTML() {
+  return `<div class="emb"><label class="emb-pick"><input type="checkbox" id="emb-on"> <span>Add hand-embroidered initials</span> <b>+${money(embPrice())}</b></label>
+    <div class="emb-more" id="emb-more" hidden><input id="emb-text" type="text" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC" aria-label="Your initials, up to 3 letters">
+      <small>Up to 3 letters, stitched by hand.</small></div></div>`;
+}
 const isSet = l => { const p = byId(l.id); return !p.bed && !p.oneSize && !p.wear; };
 function bagMath() {
   const bedOff = bedSaving(bag), mask = bag.find(l => l.id === MASK), maskPrice = byId(MASK).price;
-  const gross = bag.reduce((s, l) => s + l.qty * priceOf(byId(l.id), l.size), 0);
+  const gross = bag.reduce((s, l) => s + l.qty * lineEach(l), 0);
   const rest = gross - bedOff - (mask ? mask.qty * maskPrice : 0);          // everything except eye masks
   const sets = bag.filter(isSet).reduce((n, l) => n + l.qty, 0);
   const free = rest >= GIFT_AT, giftOff = mask && free ? maskPrice : 0;
@@ -428,9 +444,9 @@ function closeSheet() {
 
 /* ---------- bag ---------- */
 function saveBag() { store.set('somnia-bag', bag); drawBag(); }
-function addToBag(id, size, colour = 0) {
-  const line = bag.find(l => l.id === id && l.size === size && (l.colour || 0) === colour);
-  line ? line.qty++ : bag.push({ id, size, qty: 1, colour });
+function addToBag(id, size, colour = 0, ini = '') {
+  const line = bag.find(l => l.id === id && l.size === size && (l.colour || 0) === colour && (l.ini || '') === ini);
+  line ? line.qty++ : bag.push(ini ? { id, size, qty: 1, colour, ini } : { id, size, qty: 1, colour });
   saveBag(); openDrawer('bag');
 }
 function drawBag() {
@@ -450,10 +466,10 @@ function drawBag() {
     ${n && m.free && !m.hasMask ? `<button class="gift-claim" data-addon>Add my free eye mask</button>` : ''}`;
   $('#bag-lines').innerHTML = n ? bag.map((l, i) => { const p = byId(l.id), c = shade(p, l.colour || 0); return `<div class="line">
       <a class="thumb" href="${p.bed ? '#/bedding' : '#/p/' + p.id}">${img(c.img, '')}</a>
-      <div><h3>${p.name}</h3><small>${c.name}${l.size ? ' · ' + l.size : ''}</small>
+      <div><h3>${p.name}</h3><small>${c.name}${l.size ? ' · ' + l.size : ''}${l.ini ? ` · Initials ${l.ini} (+${money(embPrice())})` : ''}</small>
         <span class="qty"><button data-qty="${i}:-1" aria-label="One fewer">−</button>${l.qty}<button data-qty="${i}:1" aria-label="One more">+</button></span>
         <button class="rm" data-qty="${i}:0">Remove</button></div>
-      <span>${money(priceOf(p, l.size) * l.qty)}</span></div>`; }).join('')
+      <span>${money(lineEach(l) * l.qty)}</span></div>`; }).join('')
     : `<p class="empty">Your bag is empty.</p>`;
   if (n && !m.hasMask && !m.free && m.sets) $('#bag-lines').insertAdjacentHTML('beforeend', `<div class="bag-add">${addonHTML()}</div>`);
   $('#bag-foot').innerHTML = n ? `${saving ? `<div class="bag-save"><span>Whole bed, 15% off</span><span>−${money(saving)}</span></div>` : ''}${m.giftOff ? `<div class="bag-save"><span>Free gift: eye mask</span><span>−${money(m.giftOff)}</span></div>` : ''}${m.setOff ? `<div class="bag-save"><span>Gift set saving</span><span>−${money(m.setOff)}</span></div>` : ''}<div class="sum"><span>Subtotal</span><span>${money(total)}</span></div>
@@ -615,7 +631,9 @@ document.addEventListener('click', e => {
     $('#size-said').textContent = size; $('#hint').textContent = '';
   } else if (t.id === 'add') {
     if (!size) { $('#hint').textContent = byId(t.dataset.id).pair ? 'Choose her size and his size first.' : 'Choose a size first.'; return; }
-    addToBag(t.dataset.id, size, colourAt);
+    const embOn = $('#emb-on')?.checked, ini = embOn ? cleanIni($('#emb-text').value) : '';
+    if (embOn && !ini) { $('#hint').textContent = 'Type your initials, up to 3 letters.'; $('#emb-text').focus(); return; }
+    addToBag(t.dataset.id, size, colourAt, ini);
   } else if (t.dataset.qty) {
     const [i, d] = t.dataset.qty.split(':').map(Number);
     if (d === 0 || bag[i].qty + d < 1) bag.splice(i, 1); else bag[i].qty += d;
@@ -691,8 +709,10 @@ document.addEventListener('submit', e => {
     [/\b(pay|payment|currency|card|paypal|klarna|afterpay|shop pay|apple pay)\b/i, () => 'Prices and checkout are shown in your own currency. The payment options available for your country are listed at checkout before you pay.'],
     [/\b(discount|code|promo|coupon|sale|offer|free mask|gift set)\b/i, () => 'Silk sleepwear is 30% off right now. Add the silk sleep mask to any sleepwear set and the mask is $20 less, and it is free when the rest of your bag reaches $450.' + btn('#/shop/sale', 'Shop the sale')],
     [/\b(wash|care|iron|dry|shrink)/i, () => 'As a rule: cold wash with like colours, no bleach or softener, and dry out of direct sun. Each set has its own care note on its product page.' + btn('#/care', 'Care guide')],
+    [/\b(embroider\w*|initials?|monogram\w*|personali[sz]\w*)\b/i, () => `You can add up to three hand-embroidered initials to any set for ${money(embPrice())}. Tick "Add hand-embroidered initials" on the product page and type your letters before you add the set to your bag.` + btn('#/shop/silk', 'Shop sleepwear')],
+    [/\b(hand ?made|by hand|machines?|who makes|workers?|wages?|paid|ethical|factory)\b/i, () => 'Every Somnia piece is made by hand, without machines. The people who make our clothes are paid well, and we do not undercut them to bring a price down.' + btn('#/about', 'Our story')],
     [/\b(instagram|insta|ig|social)\b/i, () => 'We are on Instagram at @somniaafterhours.' + btn('https://www.instagram.com/somniaafterhours/', 'Open Instagram', 1)],
-    [/\b(fabric|material|silk|cotton|modal|lyocell|polyester|natural|cashmere|knit|made (of|from))\b/i, () => 'Our sleepwear is 100% silk. The fabric is listed on every product page.' + btn('#/shop', 'Shop all')],
+    [/\b(fabric|material|silk|cotton|modal|lyocell|polyester|natural|cashmere|knit|made (of|from))\b/i, () => 'Our sleepwear is 100% silk. We use only premium silk and cotton, and we do not use cheap materials. The fabric is listed on every product page.' + btn('#/shop', 'Shop all')],
     [/^(hi|hello|hey|hiya|good (morning|afternoon|evening))\b/i, () => 'Hello. I can track an order, explain returns, or answer questions about shipping, sizing and care. What do you need?'],
     [/\b(thanks|thank you|thx|great|perfect)\b/i, () => 'You are welcome. Anything else?'],
   ];
@@ -862,6 +882,21 @@ function tickerHTML() {
     setTimeout(() => { bar.setAttribute('href', l[i][0]); bar.innerHTML = l[i][1]; bar.classList.remove('swap'); }, 260);
   }, 5000);
 })();
+
+/* ================= v80: hand-embroidered initials =================
+   The option sits above Add to bag on every set. Ticking it shows the letters box and adds the charge to the button. */
+document.addEventListener('change', e => {
+  if (e.target.id !== 'emb-on') return;
+  const on = e.target.checked, add = $('#add'), p = byId(add.dataset.id);
+  $('#emb-more').hidden = !on; $('#hint').textContent = '';
+  add.textContent = `Add to bag · ${money(p.price + (on ? embPrice() : 0))}`;
+  if (on) $('#emb-text').focus();
+});
+document.addEventListener('input', e => {
+  if (e.target.id !== 'emb-text') return;
+  const v = cleanIni(e.target.value); if (v !== e.target.value) e.target.value = v;
+  $('#hint').textContent = '';
+});
 
 
 /* ================= real addresses =================

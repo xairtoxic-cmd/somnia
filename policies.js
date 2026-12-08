@@ -78,6 +78,9 @@ const POLICIES = {
 const FAQS = [
   ['Products', [
     ['What are your clothes made from?', 'Our sleepwear is 100% silk: the Feather, Leopard Shirt and Leopard Cami sets. The fabric is listed under Fabric on every product page.'],
+    ['How are your pieces made?', 'Every Somnia piece is made by hand. We do not use machines. We use only premium silk and cotton, and we do not use cheap materials.'],
+    ['Can I add my initials?', 'Yes. You can add up to three hand-embroidered initials to any set for $40 USD. Tick "Add hand-embroidered initials" on the product page and type your letters before you add the set to your bag. Silk is delicate to embroider, so every letter is stitched by hand with a fine needle and even tension.'],
+    ['How are the people who make your clothes paid?', 'They are paid well. We do not undercut the people who make our clothes to bring a price down.'],
     ['What is the eye mask made from?', 'Silk, with a ruffled silk edge and a silk-covered elastic strap.'],
     ['How do I pick a size?', 'Our sets are cut relaxed, so take your usual size, or one down for a closer fit. There is a size guide and a size finder next to the size buttons on every pajama page.'],
   ]],

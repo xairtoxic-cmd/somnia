@@ -957,3 +957,14 @@ html, body { background: var(--bg); color: var(--ink); }
 .soon .banner-script { font-size: clamp(64px, 11vw, 170px); color: var(--brand); text-shadow: none; }
 .soon h2 { margin: 6px 0 10px; font-size: clamp(16px, 2vw, 22px); letter-spacing: .28em; text-transform: uppercase; }
 .soon p:last-child { max-width: 46ch; margin: 0 auto; color: var(--soft); }
+
+/* ================= v80: hand-embroidered initials ================= */
+.emb { margin: 18px 0 4px; padding: 14px 16px; border: 1px solid var(--line, rgba(255,255,255,.18)); font-size: 14px; }
+.emb-pick { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.emb-pick input { width: 18px; height: 18px; accent-color: var(--blush, #ffdfe6); flex: none; }
+.emb-pick b { margin-left: auto; font-weight: 600; white-space: nowrap; }
+.emb-more { display: grid; gap: 8px; margin-top: 12px; }
+.emb-more[hidden] { display: none; }
+.emb-more input { width: 8.5em; padding: 10px 12px; font: inherit; font-size: 18px; letter-spacing: .3em; text-transform: uppercase; color: inherit; background: transparent; border: 1px solid currentColor; }
+.emb-more small { color: var(--soft); }
+.feature-copy h2 + p { margin-top: 10px; } .feature-copy p + h2 { margin-top: 26px; }

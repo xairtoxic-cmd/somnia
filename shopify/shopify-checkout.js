@@ -1,6 +1,6 @@
 /* Sends the Somnia bag to Shopify checkout. SOMNIA_VARIANTS is written by the theme: "handle|option1|option2" -> variant id. */
 function somniaCheckout() {
-  const V = window.SOMNIA_VARIANTS || {}, items = [];
+  const V = window.SOMNIA_VARIANTS || {}, items = [], notes = []; let emb = 0;
   for (const l of bag) {
     const p = byId(l.id);
     const o1 = p.bed ? BED_FABRICS[l.colour || 0].name : (p.colours ? p.colours[l.colour || 0].name : p.colour);
@@ -8,9 +8,18 @@ function somniaCheckout() {
     const id = V[key(l.id)] || V[key(l.id + '-' + String(o1).toLowerCase())];   // extra colours are their own Shopify listings
     if (!id) { toast('Sorry, ' + p.name + ' is not available to order right now'); return; }
     items.push(id + ':' + l.qty);
+    if (l.ini) { emb += l.qty; notes.push([p.name, o1, l.size].filter(Boolean).join(', ') + ': ' + l.ini + (l.qty > 1 ? ' x' + l.qty : '')); }
   }
   if (!items.length) return;
-  location.href = '/cart/' + items.join(',') + (bagMath().bedOff ? '?discount=WHOLEBED15' : '');
+  const q = [];
+  if (emb) {   // the embroidery charge is its own product; the letters ride on the order as attributes
+    const eid = V[EMB + '|Default Title|'];
+    if (!eid) { toast('Sorry, embroidery is not available to order right now'); return; }
+    items.push(eid + ':' + emb);
+    notes.forEach((n, i) => q.push('attributes[' + encodeURIComponent('Embroidery ' + (i + 1)) + ']=' + encodeURIComponent(n)));
+  }
+  if (bagMath().bedOff) q.push('discount=WHOLEBED15');
+  location.href = '/cart/' + items.join(',') + (q.length ? '?' + q.join('&') : '');
 }
 
 /* Outside the US, swap the site's dollar prices for the ones Shopify will charge. SOMNIA_LOCAL.prices: "handle|option1|option2" -> [price, compare-at]. */
