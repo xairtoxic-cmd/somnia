@@ -374,7 +374,7 @@ const views = {
           <p>We use only premium silk and cotton, and we do not use cheap materials.</p>
           <p>The people who make our clothes are paid well. We do not undercut them to bring a price down.</p>
           <h2>Your initials, by hand</h2>
-          <p>You can add up to three initials to any set for ${money(embPrice())}. Silk is delicate to embroider: it takes a fine, sharp needle and even tension so the fabric does not pucker or snag. We stitch every letter by hand.</p>
+          <p>You can add up to three initials to any set for ${money(embPrice())}. Silk is delicate to embroider: it takes a fine, sharp needle and even tension so the fabric does not pucker or snag. We stitch every letter by hand. Because an embroidered piece is made for one person, it is final sale and cannot be returned or exchanged.</p>
           <p>Lingerie is the next drop.</p>
           <p>See it worn on Instagram at <a class="link" href="https://www.instagram.com/somniaafterhours/" target="_blank" rel="noopener">@somniaafterhours</a>.</p>
           <a class="btn" href="#/shop">Shop all</a></div>
@@ -401,7 +401,7 @@ const lineEach = l => priceOf(byId(l.id), l.size) + (l.ini ? embPrice() : 0);
 function embHTML() {
   return `<div class="emb"><label class="emb-pick"><input type="checkbox" id="emb-on"> <span>Add hand-embroidered initials</span> <b>+${money(embPrice())}</b></label>
     <div class="emb-more" id="emb-more" hidden><input id="emb-text" type="text" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC" aria-label="Your initials, up to 3 letters">
-      <small>Up to 3 letters, stitched by hand.</small></div></div>`;
+      <small>Up to 3 letters, stitched by hand. Embroidered pieces are final sale and cannot be returned.</small></div></div>`;
 }
 const isSet = l => { const p = byId(l.id); return !p.bed && !p.oneSize && !p.wear; };
 function bagMath() {
@@ -473,7 +473,7 @@ function drawBag() {
     : `<p class="empty">Your bag is empty.</p>`;
   if (n && !m.hasMask && !m.free && m.sets) $('#bag-lines').insertAdjacentHTML('beforeend', `<div class="bag-add">${addonHTML()}</div>`);
   $('#bag-foot').innerHTML = n ? `${saving ? `<div class="bag-save"><span>Whole bed, 15% off</span><span>−${money(saving)}</span></div>` : ''}${m.giftOff ? `<div class="bag-save"><span>Free gift: eye mask</span><span>−${money(m.giftOff)}</span></div>` : ''}${m.setOff ? `<div class="bag-save"><span>Gift set saving</span><span>−${money(m.setOff)}</span></div>` : ''}<div class="sum"><span>Subtotal</span><span>${money(total)}</span></div>
-    <p>${toShip <= 0 ? 'Shipping is free. Taxes are worked out at checkout.' : 'Taxes and shipping are worked out at checkout.'} <span class="nb">30-day returns.</span></p><button class="btn wide" id="checkout">Checkout</button>`
+    <p>${toShip <= 0 ? 'Shipping is free. Taxes are worked out at checkout.' : 'Taxes and shipping are worked out at checkout.'} <span class="nb">30-day returns.</span>${bag.some(l => l.ini) ? ' Embroidered pieces are final sale.' : ''}</p><button class="btn wide" id="checkout">Checkout</button>`
     : `<a class="btn wide" href="#/shop">Shop all</a>`;
 }
 
@@ -700,7 +700,7 @@ document.addEventListener('submit', e => {
     [/\b(track|tracking|where('?s| is) my|order status|status of|hasn'?t (arrived|come)|not (arrived|received)|didn'?t (arrive|receive)|late|missing|lost)\b/i, () => trackAsk],
     [/\b(damaged|faulty|broken|defect|wrong item|torn|stain)/i, () => `Sorry about that. Tell us within 14 days of delivery, with your order number and photos, and we will replace or refund it. The return is on us.${btn('mailto:' + SUPPORT, 'Email ' + SUPPORT)}`],
     [/\b(exchange|swap|wrong size|different size|too (big|small)|doesn'?t fit)\b/i, () => 'You can ask for an exchange within 14 days of delivery. We do not swap item for item: once we have inspected the return, we email you store credit to order the size or colour you want.' + btn('#/returns', 'Returns policy')],
-    [/\b(return|refund|send (it|them|this) back|money back)/i, () => `You have 30 days from delivery to return pajamas, and 100 days for silk eye masks. Items need to be unused, unwashed and in their original packaging.<br><br>To start, write to ${SUPPORT} with your order number and the reason before you send anything. We reply with a return label and instructions. Refunds go to your original payment method once we have inspected the parcel, usually within 5 to 7 days of it arriving.${btn('#/returns', 'Returns policy')}${btn('mailto:' + SUPPORT + '?subject=Return%20request', 'Start a return')}`],
+    [/\b(return|refund|send (it|them|this) back|money back)/i, () => `You have 30 days from delivery to return pajamas, and 100 days for silk eye masks. Items need to be unused, unwashed and in their original packaging. Pieces with embroidered initials are final sale and cannot be returned.<br><br>To start, write to ${SUPPORT} with your order number and the reason before you send anything. We reply with a return label and instructions. Refunds go to your original payment method once we have inspected the parcel, usually within 5 to 7 days of it arriving.${btn('#/returns', 'Returns policy')}${btn('mailto:' + SUPPORT + '?subject=Return%20request', 'Start a return')}`],
     [/\b(cancel|change (my |the )?(order|address)|edit (my )?order|wrong address)\b/i, () => 'We can change or cancel an order within 12 hours of it being placed, and only before it ships. After that it cannot be changed, but you can return it when it arrives.<br><br>' + person('If you are inside the 12 hours, reach us straight away.')],
     [/\b(dut(y|ies)|customs|import|vat|tariff)/i, () => 'We ship worldwide. Your country may charge import duties, taxes or customs fees. Where they apply they are set and collected by your country or the carrier, they are paid by the customer, and they are not included in our prices unless checkout shows them.' + btn('#/shipping', 'Shipping details')],
     [/\b(ship|shipping|deliver|delivery|how long|arrive|postage|dispatch)/i, () => 'Orders ship within 10 business days, then take another 7 to 14 business days to arrive. Standard shipping is free on orders over $55 USD (about CA$80), worldwide. Under that, the rate for your address is shown at checkout.' + btn('#/shipping', 'Shipping details')],
@@ -709,7 +709,7 @@ document.addEventListener('submit', e => {
     [/\b(pay|payment|currency|card|paypal|klarna|afterpay|shop pay|apple pay)\b/i, () => 'Prices and checkout are shown in your own currency. The payment options available for your country are listed at checkout before you pay.'],
     [/\b(discount|code|promo|coupon|sale|offer|free mask|gift set)\b/i, () => 'Silk sleepwear is 30% off right now. Add the silk sleep mask to any sleepwear set and the mask is $20 less, and it is free when the rest of your bag reaches $450.' + btn('#/shop/sale', 'Shop the sale')],
     [/\b(wash|care|iron|dry|shrink)/i, () => 'As a rule: cold wash with like colours, no bleach or softener, and dry out of direct sun. Each set has its own care note on its product page.' + btn('#/care', 'Care guide')],
-    [/\b(embroider\w*|initials?|monogram\w*|personali[sz]\w*)\b/i, () => `You can add up to three hand-embroidered initials to any set for ${money(embPrice())}. Tick "Add hand-embroidered initials" on the product page and type your letters before you add the set to your bag.` + btn('#/shop/silk', 'Shop sleepwear')],
+    [/\b(embroider\w*|initials?|monogram\w*|personali[sz]\w*)\b/i, () => `You can add up to three hand-embroidered initials to any set for ${money(embPrice())}. Tick "Add hand-embroidered initials" on the product page and type your letters before you add the set to your bag. Embroidered pieces are final sale, so they cannot be returned or exchanged.` + btn('#/shop/silk', 'Shop sleepwear')],
     [/\b(hand ?made|by hand|machines?|who makes|workers?|wages?|paid|ethical|factory)\b/i, () => 'Every Somnia piece is made by hand, without machines. The people who make our clothes are paid well, and we do not undercut them to bring a price down.' + btn('#/about', 'Our story')],
     [/\b(instagram|insta|ig|social)\b/i, () => 'We are on Instagram at @somniaafterhours.' + btn('https://www.instagram.com/somniaafterhours/', 'Open Instagram', 1)],
     [/\b(fabric|material|silk|cotton|modal|lyocell|polyester|natural|cashmere|knit|made (of|from))\b/i, () => 'Our sleepwear is 100% silk. We use only premium silk and cotton, and we do not use cheap materials. The fabric is listed on every product page.' + btn('#/shop', 'Shop all')],

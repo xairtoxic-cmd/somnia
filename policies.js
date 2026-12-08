@@ -28,7 +28,7 @@ const POLICIES = {
     title: 'Returns & refunds',
     intro: 'If something is not right, you have 30 days from delivery to send it back. Silk eye masks get 100 days.',
     sections: [
-      ['How long you have', ['<b>30 days</b> from the day your order is delivered, for pajamas.', '<b>100 days</b> from delivery for silk eye masks.']],
+      ['How long you have', ['<b>30 days</b> from the day your order is delivered, for pajamas.', '<b>100 days</b> from delivery for silk eye masks.', 'Pieces with embroidered initials are made for one person and are <b>final sale</b>. They cannot be returned or exchanged, unless they arrive damaged, faulty or wrong.']],
       ['What we can take back', ['Items must be unused, unwashed and complete, in their original condition and packaging.', 'We may decline items that show wear, damage or missing parts.', 'Gift sets are returned as a whole. We cannot take back one piece of a set bought at a set price.', 'A free gift goes back with the order it came with.']],
       ['How to start a return', [`Write to ${reach()} with your order number and the reason, before you send anything.`, 'We reply with a return label and instructions. Parcels sent back without a request cannot be accepted.', 'Once your parcel arrives we inspect it within 5 to 7 days and email you the outcome.']],
       ['Refunds', ['Approved refunds go back to your original payment method.', 'Your bank or card provider may take a few more days to show it.', 'Original shipping fees are not refunded.']],
@@ -79,7 +79,7 @@ const FAQS = [
   ['Products', [
     ['What are your clothes made from?', 'Our sleepwear is 100% silk: the Feather, Leopard Shirt and Leopard Cami sets. The fabric is listed under Fabric on every product page.'],
     ['How are your pieces made?', 'Every Somnia piece is made by hand. We do not use machines. We use only premium silk and cotton, and we do not use cheap materials.'],
-    ['Can I add my initials?', 'Yes. You can add up to three hand-embroidered initials to any set for $40 USD. Tick "Add hand-embroidered initials" on the product page and type your letters before you add the set to your bag. Silk is delicate to embroider, so every letter is stitched by hand with a fine needle and even tension.'],
+    ['Can I add my initials?', 'Yes. You can add up to three hand-embroidered initials to any set for $40 USD. Tick "Add hand-embroidered initials" on the product page and type your letters before you add the set to your bag. Silk is delicate to embroider, so every letter is stitched by hand with a fine needle and even tension. Embroidered pieces are final sale and cannot be returned or exchanged.'],
     ['How are the people who make your clothes paid?', 'They are paid well. We do not undercut the people who make our clothes to bring a price down.'],
     ['What is the eye mask made from?', 'Silk, with a ruffled silk edge and a silk-covered elastic strap.'],
     ['How do I pick a size?', 'Our sets are cut relaxed, so take your usual size, or one down for a closer fit. There is a size guide and a size finder next to the size buttons on every pajama page.'],
@@ -92,7 +92,7 @@ const FAQS = [
     ['Can I change my address or cancel?', 'Within 12 hours of ordering, and only before the order ships. After that it cannot be changed or cancelled, but you can return it.'],
   ]],
   ['Returns', [
-    ['What is your return policy?', 'You have 30 days from delivery to return an unused item in its original packaging, and 100 days for silk eye masks.'],
+    ['What is your return policy?', 'You have 30 days from delivery to return an unused item in its original packaging, and 100 days for silk eye masks. Pieces with embroidered initials are final sale and cannot be returned.'],
     ['How do I return something?', `Write to ${reach()} first. We send you a return label and instructions. Items sent back without a request are not accepted.`],
     ['When will I be refunded?', 'We inspect returns within 5 to 7 days of receiving them. Approved refunds go to your original payment method, and your bank may take a few more days.'],
     ['Can I exchange for another size?', 'Yes, within 14 days of delivery. We issue store credit once the return is inspected, and you place a new order in the size you want.'],
