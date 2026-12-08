@@ -40,276 +40,11 @@ const P = [
     pitch: 'the least you can wear to bed. the most fun.',
     lede: 'A scoop-neck cami and a low-rise short in 100% silk, in big-spot leopard, with thin straps and a blush pink trim. Made for warm nights and warm sleepers.',
     details: ['Scoop-neck cami with thin straps', 'Low-rise short', 'Blush pink trim at the neckline and waist', 'Model wears size S'] },
-  { id: 'toile-lace-robe', name: 'Toile Print Silk Satin Robe with Lace Trim', fabric: 'silk', fabricName: '100% silk satin with lace trim', cat: 'silk', price: 305, was: 435, colour: 'Rose', hex: '#e56a9c', img: 'p-toile-front', video: 'toile-robe-walk', robe: 1,
-    gallery: ['p-toile-side', 'p-toile-arms', 'p-toile-hands-back'],
-    fab: { name: '100% silk satin with lace trim', line: 'A fluid silk satin with a soft sheen in pale pink, printed with a raspberry toile of trees and deer and finished with scalloped lace.', care: 'Hand wash cold or dry clean' },
-    careLong: 'Hand wash cold or dry clean. Wash it on its own the first time, keep the lace away from zips and hooks, skip the bleach and fabric softener, and dry flat out of direct sun.',
-    lede: 'A mid-calf wrap robe in pale pink satin, printed with a raspberry toile of trees and deer. Lace runs down the front and opens into wide bell cuffs, and the belt ties in a bow.',
-    details: ['Wrap front with a lace-trimmed neckline and front edge', 'Wide bell cuffs in scalloped lace', 'Matching printed belt', 'Falls to mid-calf', 'Model wears size S'] },
   { id: 'silk-eye-mask', name: 'Five More Minutes Silk Sleep Mask', fabric: 'silk', fabricName: '100% silk', cat: 'silk', price: 58, was: 68, colour: 'Cream', hex: '#efe3cc', img: 'p-eye-mask', oneSize: 1,
     fab: { name: '100% silk', line: 'Smooth silk with a soft sheen, cool against the skin and gentle on lashes and hair.', care: 'Hand wash cold' },
     careLong: 'Hand wash cold with a mild detergent, press the water out in a towel and dry flat out of direct sun. Do not wring, bleach or tumble dry.',
     lede: 'A cream silk eye mask with a ruffled edge and "Five more minutes" embroidered across the front in soft grey. For lie-ins, naps and long flights.',
     details: ['Ruffled silk edge', '"Five more minutes" embroidered in grey', 'Silk-covered elastic strap', 'One size'] },
-  /* catalogue:start (written by redesign/v71/build.py, do not edit by hand) */
-  {"id": "prima-midi-dress", "name": "Prima Feather Midi Dress", "cat": "dresses", "wear": 1, "price": 240, "fabricName": "97% polyester, 3% elastane, natural feather trim", "colour": "Black", "hex": "#17161a", "img": "p-m001-01",
-    colours: [
-      {"name": "Black", "hex": "#17161a", "img": "p-m001-01", "gallery": ["p-m001-02", "p-m001-03", "p-m001-04", "p-m001-05", "p-m001-06", "p-m001-07"], "sizes": ["XS", "S", "M", "L"]},
-    ],
-    fab: {"name": "97% polyester, 3% elastane, natural feather trim", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A fitted off-the-shoulder midi dress with a boa of natural white feathers flecked with black. The feathers are made as separate sleeves that slip over the arms.",
-    details: ["Off-the-shoulder neckline", "Fitted shape, midi length", "Separate sleeves in natural white feathers with black flecks"] },
-  {"id": "prima-mini-dress", "name": "Prima Feather Mini Dress", "cat": "dresses", "wear": 1, "price": 236, "fabricName": "97% polyester, 3% elastane, natural feather trim", "colour": "Black", "hex": "#17161a", "img": "p-m002-01",
-    colours: [
-      {"name": "Black", "hex": "#17161a", "img": "p-m002-01", "gallery": ["p-m002-02", "p-m002-03", "p-m002-04", "p-m002-05", "p-m002-06", "p-m002-07", "p-m002-08"], "sizes": ["XS", "S", "M", "L"]},
-    ],
-    fab: {"name": "97% polyester, 3% elastane, natural feather trim", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A fitted off-the-shoulder mini dress with a boa of natural white feathers and black accents. The feathers are made as separate sleeves that slip over the arms and frame the shoulders.",
-    details: ["Off-the-shoulder neckline", "Fitted shape, mini length", "Separate sleeves in natural white feathers with black accents"] },
-  {"id": "mystique-fishtail-skirt", "name": "Mystique Fishtail Skirt", "cat": "tops", "wear": 1, "price": 220, "fabricName": "97% polyester, 3% elastane", "colour": "Black", "hex": "#17161a", "img": "p-m003-01",
-    colours: [
-      {"name": "Black", "hex": "#17161a", "img": "p-m003-01", "gallery": ["p-m003-02", "p-m003-03", "p-m003-04"], "sizes": ["XS", "S", "M", "L"]},
-    ],
-    fab: {"name": "97% polyester, 3% elastane", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A long black skirt cut close through the hip and thigh that opens into a fishtail at the hem.",
-    details: ["Fitted through the hip and thigh", "Fishtail hem", "Floor length"] },
-  {"id": "allure-halter-corset", "name": "Allure Halter Corset Top", "cat": "tops", "wear": 1, "price": 236, "fabricName": "97% polyester, 3% elastane", "colour": "Black", "hex": "#17161a", "img": "p-m004-01",
-    colours: [
-      {"name": "Black", "hex": "#17161a", "img": "p-m004-01", "gallery": ["p-m004-02", "p-m004-03", "p-m004-04"], "sizes": ["XS-S", "M-L", "XL"]},
-    ],
-    fab: {"name": "97% polyester, 3% elastane", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A black halter corset top with a deep plunging neckline.",
-    details: ["Halter neck", "Deep plunging neckline", "Corset body"] },
-  {"id": "marina-glow-mini-dress", "name": "Marina Glow Sequin Mini Dress", "cat": "dresses", "wear": 1, "price": 224, "fabricName": "95% polyester, 5% spandex", "colour": "Pink", "hex": "#f3b9c6", "img": "p-m005-01",
-    colours: [
-      {"name": "Pink", "hex": "#f3b9c6", "img": "p-m005-01", "gallery": ["p-m005-02", "p-m005-03", "p-m005-04", "p-m005-05"], "sizes": ["XS", "S", "M", "L"]},
-      {"name": "Red", "hex": "#c8102e", "img": "p-m006-01", "gallery": ["p-m006-02", "p-m006-03", "p-m006-04", "p-m006-05", "p-m006-06"], "sizes": ["XS", "S", "M", "L"]},
-      {"name": "Black", "hex": "#17161a", "img": "p-m007-01", "gallery": ["p-m007-02", "p-m007-03", "p-m007-04", "p-m007-05", "p-m007-06"], "sizes": ["XS", "S", "M", "L"]},
-      {"name": "Rose", "hex": "#d9a79f", "img": "p-m008-01", "gallery": ["p-m008-02", "p-m008-03", "p-m008-04", "p-m008-05", "p-m008-06"], "sizes": ["XS", "S", "M", "L"]},
-      {"name": "White", "hex": "#f4f1ea", "img": "p-m009-01", "gallery": ["p-m009-02", "p-m009-03", "p-m009-04"], "sizes": ["XS", "S", "M", "L"]},
-      {"name": "Blue", "hex": "#a9cdea", "img": "p-m010-01", "gallery": ["p-m010-02", "p-m010-03", "p-m010-04", "p-m010-05"], "sizes": ["XS", "S", "M", "L"]},
-    ],
-    fab: {"name": "95% polyester, 5% spandex", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A mini dress in stretch mesh covered in sequins, with a high neck and a scalloped hem. It pulls on with no zip, so if you are between two sizes, think about the fit before you choose.",
-    details: ["Stretch mesh with all-over sequins", "High neck, sleeveless", "No zip: it pulls on", "Lightly fitted"] },
-  {"id": "selene-gown", "name": "Selene Sequin Gown", "cat": "dresses", "wear": 1, "price": 240, "fabricName": "95% polyester, 5% spandex", "colour": "Pink", "hex": "#f3b9c6", "img": "p-m011-01",
-    colours: [
-      {"name": "Pink", "hex": "#f3b9c6", "img": "p-m011-01", "gallery": ["p-m011-02", "p-m011-03", "p-m011-04"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
-      {"name": "Blue", "hex": "#a9cdea", "img": "p-m012-01", "gallery": ["p-m012-02", "p-m012-03", "p-m012-04", "p-m012-05", "p-m012-06"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
-      {"name": "Red", "hex": "#c8102e", "img": "p-m013-01", "gallery": ["p-m013-02", "p-m013-03", "p-m013-04"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
-      {"name": "Silver", "hex": "#cfd2d6", "img": "p-m039-01", "gallery": ["p-m039-02", "p-m039-03", "p-m039-04", "p-m039-05", "p-m039-06"], "sizes": ["XS", "S", "M", "L"]},
-    ],
-    fab: {"name": "95% polyester, 5% spandex", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A floor-length gown embroidered all over with shimmering sequins that shift with the light as you move. It is cut close to the body.",
-    details: ["All-over sequins", "Close fit", "Floor length"] },
-  {"id": "luna-cape-skirt-set", "name": "Luna Cape 2.0 Sequin Cape & Skirt Set", "cat": "sets", "wear": 1, "price": 240, "fabricName": "95% polyester, 5% spandex", "colour": "Blue", "hex": "#a9cdea", "img": "p-m014-01",
-    colours: [
-      {"name": "Blue", "hex": "#a9cdea", "img": "p-m014-01", "gallery": ["p-m014-02", "p-m014-03", "p-m014-04"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
-      {"name": "Red", "hex": "#c8102e", "img": "p-m015-01", "gallery": ["p-m015-02", "p-m015-03", "p-m015-04", "p-m015-05"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
-      {"name": "Black", "hex": "#17161a", "img": "p-m016-01", "gallery": ["p-m016-02", "p-m016-03", "p-m016-04", "p-m016-05"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
-      {"name": "Pink", "hex": "#f3b9c6", "img": "p-m017-01", "gallery": ["p-m017-02", "p-m017-03", "p-m017-04", "p-m017-05"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
-      {"name": "Ivory", "hex": "#efe9dc", "img": "p-m042-01", "gallery": ["p-m042-02", "p-m042-03", "p-m042-04", "p-m042-05", "p-m042-06"], "sizes": ["XS", "S", "M", "L"]},
-    ],
-    fab: {"name": "95% polyester, 5% spandex", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A cropped cape and a long skirt covered in thousands of large sequins. The cape opens across the shoulders and the skirt follows the body down to the ankle.",
-    details: ["Cropped sequin cape", "Long fitted sequin skirt", "Sold together as a two-piece set"] },
-  {"id": "ondina-cutout-gown", "name": "Ondina Cutout Sequin Gown", "cat": "dresses", "wear": 1, "price": 236, "fabricName": "95% polyester, 5% spandex", "colour": "Blue", "hex": "#a9cdea", "img": "p-m018-01",
-    colours: [
-      {"name": "Blue", "hex": "#a9cdea", "img": "p-m018-01", "gallery": ["p-m018-02", "p-m018-03", "p-m018-04", "p-m018-05"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
-      {"name": "Pink", "hex": "#f3b9c6", "img": "p-m019-01", "gallery": ["p-m019-02", "p-m019-03", "p-m019-04"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
-      {"name": "Red", "hex": "#c8102e", "img": "p-m020-01", "gallery": ["p-m020-02", "p-m020-03", "p-m020-04"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
-      {"name": "Ivory", "hex": "#efe9dc", "img": "p-m044-01", "gallery": ["p-m044-02", "p-m044-03", "p-m044-04", "p-m044-05", "p-m044-06", "p-m044-07", "p-m044-08"], "sizes": ["XS", "S", "M", "L"]},
-    ],
-    fab: {"name": "95% polyester, 5% spandex", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A long gown in large raised sequins that look like drops of water and sea foam, with a halter neck and cutouts at the waist.",
-    details: ["Large raised sequins", "Halter neck", "Cutouts at the waist", "Floor length"] },
-  {"id": "luna-cape-midi-skirt", "name": "Luna Cape Sequin Skirt", "cat": "tops", "wear": 1, "price": 230, "fabricName": "95% polyester, 5% spandex", "colour": "Pink", "hex": "#f3b9c6", "img": "p-m021-01",
-    colours: [
-      {"name": "Pink", "hex": "#f3b9c6", "img": "p-m021-01", "gallery": ["p-m021-02", "p-m021-03"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
-      {"name": "Blue", "hex": "#a9cdea", "img": "p-m022-01", "gallery": ["p-m022-02"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
-      {"name": "Red", "hex": "#c8102e", "img": "p-m023-01", "gallery": ["p-m023-02", "p-m023-03", "p-m023-04"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
-      {"name": "Black", "hex": "#17161a", "img": "p-m024-01", "gallery": ["p-m024-02", "p-m024-03"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
-      {"name": "Ivory", "hex": "#efe9dc", "img": "p-m041-01", "gallery": ["p-m041-02", "p-m041-03", "p-m041-04"], "sizes": ["XS", "S", "M", "L"]},
-    ],
-    fab: {"name": "95% polyester, 5% spandex", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A long sequin skirt that follows the line of the body and lengthens it. It is the skirt from the Luna Cape set, sold on its own.",
-    details: ["Large sequin texture", "Fitted, long line", "Pairs with the Luna cropped cape"] },
-  {"id": "luna-cropped-cape", "name": "Luna Cropped Sequin Cape", "cat": "tops", "wear": 1, "price": 228, "fabricName": "95% polyester, 5% spandex", "colour": "Red", "hex": "#c8102e", "img": "p-m025-01",
-    colours: [
-      {"name": "Red", "hex": "#c8102e", "img": "p-m025-01", "gallery": ["p-m025-02", "p-m025-03", "p-m025-04"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
-      {"name": "Black", "hex": "#17161a", "img": "p-m026-01", "gallery": ["p-m026-02", "p-m026-03", "p-m026-04"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
-      {"name": "Pink", "hex": "#f3b9c6", "img": "p-m027-01", "gallery": ["p-m027-02", "p-m027-03", "p-m027-04"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
-      {"name": "Blue", "hex": "#a9cdea", "img": "p-m028-01", "gallery": ["p-m028-02", "p-m028-03", "p-m028-04"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
-      {"name": "Ivory", "hex": "#efe9dc", "img": "p-m040-01", "gallery": ["p-m040-02", "p-m040-03", "p-m040-04", "p-m040-05"], "sizes": ["XS", "S", "M", "L"]},
-    ],
-    fab: {"name": "95% polyester, 5% spandex", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A full cropped cape embroidered with shining sequins. It opens across the shoulders, sits above the waist and catches the light every time you move.",
-    details: ["Cropped length", "All-over sequins", "Pairs with the Luna Cape sequin skirt"] },
-  {"id": "lumina-halter-top", "name": "Lumina Sequin Halter Top", "cat": "tops", "wear": 1, "price": 218, "fabricName": "95% polyester, 5% spandex", "colour": "Pink", "hex": "#f3b9c6", "img": "p-m029-01",
-    colours: [
-      {"name": "Pink", "hex": "#f3b9c6", "img": "p-m029-01", "gallery": [], "sizes": ["XS", "S", "M", "L"], "pre": 1},
-      {"name": "Blue", "hex": "#a9cdea", "img": "p-m030-01", "gallery": ["p-m030-02", "p-m030-03"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
-      {"name": "Red", "hex": "#c8102e", "img": "p-m031-01", "gallery": ["p-m031-02", "p-m031-03"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
-      {"name": "Ivory", "hex": "#efe9dc", "img": "p-m045-01", "gallery": ["p-m045-02", "p-m045-03", "p-m045-04", "p-m045-05"], "sizes": ["XS", "S", "M", "L"]},
-    ],
-    fab: {"name": "95% polyester, 5% spandex", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A halter top in mesh covered with large raised sequins, inspired by sunlight on the surface of the sea.",
-    details: ["Halter neck", "Large raised sequins on mesh", "Pairs with the Lumina mini skirt"] },
-  {"id": "lumina-mini-skirt", "name": "Lumina Sequin Mini Skirt", "cat": "tops", "wear": 1, "price": 220, "fabricName": "95% polyester, 5% spandex", "colour": "Red", "hex": "#c8102e", "img": "p-m032-01",
-    colours: [
-      {"name": "Red", "hex": "#c8102e", "img": "p-m032-01", "gallery": ["p-m032-02", "p-m032-03"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
-      {"name": "Pink", "hex": "#f3b9c6", "img": "p-m033-01", "gallery": ["p-m033-02", "p-m033-03"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
-      {"name": "Blue", "hex": "#a9cdea", "img": "p-m034-01", "gallery": ["p-m034-02", "p-m034-03"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
-      {"name": "Ivory", "hex": "#efe9dc", "img": "p-m046-01", "gallery": ["p-m046-02", "p-m046-03", "p-m046-04", "p-m046-05"], "sizes": ["XS", "S", "M", "L"]},
-    ],
-    fab: {"name": "95% polyester, 5% spandex", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A mini skirt in large raised sequins, with a surface like shells and light on water.",
-    details: ["Mini length", "Large raised sequins", "Pairs with the Lumina halter top"] },
-  {"id": "lumina-skirt-set", "name": "Lumina 2.0 Sequin Top & Mini Skirt Set", "cat": "sets", "wear": 1, "price": 224, "fabricName": "95% polyester, 5% spandex", "colour": "Pink", "hex": "#f3b9c6", "img": "p-m035-01",
-    colours: [
-      {"name": "Pink", "hex": "#f3b9c6", "img": "p-m035-01", "gallery": ["p-m035-02", "p-m035-03", "p-m035-04"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
-      {"name": "Blue", "hex": "#a9cdea", "img": "p-m036-01", "gallery": ["p-m036-02", "p-m036-03", "p-m036-04", "p-m036-05"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
-      {"name": "Red", "hex": "#c8102e", "img": "p-m037-01", "gallery": ["p-m037-02", "p-m037-03", "p-m037-04"], "sizes": ["XS", "S", "M", "L"], "pre": 1},
-      {"name": "Ivory", "hex": "#efe9dc", "img": "p-m047-01", "gallery": ["p-m047-02", "p-m047-03", "p-m047-04", "p-m047-05", "p-m047-06"], "sizes": ["XS", "S", "M", "L"]},
-    ],
-    fab: {"name": "95% polyester, 5% spandex", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "The Lumina halter top and mini skirt sold together. Both are covered in large raised sequins that throw light back like the surface of the water.",
-    details: ["Halter top", "Mini skirt", "Large raised sequins", "Sold together as a two-piece set"] },
-  {"id": "savanna-leopard-dress", "name": "Savanna Leopard Print Dress", "cat": "dresses", "wear": 1, "price": 233, "fabricName": "97% polyester, 3% elastane", "colour": "Leopard", "hex": "#b98a52", "img": "p-m038-01",
-    colours: [
-      {"name": "Leopard", "hex": "#b98a52", "img": "p-m038-01", "gallery": ["p-m038-02", "p-m038-03", "p-m038-04", "p-m038-05", "p-m038-06"], "sizes": ["XS", "S", "M", "L"]},
-    ],
-    fab: {"name": "97% polyester, 3% elastane", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A fitted leopard-print dress that follows the figure: it marks the waist, runs close over the hips and gives a long line.",
-    details: ["All-over leopard print", "Fitted through the waist and hip"] },
-  {"id": "mare-blanche-floral-set", "name": "Maré Blanche Embroidered Organza Set", "cat": "sets", "wear": 1, "price": 226, "fabricName": "97% polyester, 3% elastane", "colour": "White", "hex": "#f4f1ea", "img": "p-m043-01",
-    colours: [
-      {"name": "White", "hex": "#f4f1ea", "img": "p-m043-01", "gallery": ["p-m043-02", "p-m043-03", "p-m043-04", "p-m043-05", "p-m043-06", "p-m043-07", "p-m043-08"], "sizes": ["XS", "S", "M"]},
-    ],
-    fab: {"name": "97% polyester, 3% elastane", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A two-piece set in sheer organza with raised embroidery, inspired by the coast and by sea shells. Light and airy to wear.",
-    details: ["Sheer organza", "Raised floral embroidery", "Top and skirt, sold together"] },
-  {"id": "nerissa-mesh-gown", "name": "Nerissa Shell-Embroidered Mesh Gown", "cat": "dresses", "wear": 1, "price": 238, "fabricName": "97% polyester, 3% elastane, natural shells", "colour": "Ivory", "hex": "#efe9dc", "img": "p-m048-01",
-    colours: [
-      {"name": "Ivory", "hex": "#efe9dc", "img": "p-m048-01", "gallery": ["p-m048-02", "p-m048-03", "p-m048-04", "p-m048-05", "p-m048-06"], "sizes": ["XS", "S", "M"]},
-      {"name": "Brown", "hex": "#5a3626", "img": "p-m049-01", "gallery": ["p-m049-02", "p-m049-03", "p-m049-04", "p-m049-05", "p-m049-06", "p-m049-07", "p-m049-08"], "sizes": ["XS", "S", "M"]},
-    ],
-    fab: {"name": "97% polyester, 3% elastane, natural shells", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A gown in light sheer mesh, embroidered with natural shells.",
-    details: ["Sheer mesh", "Embroidered with natural shells", "Floor length"] },
-  {"id": "pearl-tide-skirt-set", "name": "Pearl Tide 2.0 Shell Top & Mini Skirt Set", "cat": "sets", "wear": 1, "price": 238, "fabricName": "62% viscose, 32% nylon, 6% spandex, natural shells", "colour": "Ivory", "hex": "#efe9dc", "img": "p-m050-01",
-    colours: [
-      {"name": "Ivory", "hex": "#efe9dc", "img": "p-m050-01", "gallery": ["p-m050-02", "p-m050-03", "p-m050-04", "p-m050-05", "p-m050-06", "p-m050-07"], "sizes": ["XS", "S", "M", "L"]},
-    ],
-    fab: {"name": "62% viscose, 32% nylon, 6% spandex, natural shells", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A fitted top and a mini skirt decorated with natural shells, sold together.",
-    details: ["Fitted halter top", "Mini skirt", "Natural shell decoration", "Sold together as a two-piece set"] },
-  {"id": "pearl-tide-halter-top", "name": "Pearl Tide Shell Halter Top", "cat": "tops", "wear": 1, "price": 230, "fabricName": "62% viscose, 32% nylon, 6% spandex, natural shells", "colour": "White", "hex": "#f4f1ea", "img": "p-m051-01",
-    colours: [
-      {"name": "White", "hex": "#f4f1ea", "img": "p-m051-01", "gallery": ["p-m051-02", "p-m051-03", "p-m051-04", "p-m051-05"], "sizes": ["XS", "S", "M", "L"]},
-    ],
-    fab: {"name": "62% viscose, 32% nylon, 6% spandex, natural shells", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A halter top in soft stretch fabric, finished with natural shells.",
-    details: ["Halter neck", "Soft stretch fabric", "Natural shell trim", "Pairs with the Pearl Tide mini skirt"] },
-  {"id": "pearl-tide-mini-skirt", "name": "Pearl Tide Shell Mini Skirt", "cat": "tops", "wear": 1, "price": 228, "fabricName": "62% viscose, 32% nylon, 6% spandex, natural shells", "colour": "Ivory", "hex": "#efe9dc", "img": "p-m052-01",
-    colours: [
-      {"name": "Ivory", "hex": "#efe9dc", "img": "p-m052-01", "gallery": ["p-m052-02", "p-m052-03", "p-m052-04", "p-m052-05", "p-m052-06"], "sizes": ["XS", "S", "M", "L"]},
-    ],
-    fab: {"name": "62% viscose, 32% nylon, 6% spandex, natural shells", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A plain mini skirt covered in natural shells, sewn on by hand in layers so they shift and catch the light as you move.",
-    details: ["Mini length", "Layered natural shells, sewn by hand", "Pairs with the Pearl Tide halter top"] },
-  {"id": "marea-dress", "name": "Marea Shell & Sequin Mesh Dress", "cat": "dresses", "wear": 1, "price": 238, "fabricName": "97% polyester, 3% elastane, natural shells", "colour": "Ivory", "hex": "#efe9dc", "img": "p-m053-01",
-    colours: [
-      {"name": "Ivory", "hex": "#efe9dc", "img": "p-m053-01", "gallery": ["p-m053-02", "p-m053-03", "p-m053-04", "p-m053-05", "p-m053-06"], "sizes": ["XS", "S", "M"]},
-    ],
-    fab: {"name": "97% polyester, 3% elastane, natural shells", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A dress in sheer mesh with shimmering sequins and a raised cluster of natural shells, with a deep V neckline.",
-    details: ["Sheer mesh with sequins", "Natural shell detail", "Deep V neckline"] },
-  {"id": "azzurra-dress", "name": "Azzurra Beaded Sheer Dress", "cat": "dresses", "wear": 1, "price": 236, "fabricName": "97% polyester, 3% elastane", "colour": "Silver", "hex": "#cfd2d6", "img": "p-m054-01",
-    colours: [
-      {"name": "Silver", "hex": "#cfd2d6", "img": "p-m054-01", "gallery": ["p-m054-02", "p-m054-03", "p-m054-04"], "sizes": ["One size"]},
-    ],
-    fab: {"name": "97% polyester, 3% elastane", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A sheer dress embroidered all over with glinting beads, like crystals of sea salt in the sun. The shape is simple and follows the figure.",
-    details: ["Sheer fabric", "All-over beading", "One size"] },
-  {"id": "mermaid-glow-bikini-top", "name": "Mermaid Glow Shell Bikini Top", "cat": "swim", "wear": 1, "price": 224, "fabricName": "80% nylon, 20% spandex, natural shells", "colour": "White", "hex": "#f4f1ea", "img": "p-m055-01",
-    colours: [
-      {"name": "White", "hex": "#f4f1ea", "img": "p-m055-01", "gallery": ["p-m055-02", "p-m055-03", "p-m055-04", "p-m055-05"], "sizes": ["A", "B"]},
-    ],
-    fab: {"name": "80% nylon, 20% spandex, natural shells", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A bikini top trimmed with natural shells. Each shell is sewn on by hand, so no two pieces are quite the same.",
-    details: ["Natural shell trim, sewn by hand", "Sizes A and B", "Briefs sold separately"] },
-  {"id": "mermaid-glow-bikini-briefs", "name": "Mermaid Glow Bikini Briefs", "cat": "swim", "wear": 1, "price": 215, "fabricName": "80% nylon, 20% spandex", "colour": "White", "hex": "#f4f1ea", "img": "p-m056-01",
-    colours: [
-      {"name": "White", "hex": "#f4f1ea", "img": "p-m056-01", "gallery": ["p-m056-02", "p-m056-03", "p-m056-04"], "sizes": ["S", "M", "L"]},
-    ],
-    fab: {"name": "80% nylon, 20% spandex", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "The bikini briefs that go with the Mermaid Glow shell top.",
-    details: ["Bikini briefs", "Top sold separately"] },
-  {"id": "cloud-gathered-crop-top", "name": "Cloud Gathered Crop Top", "cat": "tops", "wear": 1, "price": 215, "fabricName": "97% polyester, 3% elastane", "colour": "Ecru", "hex": "#ece4d2", "img": "p-m057-01",
-    colours: [
-      {"name": "Ecru", "hex": "#ece4d2", "img": "p-m057-01", "gallery": ["p-m057-02", "p-m057-03", "p-m057-04"], "sizes": ["M-L"]},
-      {"name": "Light blue", "hex": "#b7d3ea", "img": "p-m058-01", "gallery": ["p-m058-02", "p-m058-03", "p-m058-04"], "sizes": ["XS-S", "M-L"]},
-      {"name": "Pink", "hex": "#f3b9c6", "img": "p-m059-01", "gallery": ["p-m059-02", "p-m059-03", "p-m059-04"], "sizes": ["XS-S", "M-L"]},
-    ],
-    fab: {"name": "97% polyester, 3% elastane", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A cropped top with a full gathered \"cloud\" front and thin straps. The soft stretch fabric has a light sheen, sits close and keeps its shape.",
-    details: ["Cropped length", "Gathered front", "Thin straps"] },
-  {"id": "qipao-mini-dress", "name": "Qipao Mini Dress", "cat": "dresses", "wear": 1, "price": 223, "fabricName": "80% polyester, 20% viscose", "colour": "Black", "hex": "#17161a", "img": "p-m070-01",
-    colours: [
-      {"name": "Black", "hex": "#17161a", "img": "p-m070-01", "gallery": ["p-m070-02", "p-m070-03", "p-m070-04", "p-m070-05", "p-m070-06", "p-m070-07"], "sizes": ["XS"]},
-    ],
-    fab: {"name": "80% polyester, 20% viscose", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A fitted mini dress in the qipao style, with a high collar and knot fastenings.",
-    details: ["High collar", "Knot fastenings", "Fitted shape, mini length"] },
-  {"id": "lace-waist-halter-dress", "name": "Lace-Waist Halter Dress", "cat": "dresses", "wear": 1, "price": 223, "fabricName": "97% polyester, 3% elastane", "colour": "Light blue", "hex": "#b7d3ea", "img": "p-m076-01",
-    colours: [
-      {"name": "Light blue", "hex": "#b7d3ea", "img": "p-m076-01", "gallery": ["p-m076-02", "p-m076-03", "p-m076-04", "p-m076-05", "p-m076-06", "p-m076-07"], "sizes": ["XS-S", "M-L"]},
-      {"name": "Brown", "hex": "#5a3626", "img": "p-m077-01", "gallery": ["p-m077-02", "p-m077-03", "p-m077-04", "p-m077-05", "p-m077-06", "p-m077-07", "p-m077-08"], "sizes": ["XS-S", "M-L"]},
-      {"name": "Ecru", "hex": "#ece4d2", "img": "p-m078-01", "gallery": ["p-m078-02", "p-m078-03", "p-m078-04", "p-m078-05", "p-m078-06", "p-m078-07"], "sizes": ["XS-S", "M-L"]},
-      {"name": "Pink", "hex": "#f3b9c6", "img": "p-m079-01", "gallery": ["p-m079-02", "p-m079-03", "p-m079-04", "p-m079-05", "p-m079-06"], "sizes": ["XS-S", "M-L"]},
-      {"name": "Black", "hex": "#17161a", "img": "p-m080-01", "gallery": ["p-m080-02", "p-m080-03", "p-m080-04", "p-m080-05", "p-m080-06"], "sizes": ["XS-S", "M-L"]},
-      {"name": "Red", "hex": "#c8102e", "img": "p-m081-01", "gallery": ["p-m081-02", "p-m081-03", "p-m081-04", "p-m081-05"], "sizes": ["XS-S", "M-L"]},
-      {"name": "Yellow", "hex": "#f1e3a0", "img": "p-m082-01", "gallery": ["p-m082-02", "p-m082-03", "p-m082-04", "p-m082-05", "p-m082-06", "p-m082-07"], "sizes": ["XS-S", "M-L"]},
-    ],
-    fab: {"name": "97% polyester, 3% elastane", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A halter dress with a deep neckline and a wide band of lace at the waist.",
-    details: ["Halter neck", "Deep neckline", "Lace panel at the waist"] },
-  {"id": "draped-midi-dress", "name": "Draped Satin Midi Dress", "cat": "dresses", "wear": 1, "price": 218, "fabricName": "97% polyester, 3% elastane", "colour": "Black", "hex": "#17161a", "img": "p-m083-01",
-    colours: [
-      {"name": "Black", "hex": "#17161a", "img": "p-m083-01", "gallery": ["p-m083-02", "p-m083-03", "p-m083-04", "p-m083-05", "p-m083-06", "p-m083-07", "p-m083-08"], "sizes": ["XS"]},
-    ],
-    fab: {"name": "97% polyester, 3% elastane", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A midi dress in smooth satin that slides over the body, with a high neck, an open back and draping at the hip.",
-    details: ["Smooth satin", "Open back", "Draped at the hip"] },
-  {"id": "cowl-neck-dress", "name": "Cowl-Neck Open-Back Midi Dress", "cat": "dresses", "wear": 1, "price": 216, "fabricName": "97% polyester, 3% elastane", "colour": "Red", "hex": "#c8102e", "img": "p-m084-01",
-    colours: [
-      {"name": "Red", "hex": "#c8102e", "img": "p-m084-01", "gallery": ["p-m084-02", "p-m084-03", "p-m084-04", "p-m084-05", "p-m084-06", "p-m084-07"], "sizes": ["XS", "S", "M", "L"]},
-      {"name": "Black", "hex": "#17161a", "img": "p-m085-01", "gallery": ["p-m085-02", "p-m085-03", "p-m085-04", "p-m085-05", "p-m085-06", "p-m085-07", "p-m085-08"], "sizes": ["XS", "S", "M", "L"]},
-      {"name": "Brown", "hex": "#5a3626", "img": "p-m086-01", "gallery": ["p-m086-02", "p-m086-03", "p-m086-04", "p-m086-05", "p-m086-06", "p-m086-07", "p-m086-08"], "sizes": ["XS", "S", "M", "L"]},
-    ],
-    fab: {"name": "97% polyester, 3% elastane", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A midi dress with a cowl neckline that drops low at the front and an open back.",
-    details: ["Cowl neckline", "Open back", "Midi length"] },
-  {"id": "knit-mini-dress", "name": "Gold-Button Knit Mini Dress", "cat": "dresses", "wear": 1, "price": 218, "fabricName": "62% viscose, 32% nylon, 6% spandex", "colour": "Black & Gold", "hex": "#17161a", "img": "p-m088-01",
-    colours: [
-      {"name": "Black & Gold", "hex": "#17161a", "img": "p-m088-01", "gallery": ["p-m088-02", "p-m088-03", "p-m088-04", "p-m088-05", "p-m088-06"], "sizes": ["XS", "S", "M", "L"]},
-    ],
-    fab: {"name": "62% viscose, 32% nylon, 6% spandex", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A fitted long-sleeve mini dress in stretch viscose knit, in black with gold buttons down the front.",
-    details: ["Stretch viscose knit", "Long sleeves", "Gold buttons"] },
-  {"id": "glossy-mini-skirt", "name": "Glossy Leather-Look Mini Skirt", "cat": "tops", "wear": 1, "price": 215, "fabricName": "50% polyurethane, 25% polyester, 25% cotton", "colour": "Green", "hex": "#3f4d33", "img": "p-m103-01",
-    colours: [
-      {"name": "Green", "hex": "#3f4d33", "img": "p-m103-01", "gallery": ["p-m103-02", "p-m103-03", "p-m103-04", "p-m103-05", "p-m103-06"], "sizes": ["XS", "L"]},
-      {"name": "Burgundy", "hex": "#5a1426", "img": "p-m104-01", "gallery": ["p-m104-02", "p-m104-03", "p-m104-04"], "sizes": ["L"]},
-      {"name": "Brown", "hex": "#5a3626", "img": "p-m105-01", "gallery": ["p-m105-02", "p-m105-03", "p-m105-04", "p-m105-05"], "sizes": ["XS", "M", "L"]},
-      {"name": "Olive", "hex": "#7d8a3a", "img": "p-m106-01", "gallery": ["p-m106-02", "p-m106-03", "p-m106-04", "p-m106-05"], "sizes": ["XS", "M"]},
-      {"name": "Black", "hex": "#17161a", "img": "p-m107-01", "gallery": ["p-m107-02", "p-m107-03", "p-m107-04", "p-m107-05"], "sizes": ["L"]},
-    ],
-    fab: {"name": "50% polyurethane, 25% polyester, 25% cotton", "line": ""}, careLong: "Follow the care label sewn inside the garment.",
-    lede: "A fitted, high-waisted mini skirt with a glossy leather-look finish.",
-    details: ["Glossy leather-look finish", "High waist", "Mini length"] },
-  /* catalogue:end */
   {"id": "leopard-sequin-halter-gown", "name": "Leopard Sequin Halter Gown", "cat": "dresses", "wear": 1, "price": 240, "fabricName": "Sequined fabric in a leopard print", "colour": "Leopard", "hex": "#b98a52", "img": "p-leogown-01",
     colours: [
       {"name": "Leopard", "hex": "#b98a52", "img": "p-leogown-01", "video": "leopard-sequin-gown-walk", "gallery": ["p-leogown-02"], "sizes": ["XS", "S", "M", "L"]},
@@ -322,18 +57,15 @@ const P = [
 const MH = {"p-m007-01": 1800, "p-m007-02": 1800, "p-m007-03": 1800, "p-m007-04": 1800, "p-m007-05": 1800, "p-m007-06": 1800, "p-m008-01": 1800, "p-m008-02": 1800, "p-m008-03": 1800, "p-m008-04": 1800, "p-m008-05": 1800, "p-m008-06": 1800, "p-m009-01": 1500, "p-m009-02": 1500, "p-m009-03": 1500, "p-m009-04": 1500, "p-m010-01": 1800, "p-m010-02": 1800, "p-m010-03": 1800, "p-m010-04": 1801, "p-m010-05": 1800, "p-m015-01": 1800, "p-m015-02": 1800, "p-m015-03": 1800, "p-m015-04": 1800, "p-m015-05": 1800, "p-m023-01": 1800, "p-m023-02": 1800, "p-m023-03": 1800, "p-m023-04": 1800, "p-m025-01": 1800, "p-m025-02": 1800, "p-m025-03": 1800, "p-m025-04": 1801, "p-m043-01": 1680, "p-m043-02": 1680, "p-m043-03": 1680, "p-m043-04": 1681, "p-m043-05": 1681, "p-m043-06": 1680, "p-m043-07": 1680, "p-m043-08": 1680, "p-m044-01": 1681, "p-m044-02": 1680, "p-m044-03": 1680, "p-m044-04": 1681, "p-m044-05": 1679, "p-m044-06": 1681, "p-m044-07": 1680, "p-m044-08": 1681, "p-m045-01": 1500, "p-m045-02": 1500, "p-m045-03": 1500, "p-m045-04": 1500, "p-m045-05": 1500, "p-m046-01": 1500, "p-m046-02": 1500, "p-m046-03": 1500, "p-m046-04": 1500, "p-m046-05": 1500, "p-m047-01": 1500, "p-m047-02": 1500, "p-m047-03": 1500, "p-m047-04": 1500, "p-m047-05": 1500, "p-m047-06": 1500, "p-m048-01": 1680, "p-m048-02": 1680, "p-m048-03": 1681, "p-m048-04": 1680, "p-m048-05": 1681, "p-m048-06": 1680, "p-m049-01": 1681, "p-m049-02": 1681, "p-m049-03": 1681, "p-m049-04": 1681, "p-m049-05": 1681, "p-m049-06": 1681, "p-m049-07": 1680, "p-m049-08": 1680, "p-m050-01": 1500, "p-m050-02": 1681, "p-m050-03": 1500, "p-m050-04": 1500, "p-m050-05": 1500, "p-m050-06": 1500, "p-m050-07": 1500, "p-m051-01": 1681, "p-m051-02": 1500, "p-m051-03": 1500, "p-m051-04": 1500, "p-m051-05": 1500, "p-m052-01": 1500, "p-m052-02": 1500, "p-m052-03": 1500, "p-m052-04": 1500, "p-m052-05": 1500, "p-m052-06": 1500, "p-m053-01": 1680, "p-m053-02": 1680, "p-m053-03": 1680, "p-m053-04": 1680, "p-m053-05": 1680, "p-m053-06": 1680, "p-m054-01": 1498, "p-m054-02": 1500, "p-m054-03": 1499, "p-m054-04": 1500, "p-m055-01": 1499, "p-m055-02": 1500, "p-m055-03": 1499, "p-m055-04": 1499, "p-m055-05": 1499, "p-m056-01": 1499, "p-m056-02": 1499, "p-m056-03": 1499, "p-m056-04": 1497, "p-m060-01": 1500, "p-m060-02": 1500, "p-m060-03": 1500, "p-m060-04": 1500, "p-m060-05": 1500, "p-m060-06": 1500, "p-m061-01": 1500, "p-m061-02": 1500, "p-m061-03": 1500, "p-m061-04": 1500, "p-m061-05": 1500, "p-m061-06": 1500, "p-m062-01": 1500, "p-m062-02": 1500, "p-m062-03": 1500, "p-m062-04": 1500, "p-m062-05": 1500, "p-m062-06": 1500, "p-m063-01": 1500, "p-m063-02": 1500, "p-m063-03": 1500, "p-m063-04": 1500, "p-m063-05": 1500, "p-m063-06": 1500, "p-m066-02": 1605, "p-m066-05": 1629, "p-m066-07": 1568, "p-m066-08": 1560, "p-m088-02": 1800, "p-m088-03": 1800, "p-m088-04": 1800, "p-m088-05": 1800, "p-m088-06": 1800, "p-m100-02": 1607, "p-m100-03": 1607, "p-m100-04": 1607, "p-m100-05": 1607, "p-m100-06": 1607};   // photo heights at 1200 wide, where they are not 1600
 const CATS = {
   all: { title: 'Shop All', h1: 'Shop all', text: 'Everything from Somnia in one place.' },
-  dresses: { title: 'Dresses', h1: 'Dresses', text: 'Mini dresses, midi dresses and gowns, in sequins, shells, satin and lace.' },
-  sets: { title: 'Sets', h1: 'Matching sets', text: 'Tops and skirts made to be worn together and sold as one.' },
-  tops: { title: 'Tops & Skirts', h1: 'Tops and skirts', text: 'Halter tops, a corset, a cape and skirts, in sequins, shells and gloss.' },
-  swim: { title: 'Swim', h1: 'Swim', text: 'A bikini trimmed with natural shells, top and briefs sold separately.' },
-  silk: { title: 'Sleepwear', h1: 'Silk sleepwear', text: '100% silk sets with a soft sheen, the lace-trimmed robe and the silk eye mask.' },
+  dresses: { title: 'Dresses', h1: 'Dresses', text: 'A floor-length halter gown in leopard-print sequins.' },
+  silk: { title: 'Sleepwear', h1: 'Silk sleepwear', text: '100% silk sets with a soft sheen, and the silk eye mask.' },
   sale: { title: 'Sale', h1: 'Sale', text: 'Silk sleepwear is 30% off, while it lasts.' },
 };
 
 const FIND = [
   { q: 'The Starfish', sub: 'Runs warm. Takes the whole bed.', c: '#f6e27a', pick: 'leopard-cami-set', why: 'A cami and a short in light silk: as little as possible between you and the cool side of the bed.',
     icon: '<path d="M24 5l5.600 12.400 13.400 1.600-9.900 9.300 2.600 13.400L24 35l-11.700 6.700 2.600-13.400L5 19l13.400-1.600z"/>' },
-  { q: 'The Burrito', sub: 'Always cold. Fully wrapped.', c: '#cfe3d2', pick: 'toile-lace-robe', why: 'Brushed cotton, long sleeves and a wide leg. Warm the moment it is on.',
+  { q: 'The Burrito', sub: 'Always cold. Fully wrapped.', c: '#cfe3d2', pick: 'feather-satin-set', why: 'A long-sleeved shirt and full-length trousers in silk satin. The most covered set we make.',
     icon: '<rect x="5" y="15" width="38" height="18" rx="9"/><path d="M15 15v18M33 15v18M21 24h6"/>' },
   { q: 'The Flipper', sub: 'Hot, cold, hot. Turns the pillow.', c: '#cfe1f7', pick: 'leopard-shirt-set', why: 'Long sleeves on top, shorts below. Covered where you get cold, free where you get warm.',
     icon: '<path d="M10 20a15 15 0 0 1 27-5M38 28a15 15 0 0 1-27 5"/><path d="M38 7v9h-9M10 41v-9h9"/>' },
@@ -497,7 +229,7 @@ function setupReel() {
 }
 
 /* ---------- bestsellers: one set from each fabric, and a tab per fabric ---------- */
-const BEST = ['marina-glow-mini-dress', 'ondina-cutout-gown', 'allure-halter-corset', 'pearl-tide-skirt-set', 'leopard-cami-set', 'feather-satin-set'];
+const BEST = ['leopard-sequin-halter-gown', 'feather-satin-set', 'leopard-cami-set', 'leopard-shirt-set'];
 const linenCard = () => `<article class="card">
     <div class="card-media"><a class="card-img" href="#/bedding">${img('l-linen', 'A bed dressed in Somnia linen')}</a></div>
     <div class="card-info"><h3><a href="#/bedding">Linen Bedding</a></h3><span class="card-price">from ${money(BED[2].prices.Twin)}</span></div>
@@ -515,7 +247,7 @@ const GUIDES = { silk: ['how-to-wash-silk-pajamas', 'How to wash silk pajamas'],
 const guideOf = p => GUIDES[p.id.startsWith('feather') ? 'feather' : p.santa ? 'knit' : p.pair ? 'pair' : p.fabric];
 const FILMS = [['feather-satin-set', 'feather-set-walk'], ['leopard-cami-set', 'leopard-cami-set-walk'], ['leopard-shirt-set', 'leopard-shirt-set-walk'], ['feather-satin-set', 'feather-set-walk-burgundy']];
 const tileNote = k => { if (k === 'linen') return '9 linens'; const n = P.filter(o => o.cat === k && !o.oneSize).length; return n === 1 ? '1 set' : n + ' sets'; };
-const TILES = [['dresses', 'p-m018-01', 'Shop dresses'], ['silk', 'l-feather-bath', 'Shop sleepwear']];
+const TILES = [['dresses', 'p-leogown-01', 'Shop the gown'], ['silk', 'l-feather-bath', 'Shop sleepwear']];
 const HERO = [['feather-satin-set', 'p-feather-front'], ['leopard-shirt-set', 'p-leopard-shirt-front'], ['leopard-cami-set', 'p-leopard-cami-front']];
 
 const views = {
@@ -524,14 +256,14 @@ const views = {
     <section class="banner">
       <div class="banner-films">${FILMS.slice(0, matchMedia('(max-width: 1000px)').matches ? 1 : 4).map(([id, v], i) => `<a href="#/p/${id}" aria-label="${byId(id).name}" style="background-image:url(${VB}${v}.jpg)"><video data-start="${i * 1.5}" src="${VB}${filmFile(v)}.mp4" poster="${VB}${v}.jpg" ${matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : 'autoplay'} muted loop playsinline preload="auto"></video></a>`).join('')}</div>
       <div class="banner-copy"><p class="banner-script">After Hours</p><h1>Dressed for after dark</h1></div>
-      <a class="boxlink" href="#/shop/dresses">Shop dresses</a>
+      <a class="boxlink" href="#/shop/silk">Shop sleepwear</a>
     </section>
     ${tickerHTML()}
-    <nav class="cats" aria-label="Categories">${[['dresses', 'Dresses', 'p-m006-01'], ['sets', 'Sets', 'p-m015-01'], ['tops', 'Tops & skirts', 'p-m004-01'], ['silk', 'Sleepwear', 'p-leopard-cami-front']].map(([k, t, pic]) => `<a href="#/shop/${k}">${img(pic, '')}<b>${t}</b></a>`).join('')}</nav>
+    <nav class="cats" aria-label="Categories">${[['#/shop/silk', 'Sleepwear', 'p-leopard-cami-front'], ['#/p/feather-satin-set', 'The Feather Set', 'p-feather-burgundy-front'], ['#/shop/dresses', 'The gown', 'p-leogown-01'], ['#/shop/sale', 'Sale', 'p-leopard-shirt-front']].map(([h, t, pic]) => `<a href="${h}">${img(pic, '')}<b>${t}</b></a>`).join('')}</nav>
 
     <section class="sec">
       <div class="sec-head"><h2>Shop the drop</h2></div>
-      <div class="tabs" role="tablist" aria-label="Shop by category">${[['best', 'Most wanted'], ['dresses', 'Dresses'], ['sets', 'Sets'], ['tops', 'Tops & skirts'], ['swim', 'Swim'], ['silk', 'Sleepwear']].map(([k, t], i) => `<button class="${i ? '' : 'on'}" role="tab" aria-selected="${!i}" data-besttab="${k}">${t}</button>`).join('')}</div>
+      <div class="tabs" role="tablist" aria-label="Shop by category">${[['best', 'Most wanted'], ['silk', 'Sleepwear'], ['dresses', 'Dresses']].map(([k, t], i) => `<button class="${i ? '' : 'on'}" role="tab" aria-selected="${!i}" data-besttab="${k}">${t}</button>`).join('')}</div>
       <div class="grid" id="best-grid" role="group" aria-label="Shop by category">${bestGrid('best')}</div>
       <div class="sec-more"><a class="pill" href="#/shop">Shop all</a></div>
     </section>
@@ -558,7 +290,7 @@ const views = {
     </section>
 
     <section class="statement"><h2>About Somnia</h2>
-      <p>Somnia is a women's fashion label named after the Latin word for dreams. We make clothes for after dark: sequins, sheer mesh, shells, satin and lace for going out, and silk for staying in. Lingerie is next.</p>
+      <p>Somnia is a women's fashion label named after the Latin word for dreams. We make clothes for after dark: silk for staying in and a sequin gown for going out. Lingerie is next.</p>
       <a class="link" href="#/about">Our story</a></section>`;
   },
 
@@ -641,11 +373,11 @@ const views = {
     return `<section class="page-head"><h1>Our story</h1>
         <p>Somnia is the Latin word for dreams. We are a women's fashion label based in California, and we make clothes for after dark: what you wear out, and what you wear when you get home.</p></section>
       <section class="feature">
-        <div class="feature-pic">${img('p-m018-01', 'The Ondina cutout sequin gown in blue')}</div>
+        <div class="feature-pic">${img('p-leogown-01', 'The Leopard Sequin Halter Gown')}</div>
         <div class="feature-copy"><h2>What we sell</h2>
-          <p>For going out there are sequin minis and gowns, cutout dresses, pieces sewn with natural shells and feathers, sheer mesh, satin and lace, a corset top and a shell bikini.</p>
-          <p>For staying in there is silk: the feather-trim satin set in three colours, leopard as a cami set or a shirt set, and a pink toile robe with lace cuffs.</p>
-          <p>Our sleepwear is 100% silk. Our clothing comes in other fabrics, including polyester blends, viscose and nylon, and some pieces are trimmed with natural feathers or shells. The exact composition is listed under Fabric on every product page.</p>
+          <p>For going out there is the Leopard Sequin Halter Gown, floor length with a low back.</p>
+          <p>For staying in there is silk: the feather-trim satin set in three colours, and leopard as a cami set or a shirt set.</p>
+          <p>Our sleepwear is 100% silk. The gown is a sequined fabric. The fabric is listed under Fabric on every product page.</p>
           <p>Lingerie is the next drop.</p>
           <p>See it worn on Instagram at <a class="link" href="https://www.instagram.com/somniaafterhours/" target="_blank" rel="noopener">@somniaafterhours</a>.</p>
           <a class="btn" href="#/shop">Shop all</a></div>
@@ -970,7 +702,7 @@ document.addEventListener('submit', e => {
     [/\b(discount|code|promo|coupon|sale|offer|free mask|gift set)\b/i, () => 'Silk sleepwear is 30% off right now. Add the silk sleep mask to any sleepwear set and the mask is $20 less, and it is free when the rest of your bag reaches $450.' + btn('#/shop/sale', 'Shop the sale')],
     [/\b(wash|care|iron|dry|shrink)/i, () => 'As a rule: cold wash with like colours, no bleach or softener, and dry out of direct sun. Each set has its own care note on its product page.' + btn('#/care', 'Care guide')],
     [/\b(instagram|insta|ig|social)\b/i, () => 'We are on Instagram at @somniaafterhours.' + btn('https://www.instagram.com/somniaafterhours/', 'Open Instagram', 1)],
-    [/\b(fabric|material|silk|cotton|modal|lyocell|polyester|natural|cashmere|knit|made (of|from))\b/i, () => 'Our sleepwear is 100% silk. Our clothing comes in other fabrics, including polyester blends, viscose and nylon, and some pieces are trimmed with natural feathers or shells. The exact fabric is listed on every product page.' + btn('#/shop', 'Shop all')],
+    [/\b(fabric|material|silk|cotton|modal|lyocell|polyester|natural|cashmere|knit|made (of|from))\b/i, () => 'Our sleepwear is 100% silk. The gown is a sequined fabric. The fabric is listed on every product page.' + btn('#/shop', 'Shop all')],
     [/^(hi|hello|hey|hiya|good (morning|afternoon|evening))\b/i, () => 'Hello. I can track an order, explain returns, or answer questions about shipping, sizing and care. What do you need?'],
     [/\b(thanks|thank you|thx|great|perfect)\b/i, () => 'You are welcome. Anything else?'],
   ];
